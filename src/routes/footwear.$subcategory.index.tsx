@@ -4,7 +4,6 @@ import { ArrowLeft, X } from "lucide-react";
 import {
   PRODUCTS,
   PRICE_BANDS,
-  SUBCATEGORIES,
   getSubcategory,
   type PriceBand,
 } from "../data/footwear";
@@ -113,29 +112,6 @@ function SubcategoryPage() {
         <p className="mt-3 font-serif text-lg italic text-foreground/75">
           {sub.blurb}
         </p>
-      </div>
-
-      {/* Sub-category tabs (horizontal scroll on mobile) */}
-      <div className="mt-8 -mx-6 overflow-x-auto px-6">
-        <div className="flex gap-2 border-b border-border/60">
-          {SUBCATEGORIES.map((s) => {
-            const active = s.id === sub.id;
-            return (
-              <Link
-                key={s.id}
-                to="/footwear/$subcategory"
-                params={{ subcategory: s.id }}
-                className={`shrink-0 rounded-t-xl px-4 py-2.5 text-sm font-medium transition-colors ${
-                  active
-                    ? "bg-primary text-primary-foreground"
-                    : "text-foreground/70 hover:bg-accent/60 hover:text-foreground"
-                }`}
-              >
-                {s.label}
-              </Link>
-            );
-          })}
-        </div>
       </div>
 
       {/* Filter bar */}
