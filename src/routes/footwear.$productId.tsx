@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { PRODUCTS, CRITERIA } from "../data/footwear";
+import { PRODUCTS, CRITERIA, type Criterion } from "../data/footwear";
 
 export const Route = createFileRoute("/footwear/$productId")({
   loader: ({ params }) => {
@@ -64,7 +64,7 @@ function ProductDetail() {
           </div>
 
           <div className="mt-4 flex flex-wrap gap-1.5">
-            {p.criteria.map((cid: string) => {
+            {p.criteria.map((cid: Criterion) => {
               const c = CRITERIA.find((x) => x.id === cid)!;
               return (
                 <span
