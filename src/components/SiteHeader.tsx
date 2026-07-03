@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useState, useRef, useEffect } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 
 const COMING_SOON = ["Skincare", "Clothing", "Bags", "Food"];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -17,15 +18,18 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="border-b border-border/60 bg-background/85 backdrop-blur-sm sticky top-0 z-40">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <Link
           to="/"
           className="font-serif text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+          onClick={() => setMobileOpen(false)}
         >
           The Better Choice<span className="text-primary">.</span>
         </Link>
-        <nav className="flex items-center gap-5 text-sm sm:gap-7">
+
+        {/* Desktop nav */}
+        <nav className="hidden items-center gap-7 text-sm sm:flex">
           <Link
             to="/"
             className="text-foreground/80 transition-colors hover:text-primary"
@@ -80,7 +84,61 @@ export function SiteHeader() {
             About
           </Link>
         </nav>
+
+        {/* Mobile trigger */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((v) => !v)}
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground sm:hidden"
+          aria-label="Menu"
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
+
+      {/* Mobile menu */}
+      {mobileOpen && (
+        <div className="border-t border-border/60 bg-background sm:hidden">
+          <nav className="mx-auto flex max-w-6xl flex-col px-6 py-4 text-base">
+            <Link
+              to="/"
+              onClick={() => setMobileOpen(false)}
+              className="min-h-[44px] py-3 text-foreground/80"
+            >
+              Home
+            </Link>
+            <Link
+              to="/footwear"
+              onClick={() => setMobileOpen(false)}
+              className="min-h-[44px] py-3 text-foreground/80"
+            >
+              Footwear
+            </Link>
+            <div className="py-3 text-xs uppercase tracking-widest text-muted-foreground">
+              Coming soon
+            </div>
+            {COMING_SOON.map((label) => (
+              <div
+                key={label}
+                className="flex items-center justify-between py-2 text-sm text-foreground/40"
+              >
+                <span>{label}</span>
+                <span className="text-[10px] uppercase tracking-widest">
+                  Soon
+                </span>
+              </div>
+            ))}
+            <Link
+              to="/about"
+              onClick={() => setMobileOpen(false)}
+              className="min-h-[44px] border-t border-border/60 py-3 text-foreground/80"
+            >
+              About
+            </Link>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
