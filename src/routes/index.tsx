@@ -48,7 +48,7 @@ function Hero() {
         <div className="shadow-soft overflow-hidden rounded-2xl bg-muted">
           <img
             src={heroImage}
-            alt="A handmade clay maquette of a sneaker on a warm cream backdrop"
+            alt="A handmade clay still life of sustainable everyday objects — bottle, tote, soap, jar and plant — on a warm cream backdrop"
             width={1280}
             height={1024}
             className="h-full w-full object-cover"
