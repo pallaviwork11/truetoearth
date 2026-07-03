@@ -15,12 +15,7 @@
 import type { Product } from "../data/footwear";
 
 export type ArrayFacetKey = "materials" | "certifications" | "madeIn";
-export type BooleanFacetKey =
-  | "vegan"
-  | "fairLabor"
-  | "recycled"
-  | "longLasting"
-  | "euMade";
+export type BooleanFacetKey = "vegan" | "fairLabor" | "recycled" | "longLasting";
 
 export const ARRAY_FACETS: {
   key: ArrayFacetKey;

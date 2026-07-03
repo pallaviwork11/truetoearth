@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FootwearIndexRouteImport } from './routes/footwear.index'
+import { Route as FootwearSubcategoryIndexRouteImport } from './routes/footwear.$subcategory.index'
 
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
@@ -28,35 +29,45 @@ const FootwearIndexRoute = FootwearIndexRouteImport.update({
   path: '/footwear/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FootwearSubcategoryIndexRoute =
+  FootwearSubcategoryIndexRouteImport.update({
+    id: '/footwear/$subcategory/',
+    path: '/footwear/$subcategory/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/footwear/': typeof FootwearIndexRoute
+  '/footwear/$subcategory/': typeof FootwearSubcategoryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/footwear': typeof FootwearIndexRoute
+  '/footwear/$subcategory': typeof FootwearSubcategoryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/footwear/': typeof FootwearIndexRoute
+  '/footwear/$subcategory/': typeof FootwearSubcategoryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/footwear/'
+  fullPaths: '/' | '/about' | '/footwear/' | '/footwear/$subcategory/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/footwear'
-  id: '__root__' | '/' | '/about' | '/footwear/'
+  to: '/' | '/about' | '/footwear' | '/footwear/$subcategory'
+  id: '__root__' | '/' | '/about' | '/footwear/' | '/footwear/$subcategory/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   FootwearIndexRoute: typeof FootwearIndexRoute
+  FootwearSubcategoryIndexRoute: typeof FootwearSubcategoryIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +93,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FootwearIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/footwear/$subcategory/': {
+      id: '/footwear/$subcategory/'
+      path: '/footwear/$subcategory'
+      fullPath: '/footwear/$subcategory/'
+      preLoaderRoute: typeof FootwearSubcategoryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +107,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   FootwearIndexRoute: FootwearIndexRoute,
+  FootwearSubcategoryIndexRoute: FootwearSubcategoryIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
