@@ -9,16 +9,12 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as FootwearRouteImport } from './routes/footwear'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as FootwearProductIdRouteImport } from './routes/footwear.$productId'
+import { Route as FootwearIndexRouteImport } from './routes/footwear.index'
+import { Route as FootwearSubcategoryIndexRouteImport } from './routes/footwear.$subcategory.index'
+import { Route as FootwearSubcategoryProductRouteImport } from './routes/footwear.$subcategory.$product'
 
-const FootwearRoute = FootwearRouteImport.update({
-  id: '/footwear',
-  path: '/footwear',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -29,54 +25,80 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FootwearProductIdRoute = FootwearProductIdRouteImport.update({
-  id: '/$productId',
-  path: '/$productId',
-  getParentRoute: () => FootwearRoute,
+const FootwearIndexRoute = FootwearIndexRouteImport.update({
+  id: '/footwear/',
+  path: '/footwear/',
+  getParentRoute: () => rootRouteImport,
 } as any)
+const FootwearSubcategoryIndexRoute =
+  FootwearSubcategoryIndexRouteImport.update({
+    id: '/footwear/$subcategory/',
+    path: '/footwear/$subcategory/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FootwearSubcategoryProductRoute =
+  FootwearSubcategoryProductRouteImport.update({
+    id: '/footwear/$subcategory/$product',
+    path: '/footwear/$subcategory/$product',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/footwear': typeof FootwearRouteWithChildren
-  '/footwear/$productId': typeof FootwearProductIdRoute
+  '/footwear/': typeof FootwearIndexRoute
+  '/footwear/$subcategory/$product': typeof FootwearSubcategoryProductRoute
+  '/footwear/$subcategory/': typeof FootwearSubcategoryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/footwear': typeof FootwearRouteWithChildren
-  '/footwear/$productId': typeof FootwearProductIdRoute
+  '/footwear': typeof FootwearIndexRoute
+  '/footwear/$subcategory/$product': typeof FootwearSubcategoryProductRoute
+  '/footwear/$subcategory': typeof FootwearSubcategoryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/footwear': typeof FootwearRouteWithChildren
-  '/footwear/$productId': typeof FootwearProductIdRoute
+  '/footwear/': typeof FootwearIndexRoute
+  '/footwear/$subcategory/$product': typeof FootwearSubcategoryProductRoute
+  '/footwear/$subcategory/': typeof FootwearSubcategoryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/footwear' | '/footwear/$productId'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/footwear/'
+    | '/footwear/$subcategory/$product'
+    | '/footwear/$subcategory/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/footwear' | '/footwear/$productId'
-  id: '__root__' | '/' | '/about' | '/footwear' | '/footwear/$productId'
+  to:
+    | '/'
+    | '/about'
+    | '/footwear'
+    | '/footwear/$subcategory/$product'
+    | '/footwear/$subcategory'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/footwear/'
+    | '/footwear/$subcategory/$product'
+    | '/footwear/$subcategory/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  FootwearRoute: typeof FootwearRouteWithChildren
+  FootwearIndexRoute: typeof FootwearIndexRoute
+  FootwearSubcategoryProductRoute: typeof FootwearSubcategoryProductRoute
+  FootwearSubcategoryIndexRoute: typeof FootwearSubcategoryIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/footwear': {
-      id: '/footwear'
-      path: '/footwear'
-      fullPath: '/footwear'
-      preLoaderRoute: typeof FootwearRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -91,32 +113,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/footwear/$productId': {
-      id: '/footwear/$productId'
-      path: '/$productId'
-      fullPath: '/footwear/$productId'
-      preLoaderRoute: typeof FootwearProductIdRouteImport
-      parentRoute: typeof FootwearRoute
+    '/footwear/': {
+      id: '/footwear/'
+      path: '/footwear'
+      fullPath: '/footwear/'
+      preLoaderRoute: typeof FootwearIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/footwear/$subcategory/': {
+      id: '/footwear/$subcategory/'
+      path: '/footwear/$subcategory'
+      fullPath: '/footwear/$subcategory/'
+      preLoaderRoute: typeof FootwearSubcategoryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/footwear/$subcategory/$product': {
+      id: '/footwear/$subcategory/$product'
+      path: '/footwear/$subcategory/$product'
+      fullPath: '/footwear/$subcategory/$product'
+      preLoaderRoute: typeof FootwearSubcategoryProductRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface FootwearRouteChildren {
-  FootwearProductIdRoute: typeof FootwearProductIdRoute
-}
-
-const FootwearRouteChildren: FootwearRouteChildren = {
-  FootwearProductIdRoute: FootwearProductIdRoute,
-}
-
-const FootwearRouteWithChildren = FootwearRoute._addFileChildren(
-  FootwearRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  FootwearRoute: FootwearRouteWithChildren,
+  FootwearIndexRoute: FootwearIndexRoute,
+  FootwearSubcategoryProductRoute: FootwearSubcategoryProductRoute,
+  FootwearSubcategoryIndexRoute: FootwearSubcategoryIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
