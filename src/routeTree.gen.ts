@@ -9,19 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SkincareRouteImport } from './routes/skincare'
-import { Route as ShoesRouteImport } from './routes/shoes'
+import { Route as FootwearRouteImport } from './routes/footwear'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FootwearProductIdRouteImport } from './routes/footwear.$productId'
 
-const SkincareRoute = SkincareRouteImport.update({
-  id: '/skincare',
-  path: '/skincare',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShoesRoute = ShoesRouteImport.update({
-  id: '/shoes',
-  path: '/shoes',
+const FootwearRoute = FootwearRouteImport.update({
+  id: '/footwear',
+  path: '/footwear',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -34,55 +29,52 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FootwearProductIdRoute = FootwearProductIdRouteImport.update({
+  id: '/$productId',
+  path: '/$productId',
+  getParentRoute: () => FootwearRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/shoes': typeof ShoesRoute
-  '/skincare': typeof SkincareRoute
+  '/footwear': typeof FootwearRouteWithChildren
+  '/footwear/$productId': typeof FootwearProductIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/shoes': typeof ShoesRoute
-  '/skincare': typeof SkincareRoute
+  '/footwear': typeof FootwearRouteWithChildren
+  '/footwear/$productId': typeof FootwearProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/shoes': typeof ShoesRoute
-  '/skincare': typeof SkincareRoute
+  '/footwear': typeof FootwearRouteWithChildren
+  '/footwear/$productId': typeof FootwearProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/shoes' | '/skincare'
+  fullPaths: '/' | '/about' | '/footwear' | '/footwear/$productId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/shoes' | '/skincare'
-  id: '__root__' | '/' | '/about' | '/shoes' | '/skincare'
+  to: '/' | '/about' | '/footwear' | '/footwear/$productId'
+  id: '__root__' | '/' | '/about' | '/footwear' | '/footwear/$productId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  ShoesRoute: typeof ShoesRoute
-  SkincareRoute: typeof SkincareRoute
+  FootwearRoute: typeof FootwearRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/skincare': {
-      id: '/skincare'
-      path: '/skincare'
-      fullPath: '/skincare'
-      preLoaderRoute: typeof SkincareRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shoes': {
-      id: '/shoes'
-      path: '/shoes'
-      fullPath: '/shoes'
-      preLoaderRoute: typeof ShoesRouteImport
+    '/footwear': {
+      id: '/footwear'
+      path: '/footwear'
+      fullPath: '/footwear'
+      preLoaderRoute: typeof FootwearRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -99,14 +91,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/footwear/$productId': {
+      id: '/footwear/$productId'
+      path: '/$productId'
+      fullPath: '/footwear/$productId'
+      preLoaderRoute: typeof FootwearProductIdRouteImport
+      parentRoute: typeof FootwearRoute
+    }
   }
 }
+
+interface FootwearRouteChildren {
+  FootwearProductIdRoute: typeof FootwearProductIdRoute
+}
+
+const FootwearRouteChildren: FootwearRouteChildren = {
+  FootwearProductIdRoute: FootwearProductIdRoute,
+}
+
+const FootwearRouteWithChildren = FootwearRoute._addFileChildren(
+  FootwearRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  ShoesRoute: ShoesRoute,
-  SkincareRoute: SkincareRoute,
+  FootwearRoute: FootwearRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

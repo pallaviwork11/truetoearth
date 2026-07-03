@@ -81,17 +81,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ochre — Genuinely better everyday things" },
+      { title: "The Better Choice — Genuinely better everyday things" },
       {
         name: "description",
         content:
-          "A calm, curated guide to genuinely sustainable everyday products — hand-picked swaps, compared honestly.",
+          "A calm, editorial guide to genuinely sustainable everyday products — filtered by what you care about.",
       },
-      { property: "og:title", content: "Ochre — Genuinely better everyday things" },
+      { property: "og:title", content: "The Better Choice" },
       {
         property: "og:description",
         content:
-          "Hand-picked sustainable swaps — compared honestly, and chosen by what you care about.",
+          "Sustainable products, filtered by what you care about.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
