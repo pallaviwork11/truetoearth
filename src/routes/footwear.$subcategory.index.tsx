@@ -4,7 +4,6 @@ import { ArrowLeft, X } from "lucide-react";
 import {
   PRODUCTS,
   PRICE_BANDS,
-  SUBCATEGORIES,
   getSubcategory,
   type PriceBand,
 } from "../data/footwear";
