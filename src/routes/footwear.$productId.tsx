@@ -64,7 +64,7 @@ function ProductDetail() {
           </div>
 
           <div className="mt-4 flex flex-wrap gap-1.5">
-            {p.criteria.map((cid) => {
+            {p.criteria.map((cid: string) => {
               const c = CRITERIA.find((x) => x.id === cid)!;
               return (
                 <span
