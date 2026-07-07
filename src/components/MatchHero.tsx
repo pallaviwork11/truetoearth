@@ -22,32 +22,40 @@ export function DimensionsGrid<B extends { priceBand: any }>({
   config,
   state,
   onChange,
-}: Omit<Props<B>, "onReset">) {
+  compact = false,
+}: Omit<Props<B>, "onReset"> & { compact?: boolean }) {
   const dims = allDimensions(config);
   return (
-    <div className="grid gap-2 sm:grid-cols-2">
+    <div className={compact ? "space-y-3" : "space-y-4"}>
       {dims.map((d) => {
         const w = state[d.key] ?? 0;
         return (
-          <div
-            key={d.key}
-            className="flex items-center justify-between gap-3 rounded-xl bg-card/70 px-3 py-2 ring-1 ring-inset ring-border/60"
-          >
-            <span className="min-w-0 flex-1 truncate font-serif text-[15px] text-foreground">
-              {d.label}
-            </span>
-            <div className="flex shrink-0 items-center gap-0.5 rounded-full bg-accent/40 p-0.5">
+          <div key={d.key} className="w-full">
+            <div className="mb-1.5 flex items-baseline justify-between gap-2">
+              <span className="font-serif text-[15px] leading-snug text-foreground">
+                {d.label}
+              </span>
+              <span className="text-[11px] uppercase tracking-wider text-foreground/45">
+                {w > 0 ? WEIGHT_LABELS[w] : ""}
+              </span>
+            </div>
+            <div
+              role="radiogroup"
+              aria-label={d.label}
+              className="grid grid-cols-4 gap-1 rounded-full bg-accent/40 p-1 ring-1 ring-inset ring-border/50"
+            >
               {STEPS.map((s) => (
                 <button
                   key={s}
                   type="button"
                   onClick={() => onChange({ ...state, [d.key]: s })}
-                  aria-pressed={w === s}
+                  role="radio"
+                  aria-checked={w === s}
                   aria-label={`${d.label}: ${WEIGHT_LABELS[s]}`}
-                  className={`min-h-[36px] rounded-full px-2.5 text-[11px] transition-all sm:min-w-0 ${
+                  className={`min-h-[44px] rounded-full px-2 text-[12px] font-medium leading-tight transition-all sm:text-[13px] ${
                     w === s
                       ? "bg-primary text-primary-foreground shadow-soft"
-                      : "text-foreground/60 hover:text-foreground"
+                      : "text-foreground/65 hover:bg-accent/70 hover:text-foreground"
                   }`}
                 >
                   {WEIGHT_LABELS[s]}

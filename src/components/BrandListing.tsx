@@ -57,6 +57,9 @@ interface Props<B extends Brand> {
   hideMatchUI?: boolean;
   // Optional starting match state (used on /clothing/results, decoded from URL).
   initialMatch?: MatchState;
+  // Optional controlled match state (parent owns updates for inline adjust).
+  match?: MatchState;
+  onMatchChange?: (next: MatchState) => void;
   // Slim summary rendered where the match UI would sit (e.g. "Ranked by
   // your priorities" + Adjust). Only shown when hideMatchUI is true.
   matchSummary?: React.ReactNode;
@@ -96,12 +99,16 @@ export function BrandListing<B extends Brand>({
   matchHero,
   hideMatchUI,
   initialMatch,
+  match: controlledMatch,
+  onMatchChange,
   matchSummary,
 }: Props<B>) {
   const [f, setF] = useState<BrandFilterState>(() => makeEmpty(config));
-  const [match, setMatch] = useState<MatchState>(() =>
+  const [internalMatch, setInternalMatch] = useState<MatchState>(() =>
     initialMatch ?? (matchConfig ? makeEmptyMatch(matchConfig) : {}),
   );
+  const match = controlledMatch ?? internalMatch;
+  const setMatch = onMatchChange ?? setInternalMatch;
   const matchActive = !!matchConfig && totalWeight(match) > 0;
 
   const filtered = useMemo(
