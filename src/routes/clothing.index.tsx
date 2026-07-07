@@ -1,7 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Shirt } from "lucide-react";
 import { BrandListing } from "../components/BrandListing";
-import { CLOTHING_BRANDS, CLOTHING_FILTERS } from "../data/clothing";
+import {
+  CLOTHING_BRANDS,
+  CLOTHING_FILTERS,
+  getClothingBrandBadges,
+} from "../data/clothing";
 
 export const Route = createFileRoute("/clothing/")({
   head: () => ({
@@ -10,12 +14,13 @@ export const Route = createFileRoute("/clothing/")({
       {
         name: "description",
         content:
-          "Genuinely sustainable clothing brands — filter by materials, certifications, and the values you care about.",
+          "Genuinely sustainable clothing brands — filter by materials, certifications, and the strengths you care about.",
       },
       { property: "og:title", content: "Clothing — The Better Choice" },
       {
         property: "og:description",
-        content: "Ten clothing brands worth wearing, filtered by what matters to you.",
+        content:
+          "Ten clothing brands worth wearing, presented with earned strengths and honest facts.",
       },
     ],
   }),
@@ -34,8 +39,8 @@ function ClothingPage() {
           Wardrobes worth building.
         </h1>
         <p className="mt-4 font-serif text-lg italic text-foreground/75">
-          Ten brands doing the hard, honest work — filter by material,
-          certification and the values that matter most to you.
+          Ten brands doing the hard, honest work — each shown with the
+          strengths they've earned, never scored or ranked against each other.
         </p>
       </div>
 
@@ -43,12 +48,7 @@ function ClothingPage() {
         brands={CLOTHING_BRANDS}
         config={CLOTHING_FILTERS}
         detailTo="/clothing/$brand"
-        cardIcons={[
-          { key: "hasMaterialInnovation", icon: "🌱", title: "Material innovation" },
-          { key: "fairLabor", icon: "🤝", title: "Fair labor" },
-          { key: "recycled", icon: "♻️", title: "Recycled" },
-          { key: "veganOptions", icon: "🐰", title: "Vegan options" },
-        ]}
+        getCardBadges={(b) => getClothingBrandBadges(b)}
       />
     </div>
   );
