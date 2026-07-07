@@ -162,8 +162,8 @@ export function BrandListing<B extends Brand>({
 
   return (
     <div className="mt-6 space-y-6">
-      {/* Match — hero on /clothing, compact collapsed panel on /skincare. */}
-      {matchConfig && matchHero && (
+      {/* Match UI — hidden entirely when the parent route owns priorities. */}
+      {!hideMatchUI && matchConfig && matchHero && (
         <MatchHero
           config={matchConfig}
           state={match}
@@ -171,7 +171,7 @@ export function BrandListing<B extends Brand>({
           onReset={() => setMatch(makeEmptyMatch(matchConfig))}
         />
       )}
-      {matchConfig && !matchHero && (
+      {!hideMatchUI && matchConfig && !matchHero && (
         <MatchPanel
           config={matchConfig}
           state={match}
@@ -179,6 +179,7 @@ export function BrandListing<B extends Brand>({
           onReset={() => setMatch(makeEmptyMatch(matchConfig))}
         />
       )}
+      {hideMatchUI && matchSummary}
 
 
 
