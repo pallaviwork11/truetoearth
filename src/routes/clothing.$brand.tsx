@@ -1,7 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { getClothingBrand } from "../data/clothing";
+import { getClothingBrand, getClothingBrandBadges } from "../data/clothing";
 import { BrandCardImage } from "../components/BrandCardImage";
+import { BrandBadge } from "../components/BrandListing";
 
 export const Route = createFileRoute("/clothing/$brand")({
   loader: ({ params }) => {
@@ -13,9 +14,9 @@ export const Route = createFileRoute("/clothing/$brand")({
     meta: loaderData
       ? [
           { title: `${loaderData.brand.name} — The Better Choice` },
-          { name: "description", content: loaderData.brand.whyWeChose },
+          { name: "description", content: loaderData.brand.summary },
           { property: "og:title", content: loaderData.brand.name },
-          { property: "og:description", content: loaderData.brand.whyWeChose },
+          { property: "og:description", content: loaderData.brand.summary },
         ]
       : [{ title: "Not found — The Better Choice" }],
   }),
@@ -24,14 +25,15 @@ export const Route = createFileRoute("/clothing/$brand")({
 
 function ClothingBrandDetail() {
   const { brand: b } = Route.useLoaderData();
+  const badges = getClothingBrandBadges(b);
 
+  // Neutral facts — plain text, never graded, never scored.
   const facts: { label: string; value: React.ReactNode }[] = [
     { label: "Materials", value: <ChipList items={b.materials} /> },
     { label: "Certifications", value: <ChipList items={b.certifications} /> },
+    { label: "Labor & wages", value: b.laborAndWages },
     { label: "Made in", value: <ChipList items={b.madeIn} /> },
-    { label: "Fair labor", value: b.fairLabor ? "Yes" : "Not verified" },
-    { label: "Recycled content", value: b.recycled ? "Yes" : "No" },
-    { label: "Material innovation", value: b.materialInnovation },
+    { label: "Circularity", value: b.circularity },
   ];
 
   return (
@@ -56,18 +58,32 @@ function ClothingBrandDetail() {
           <h1 className="mt-2 font-serif text-4xl leading-tight text-foreground sm:text-5xl">
             {b.name}
           </h1>
-          <p className="mt-3 font-serif text-lg italic text-foreground/75">
-            {b.tagline}
+          <p className="mt-3 text-sm text-foreground/70">
+            <span className="text-muted-foreground">Known for </span>
+            <span className="text-foreground/85">{b.knownFor}</span>
           </p>
-          <div className="mt-5 flex flex-wrap items-baseline gap-3">
+          <div className="mt-4 flex flex-wrap items-baseline gap-3">
             <span className="rounded-full border border-border px-3 py-1 font-serif text-base text-foreground/80">
               {b.priceBand}
             </span>
           </div>
 
           <p className="mt-6 border-l-2 border-primary/60 pl-4 font-serif text-lg italic leading-relaxed text-foreground/85">
-            "{b.whyWeChose}"
+            {b.summary}
           </p>
+
+          {badges.length > 0 && (
+            <div className="mt-6">
+              <div className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                Earned strengths
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {badges.map((badge) => (
+                  <BrandBadge key={badge.label} badge={badge} size="md" />
+                ))}
+              </div>
+            </div>
+          )}
 
           <a
             href={b.website}
@@ -83,6 +99,10 @@ function ClothingBrandDetail() {
 
       <div className="mt-14 rounded-2xl border border-border/60 bg-card p-6 sm:p-8">
         <h2 className="font-serif text-2xl text-foreground">The full picture</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Plain facts, not grades. Where something isn't publicly disclosed, we
+          say so — never as a mark against the brand.
+        </p>
         <dl className="mt-5 divide-y divide-border/60">
           {facts.map((row) => (
             <div
