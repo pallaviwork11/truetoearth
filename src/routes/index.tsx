@@ -31,12 +31,12 @@ function Hero() {
           Thoughtful brands, matched to what you value.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Link
-            to="/clothing"
+          <a
+            href="#categories"
             className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 hover:bg-primary/90"
           >
             Start exploring
-          </Link>
+          </a>
           <Link
             to="/about"
             className="text-sm text-foreground/70 underline underline-offset-4 hover:text-primary"
