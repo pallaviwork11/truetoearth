@@ -70,7 +70,7 @@ export const CLOTHING_BRANDS: ClothingBrand[] = [
     knownFor: "Bio-based material innovation",
     priceBand: "€€€",
     summary:
-      "A materials-science company making everyday basics from next-gen fibres — flowers instead of feathers, fabric from fruit and seaweed. B Corp-accountable, with a resale program keeping clothes in use.",
+      "A materials-science company turning fruit waste, seaweed and wildflowers into everyday basics that carry a far lighter footprint than conventional fabrics. B Corp accountable, with a resale program that keeps clothes in use.",
     website: "https://pangaia.com",
     materials: [
       "FLWRDWN",
@@ -106,7 +106,7 @@ export const CLOTHING_BRANDS: ClothingBrand[] = [
     knownFor: "Fair-labour transparency",
     priceBand: "€€",
     summary:
-      "A Cologne brand proving fair wages and full supply-chain transparency can be standard, not exception — with a documented living-wage programme and a public factory list. Built on responsible organic and recycled fibres.",
+      "One of the few brands that publishes its full factory list and funds a documented living-wage programme, built entirely on GOTS organic cotton and recycled fibres.",
     website: "https://armedangels.com",
     materials: [
       "TENCEL Lyocell",
@@ -140,7 +140,7 @@ export const CLOTHING_BRANDS: ClothingBrand[] = [
     knownFor: "Next-gen materials in mainstream fashion",
     priceBand: "€€€",
     summary:
-      "A Copenhagen label pushing next-gen materials — grape leather, Circulose, mycelium — into contemporary fashion through its Fabrics of the Future programme. B Corp-certified with one of fashion's highest scores.",
+      "A Copenhagen label bringing genuinely next-generation materials like grape leather and recycled Circulose into everyday fashion, backed by one of the highest B Corp scores in the industry.",
     website: "https://ganni.com",
     materials: [
       "Circulose",
@@ -165,7 +165,7 @@ export const CLOTHING_BRANDS: ClothingBrand[] = [
     knownFor: "Durability, repair & Fair Trade sewing",
     priceBand: "€€€",
     summary:
-      "The outdoor brand that gives its profits to the planet and repairs your gear instead of selling you new. B Corp and Fair Trade Certified, built on recycled materials and radical longevity.",
+      "An outdoor brand built around longevity, repairing what you own and making garments from recycled fibres, with Fair Trade Certified sewing and profits committed to the planet.",
     website: "https://patagonia.com",
     materials: [
       "Recycled polyester",
@@ -189,7 +189,7 @@ export const CLOTHING_BRANDS: ClothingBrand[] = [
     knownFor: "Long-lasting organic basics",
     priceBand: "€€",
     summary:
-      "Danish essentials designed to be worn for years, not seasons — organic cotton, recycled nylon and TENCEL basics with a low-impact ethos. GOTS-certified materials throughout.",
+      "Danish essentials designed to outlast trend cycles, made from GOTS certified organic cotton, recycled nylon and TENCEL for a genuinely low impact wardrobe.",
     website: "https://organicbasics.com",
     materials: ["Organic cotton", "Recycled nylon", "TENCEL"],
     certifications: ["GOTS"],
@@ -204,7 +204,7 @@ export const CLOTHING_BRANDS: ClothingBrand[] = [
     knownFor: "Reforestation with every purchase",
     priceBand: "€€",
     summary:
-      "Canadian casualwear that plants ten trees for every item — over 100 million planted so far. B Corp and Climate Neutral, built on organic cotton and recycled fibres.",
+      "Casual essentials made from organic cotton and recycled fibres, from a Climate Neutral certified B Corp that plants ten trees for every item, over 100 million so far.",
     website: "https://tentree.com",
     materials: ["Organic cotton", "Recycled polyester", "TENCEL"],
     certifications: ["B Corp", "Climate Neutral Certified"],
@@ -221,7 +221,7 @@ export const CLOTHING_BRANDS: ClothingBrand[] = [
     knownFor: "Traceable Egyptian cotton & farmer impact",
     priceBand: "€€",
     summary:
-      "Egyptian-cotton essentials traceable from farm to tee, from a B Corp that has built schools and supported thousands of cotton-farming families. Transparency at the raw-material source.",
+      "Egyptian cotton essentials traceable all the way to the farm, from a B Corp that has funded thousands of cotton-farming families and built schools in its growing communities.",
     website: "https://kotn.com",
     materials: ["Egyptian cotton (organic transition)"],
     certifications: ["B Corp", "OEKO-TEX"],
@@ -239,7 +239,7 @@ export const CLOTHING_BRANDS: ClothingBrand[] = [
     knownFor: "Pioneering sustainable denim",
     priceBand: "€€",
     summary:
-      "One of the original sustainable denim pioneers (since 2001), tackling fashion's dirtiest product with organic and recycled cotton. Fair Wear member with GOTS-certified materials.",
+      "A denim pioneer since 2001, proving that jeans can be made cleanly using organic and recycled cotton, with Fair Wear membership backing its labour standards.",
     website: "https://kuyichi.com",
     materials: ["Organic cotton", "Recycled cotton", "TENCEL"],
     certifications: ["GOTS", "Fair Wear Foundation"],
@@ -255,7 +255,7 @@ export const CLOTHING_BRANDS: ClothingBrand[] = [
     knownFor: "Recycled-material activewear",
     priceBand: "€€",
     summary:
-      "Activewear made from recycled water bottles and fishing nets, in an inclusive size range, with a resale program that takes back worn pairs. Transparent about its recycled supply chain.",
+      "Inclusive activewear made from recycled water bottles and fishing nets, with a take-back program that recycles worn pairs into new ones.",
     website: "https://girlfriend.com",
     materials: ["Recycled PET bottles", "Recycled fishing nets"],
     certifications: ["OEKO-TEX Standard 100"],
@@ -272,7 +272,7 @@ export const CLOTHING_BRANDS: ClothingBrand[] = [
     knownFor: "Price & factory transparency",
     priceBand: "€€",
     summary:
-      "Known for radical transparency — publishing the true cost and factory behind each product — with a growing line of recycled materials and a no-virgin-plastic commitment.",
+      "Known for radical transparency, publishing the true cost and named factory behind each piece, with a growing line of recycled materials and a no virgin plastic commitment.",
     website: "https://everlane.com",
     materials: ["Organic cotton", "ReNew recycled polyester", "Recycled cashmere"],
     certifications: [
