@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { MultiSelect } from "./MultiSelect";
 import { BrandCardImage } from "./BrandCardImage";
 import { MatchPanel } from "./MatchPanel";
+import { MatchHero } from "./MatchHero";
 import {
   PRICE_BANDS,
   countActive,
@@ -48,6 +49,10 @@ interface Props<B extends Brand> {
   // Optional personal-match config. When provided, a "Find your match" panel
   // is shown above the filter bar and ranks brands by fit for the user.
   matchConfig?: MatchConfig<B>;
+  // When true, render Match as an expanded HERO section at the top of the
+  // page with a sticky bar on scroll (used on /clothing). Otherwise render
+  // the compact collapsed MatchPanel (used on /skincare).
+  matchHero?: boolean;
 }
 
 // Animated counter for "12 → 8".
@@ -81,6 +86,7 @@ export function BrandListing<B extends Brand>({
   cardIcons,
   getCardBadges,
   matchConfig,
+  matchHero,
 }: Props<B>) {
   const [f, setF] = useState<BrandFilterState>(() => makeEmpty(config));
   const [match, setMatch] = useState<MatchState>(() =>
@@ -146,8 +152,16 @@ export function BrandListing<B extends Brand>({
 
   return (
     <div className="mt-6 space-y-6">
-      {/* Match panel (optional) */}
-      {matchConfig && (
+      {/* Match — hero on /clothing, compact collapsed panel on /skincare. */}
+      {matchConfig && matchHero && (
+        <MatchHero
+          config={matchConfig}
+          state={match}
+          onChange={setMatch}
+          onReset={() => setMatch(makeEmptyMatch(matchConfig))}
+        />
+      )}
+      {matchConfig && !matchHero && (
         <MatchPanel
           config={matchConfig}
           state={match}
@@ -155,6 +169,8 @@ export function BrandListing<B extends Brand>({
           onReset={() => setMatch(makeEmptyMatch(matchConfig))}
         />
       )}
+
+
 
       {/* Filter bar */}
       <div>

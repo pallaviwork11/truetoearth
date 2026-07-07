@@ -49,6 +49,7 @@ function ClothingPage() {
         brands={CLOTHING_BRANDS}
         config={CLOTHING_FILTERS}
         matchConfig={CLOTHING_MATCH}
+        matchHero
         detailTo="/clothing/$brand"
         getCardBadges={(b) => getClothingBrandBadges(b)}
       />
