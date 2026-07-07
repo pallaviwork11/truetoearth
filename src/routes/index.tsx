@@ -28,7 +28,7 @@ function Hero() {
           The genuinely better versions of things you already buy.
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/75">
-          Sustainable products, filtered by what you care about.
+          Thoughtful brands, matched to what you value.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Link
