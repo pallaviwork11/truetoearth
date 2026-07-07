@@ -68,7 +68,7 @@ export function makeEmptyMatch<B extends { priceBand: PriceBand }>(
 }
 
 export function totalWeight(state: MatchState): number {
-  return Object.values(state).reduce((a, b) => a + b, 0);
+  return Object.values(state).reduce<number>((a, b) => a + b, 0);
 }
 
 export interface MatchResult {
