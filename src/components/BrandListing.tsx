@@ -17,17 +17,26 @@ import {
 type Brand = {
   id: string;
   name: string;
-  tagline: string;
+  tagline?: string;
+  knownFor?: string;
   priceBand: PriceBand;
   image?: string;
 };
+
+export interface CardBadge {
+  icon: string;
+  label: string;
+  description: string;
+}
 
 interface Props<B extends Brand> {
   brands: B[];
   config: FilterConfig<B>;
   detailTo: "/clothing/$brand" | "/skincare/$brand";
-  // icons shown on the card (matches the value chips vibe)
-  cardIcons: { key: keyof B & string; icon: string; title: string }[];
+  // Legacy inline icon row (used by skincare). Optional.
+  cardIcons?: { key: keyof B & string; icon: string; title: string }[];
+  // Badge pills row (used by clothing). If provided, shown instead of cardIcons.
+  getCardBadges?: (brand: B) => CardBadge[];
 }
 
 // Animated counter for "12 → 8".
