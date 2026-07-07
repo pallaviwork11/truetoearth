@@ -245,26 +245,103 @@ export function BrandListing<B extends Brand>({
                   <div className="truncate font-serif text-xl text-foreground">
                     {b.name}
                   </div>
-                  <div className="mt-1 line-clamp-2 text-sm text-foreground/70">
-                    {b.tagline}
-                  </div>
+                  {(b.knownFor || b.tagline) && (
+                    <div className="mt-1 line-clamp-2 text-sm text-foreground/70">
+                      {b.knownFor ? (
+                        <span>
+                          <span className="text-muted-foreground">Known for </span>
+                          {b.knownFor}
+                        </span>
+                      ) : (
+                        b.tagline
+                      )}
+                    </div>
+                  )}
                 </div>
                 <div className="shrink-0 rounded-full border border-border px-2.5 py-0.5 font-serif text-sm text-foreground/80">
                   {b.priceBand}
                 </div>
               </div>
-              <div className="mt-3 flex flex-wrap gap-1.5 text-base leading-none">
-                {cardIcons
-                  .filter((c) => (b as any)[c.key])
-                  .map((c) => (
-                    <span key={c.key} title={c.title}>
-                      {c.icon}
-                    </span>
-                  ))}
-              </div>
+              {getCardBadges ? (
+                <BadgeRow badges={getCardBadges(b)} max={4} />
+              ) : cardIcons ? (
+                <div className="mt-3 flex flex-wrap gap-1.5 text-base leading-none">
+                  {cardIcons
+                    .filter((c) => (b as any)[c.key])
+                    .map((c) => (
+                      <span key={c.key} title={c.title}>
+                        {c.icon}
+                      </span>
+                    ))}
+                </div>
+              ) : null}
             </div>
           </Link>
         ))}
+        {filtered.length === 0 && (
+          <div className="col-span-full rounded-2xl border border-dashed border-border/70 p-10 text-center animate-fade-in">
+            <p className="font-serif text-lg italic text-foreground/70">
+              Nothing matches all of those, yet.
+            </p>
+            <button
+              onClick={clearAll}
+              className="mt-4 text-sm text-primary underline underline-offset-4"
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// Small earned-distinction pill. Uses native title tooltip so it works on
+// touch (long-press) and doesn't require extra JS.
+export function BrandBadge({
+  badge,
+  size = "sm",
+}: {
+  badge: CardBadge;
+  size?: "sm" | "md";
+}) {
+  const pad = size === "md" ? "px-3 py-1 text-xs" : "px-2.5 py-0.5 text-[11px]";
+  return (
+    <span
+      title={badge.description}
+      className={`inline-flex items-center gap-1 rounded-full bg-secondary/60 ${pad} font-medium text-secondary-foreground ring-1 ring-inset ring-primary/15 transition-colors hover:bg-secondary`}
+    >
+      <span aria-hidden="true" className="text-sm leading-none">
+        {badge.icon}
+      </span>
+      <span className="whitespace-nowrap">{badge.label}</span>
+    </span>
+  );
+}
+
+function BadgeRow({ badges, max }: { badges: CardBadge[]; max: number }) {
+  if (!badges.length) return null;
+  const shown = badges.slice(0, max);
+  const extra = badges.length - shown.length;
+  return (
+    <div className="mt-3 flex flex-wrap gap-1.5">
+      {shown.map((b) => (
+        <BrandBadge key={b.label} badge={b} />
+      ))}
+      {extra > 0 && (
+        <span
+          title={badges
+            .slice(max)
+            .map((b) => `${b.icon} ${b.label}`)
+            .join(" · ")}
+          className="inline-flex items-center rounded-full bg-accent/60 px-2.5 py-0.5 text-[11px] font-medium text-foreground/70"
+        >
+          +{extra}
+        </span>
+      )}
+    </div>
+  );
+}
         {filtered.length === 0 && (
           <div className="col-span-full rounded-2xl border border-dashed border-border/70 p-10 text-center animate-fade-in">
             <p className="font-serif text-lg italic text-foreground/70">
