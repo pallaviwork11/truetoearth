@@ -4,6 +4,7 @@ import { BrandListing } from "../components/BrandListing";
 import {
   SKINCARE_BRANDS,
   SKINCARE_FILTERS,
+  SKINCARE_MATCH,
   getSkincareBrandBadges,
 } from "../data/skincare";
 
@@ -48,6 +49,7 @@ function SkincarePage() {
       <BrandListing
         brands={SKINCARE_BRANDS}
         config={SKINCARE_FILTERS}
+        matchConfig={SKINCARE_MATCH}
         detailTo="/skincare/$brand"
         getCardBadges={(b) => getSkincareBrandBadges(b)}
       />

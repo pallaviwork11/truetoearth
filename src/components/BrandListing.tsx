@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { MultiSelect } from "./MultiSelect";
 import { BrandCardImage } from "./BrandCardImage";
+import { MatchPanel } from "./MatchPanel";
 import {
   PRICE_BANDS,
   countActive,
@@ -13,6 +14,13 @@ import {
   type FilterConfig,
   type PriceBand,
 } from "../lib/brand-filters";
+import {
+  makeEmptyMatch,
+  scoreBrand,
+  totalWeight,
+  type MatchConfig,
+  type MatchState,
+} from "../lib/brand-match";
 
 type Brand = {
   id: string;
@@ -37,6 +45,9 @@ interface Props<B extends Brand> {
   cardIcons?: { key: keyof B & string; icon: string; title: string }[];
   // Badge pills row (used by clothing). If provided, shown instead of cardIcons.
   getCardBadges?: (brand: B) => CardBadge[];
+  // Optional personal-match config. When provided, a "Find your match" panel
+  // is shown above the filter bar and ranks brands by fit for the user.
+  matchConfig?: MatchConfig<B>;
 }
 
 // Animated counter for "12 → 8".
@@ -69,15 +80,30 @@ export function BrandListing<B extends Brand>({
   detailTo,
   cardIcons,
   getCardBadges,
+  matchConfig,
 }: Props<B>) {
   const [f, setF] = useState<BrandFilterState>(() => makeEmpty(config));
+  const [match, setMatch] = useState<MatchState>(() =>
+    matchConfig ? makeEmptyMatch(matchConfig) : {},
+  );
+  const matchActive = !!matchConfig && totalWeight(match) > 0;
 
   const filtered = useMemo(
     () => brands.filter((b) => matchesBrand(b, f, config)),
     [brands, f, config],
   );
 
+  const scored = useMemo(() => {
+    if (!matchConfig || !matchActive) {
+      return filtered.map((b) => ({ brand: b, score: 0, topOn: [] as string[] }));
+    }
+    return filtered
+      .map((b) => ({ brand: b, ...scoreBrand(b, match, matchConfig) }))
+      .sort((a, b) => b.score - a.score);
+  }, [filtered, match, matchConfig, matchActive]);
+
   const displayCount = useAnimatedNumber(filtered.length);
+
 
   function optionsFor(key: keyof B & string) {
     const all = deriveArrayOptions(brands, key);
@@ -119,71 +145,85 @@ export function BrandListing<B extends Brand>({
   const clearAll = () => setF(makeEmpty(config));
 
   return (
-    <div className="mt-6">
+    <div className="mt-6 space-y-6">
+      {/* Match panel (optional) */}
+      {matchConfig && (
+        <MatchPanel
+          config={matchConfig}
+          state={match}
+          onChange={setMatch}
+          onReset={() => setMatch(makeEmptyMatch(matchConfig))}
+        />
+      )}
+
       {/* Filter bar */}
-      <div className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">
-        What matters to you?
-      </div>
-      <div className="-mx-6 overflow-x-auto px-6">
-        <div className="flex flex-nowrap items-center gap-2 pb-2 md:flex-wrap">
-          {/* Price */}
-          <div className="flex h-11 shrink-0 items-center gap-1 rounded-full border border-border bg-card p-1">
-            {PRICE_BANDS.map((b) => {
-              const on = f.price.includes(b);
+      <div>
+        <div className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">
+          What matters to you?
+        </div>
+        {/* Mobile: horizontal scroll (chips only, dropdowns open in portal/sheet).
+            Desktop (md+): wraps to multiple rows so all filters are visible. */}
+        <div className="-mx-6 overflow-x-auto px-6 md:mx-0 md:overflow-visible md:px-0">
+          <div className="flex flex-nowrap items-center gap-2 pb-2 md:flex-wrap md:pb-0">
+            {/* Price */}
+            <div className="flex h-11 shrink-0 items-center gap-1 rounded-full border border-border bg-card p-1">
+              {PRICE_BANDS.map((b) => {
+                const on = f.price.includes(b);
+                return (
+                  <button
+                    key={b}
+                    type="button"
+                    onClick={() => togglePrice(b)}
+                    className={`min-w-[44px] rounded-full px-3 py-1.5 font-serif text-sm transition-all duration-200 ${
+                      on
+                        ? "scale-[1.03] bg-secondary text-secondary-foreground shadow-soft"
+                        : "text-foreground/70 hover:text-foreground"
+                    }`}
+                    aria-pressed={on}
+                  >
+                    {b}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Array multi-selects */}
+            {config.arrayFacets.map((facet) => (
+              <MultiSelect
+                key={facet.key}
+                label={facet.label}
+                selected={f.arrays[facet.key] ?? []}
+                options={optionsFor(facet.key)}
+                onChange={(next) => setArray(facet.key, next)}
+              />
+            ))}
+
+            {/* Boolean value chips */}
+            {config.boolFacets.map((b) => {
+              const on = !!f.bools[b.key];
               return (
                 <button
-                  key={b}
+                  key={b.key}
                   type="button"
-                  onClick={() => togglePrice(b)}
-                  className={`min-w-[44px] rounded-full px-3 py-1.5 font-serif text-sm transition-all duration-200 ${
+                  onClick={() => setBool(b.key, !on)}
+                  className={`inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm transition-all duration-200 ${
                     on
-                      ? "scale-[1.03] bg-secondary text-secondary-foreground shadow-soft"
-                      : "text-foreground/70 hover:text-foreground"
+                      ? "scale-[1.03] bg-primary text-primary-foreground shadow-soft"
+                      : "bg-accent/60 text-foreground/80 hover:bg-accent"
                   }`}
                   aria-pressed={on}
                 >
-                  {b}
+                  <span>{b.icon}</span>
+                  {b.label}
                 </button>
               );
             })}
           </div>
-
-          {/* Array multi-selects */}
-          {config.arrayFacets.map((facet) => (
-            <MultiSelect
-              key={facet.key}
-              label={facet.label}
-              selected={f.arrays[facet.key] ?? []}
-              options={optionsFor(facet.key)}
-              onChange={(next) => setArray(facet.key, next)}
-            />
-          ))}
-
-          {/* Boolean value chips */}
-          {config.boolFacets.map((b) => {
-            const on = !!f.bools[b.key];
-            return (
-              <button
-                key={b.key}
-                type="button"
-                onClick={() => setBool(b.key, !on)}
-                className={`inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm transition-all duration-200 ${
-                  on
-                    ? "scale-[1.03] bg-primary text-primary-foreground shadow-soft"
-                    : "bg-accent/60 text-foreground/80 hover:bg-accent"
-                }`}
-                aria-pressed={on}
-              >
-                <span>{b.icon}</span>
-                {b.label}
-              </button>
-            );
-          })}
         </div>
       </div>
 
       {/* Count + active pills */}
-      <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+      <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className="text-foreground/70">
           <span
             key={filtered.length}
@@ -193,6 +233,14 @@ export function BrandListing<B extends Brand>({
           </span>{" "}
           {filtered.length === 1 ? "result" : "results"}
         </span>
+        {matchActive && (
+          <>
+            <span className="text-border">·</span>
+            <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-xs text-foreground/80 ring-1 ring-inset ring-primary/30">
+              Ranked by your match
+            </span>
+          </>
+        )}
         {active > 0 && (
           <>
             <span className="text-border">·</span>
@@ -229,16 +277,21 @@ export function BrandListing<B extends Brand>({
       </div>
 
       {/* Grid */}
-      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
-        {filtered.map((b) => (
+      <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+        {scored.map(({ brand: b, score, topOn }) => (
           <Link
             key={b.id}
             to={detailTo}
             params={{ brand: b.id }}
             className="shadow-soft group flex flex-col overflow-hidden rounded-2xl bg-card transition-all duration-300 animate-fade-in hover:-translate-y-1.5 hover:shadow-lift"
           >
-            <div className="aspect-[4/3] overflow-hidden bg-muted">
+            <div className="relative aspect-[4/3] overflow-hidden bg-muted">
               <BrandCardImage brandName={b.name} image={b.image} />
+              {matchActive && (
+                <div className="absolute left-3 top-3 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold text-primary-foreground shadow-soft">
+                  {score}% match
+                </div>
+              )}
             </div>
             <div className="flex flex-1 flex-col p-5">
               <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
@@ -263,6 +316,11 @@ export function BrandListing<B extends Brand>({
                   {b.priceBand}
                 </div>
               </div>
+              {matchActive && topOn.length > 0 && (
+                <div className="mt-2 truncate text-xs text-primary/80">
+                  Top on: {topOn.join(", ")}
+                </div>
+              )}
               {getCardBadges ? (
                 <BadgeRow badges={getCardBadges(b)} max={4} />
               ) : cardIcons ? (
@@ -296,6 +354,7 @@ export function BrandListing<B extends Brand>({
     </div>
   );
 }
+
 
 // Small earned-distinction pill. Uses native title tooltip so it works on
 // touch (long-press) and doesn't require extra JS.

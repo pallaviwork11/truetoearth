@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { useIsMobile } from "../hooks/use-mobile";
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
 export interface MultiSelectOption {
   value: string;
@@ -35,18 +36,14 @@ export function MultiSelect({
 
   const count = selected.length + (quickOption?.active ? 1 : 0);
 
-  const trigger = (
-    <button
-      type="button"
-      onClick={() => setOpen((v) => !v)}
-      className={`inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm transition-colors ${
-        count > 0
-          ? "border-primary/40 bg-primary/10 text-foreground"
-          : "border-border bg-card text-foreground/80 hover:bg-accent"
-      }`}
-      aria-haspopup="listbox"
-      aria-expanded={open}
-    >
+  const triggerClass = `inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm transition-colors ${
+    count > 0
+      ? "border-primary/40 bg-primary/10 text-foreground"
+      : "border-border bg-card text-foreground/80 hover:bg-accent"
+  }`;
+
+  const triggerInner = (
+    <>
       {label}
       {count > 0 && (
         <span className="ml-0.5 rounded-full bg-primary/20 px-1.5 py-0.5 text-[10px] font-medium">
@@ -54,7 +51,7 @@ export function MultiSelect({
         </span>
       )}
       <ChevronDown className="h-3.5 w-3.5" />
-    </button>
+    </>
   );
 
   const list = (
@@ -113,17 +110,26 @@ export function MultiSelect({
     </ul>
   );
 
-  return (
-    <div className="relative">
-      {trigger}
-      {open && (
-        <>
-          <div
-            className="fixed inset-0 z-40"
-            onClick={() => setOpen(false)}
-            aria-hidden="true"
-          />
-          {isMobile ? (
+  // Mobile: bottom sheet (keep existing behaviour).
+  if (isMobile) {
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className={triggerClass}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+        >
+          {triggerInner}
+        </button>
+        {open && (
+          <>
+            <div
+              className="fixed inset-0 z-40 bg-foreground/10"
+              onClick={() => setOpen(false)}
+              aria-hidden="true"
+            />
             <div className="fixed inset-x-0 bottom-0 z-50 rounded-t-2xl border-t border-border bg-card shadow-lift">
               <div className="flex items-center justify-between border-b border-border/60 px-4 py-3">
                 <span className="font-serif text-lg">{label}</span>
@@ -137,13 +143,32 @@ export function MultiSelect({
               </div>
               {list}
             </div>
-          ) : (
-            <div className="shadow-lift absolute left-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-2xl border border-border bg-card">
-              {list}
-            </div>
-          )}
-        </>
-      )}
-    </div>
+          </>
+        )}
+      </>
+    );
+  }
+
+  // Desktop: Radix Popover — portals to <body>, escapes any overflow clipping.
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button
+          type="button"
+          className={triggerClass}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+        >
+          {triggerInner}
+        </button>
+      </PopoverTrigger>
+      <PopoverContent
+        align="start"
+        sideOffset={8}
+        className="z-[60] w-72 overflow-hidden rounded-2xl border border-border bg-card p-0 shadow-lift"
+      >
+        {list}
+      </PopoverContent>
+    </Popover>
   );
 }

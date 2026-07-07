@@ -4,6 +4,7 @@ import { BrandListing } from "../components/BrandListing";
 import {
   CLOTHING_BRANDS,
   CLOTHING_FILTERS,
+  CLOTHING_MATCH,
   getClothingBrandBadges,
 } from "../data/clothing";
 
@@ -47,6 +48,7 @@ function ClothingPage() {
       <BrandListing
         brands={CLOTHING_BRANDS}
         config={CLOTHING_FILTERS}
+        matchConfig={CLOTHING_MATCH}
         detailTo="/clothing/$brand"
         getCardBadges={(b) => getClothingBrandBadges(b)}
       />
