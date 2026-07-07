@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Footprints, Sparkles, Shirt, ShoppingBag, Apple } from "lucide-react";
+
 import heroImage from "../assets/clay-hero.jpg";
 
 export const Route = createFileRoute("/")({
