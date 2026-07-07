@@ -14,6 +14,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SkincareIndexRouteImport } from './routes/skincare.index'
 import { Route as FootwearIndexRouteImport } from './routes/footwear.index'
 import { Route as ClothingIndexRouteImport } from './routes/clothing.index'
+import { Route as SkincareResultsRouteImport } from './routes/skincare.results'
 import { Route as SkincareBrandRouteImport } from './routes/skincare.$brand'
 import { Route as ClothingResultsRouteImport } from './routes/clothing.results'
 import { Route as ClothingBrandRouteImport } from './routes/clothing.$brand'
@@ -43,6 +44,11 @@ const FootwearIndexRoute = FootwearIndexRouteImport.update({
 const ClothingIndexRoute = ClothingIndexRouteImport.update({
   id: '/clothing/',
   path: '/clothing/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkincareResultsRoute = SkincareResultsRouteImport.update({
+  id: '/skincare/results',
+  path: '/skincare/results',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SkincareBrandRoute = SkincareBrandRouteImport.update({
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/clothing/$brand': typeof ClothingBrandRoute
   '/clothing/results': typeof ClothingResultsRoute
   '/skincare/$brand': typeof SkincareBrandRoute
+  '/skincare/results': typeof SkincareResultsRoute
   '/clothing/': typeof ClothingIndexRoute
   '/footwear/': typeof FootwearIndexRoute
   '/skincare/': typeof SkincareIndexRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/clothing/$brand': typeof ClothingBrandRoute
   '/clothing/results': typeof ClothingResultsRoute
   '/skincare/$brand': typeof SkincareBrandRoute
+  '/skincare/results': typeof SkincareResultsRoute
   '/clothing': typeof ClothingIndexRoute
   '/footwear': typeof FootwearIndexRoute
   '/skincare': typeof SkincareIndexRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/clothing/$brand': typeof ClothingBrandRoute
   '/clothing/results': typeof ClothingResultsRoute
   '/skincare/$brand': typeof SkincareBrandRoute
+  '/skincare/results': typeof SkincareResultsRoute
   '/clothing/': typeof ClothingIndexRoute
   '/footwear/': typeof FootwearIndexRoute
   '/skincare/': typeof SkincareIndexRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/clothing/$brand'
     | '/clothing/results'
     | '/skincare/$brand'
+    | '/skincare/results'
     | '/clothing/'
     | '/footwear/'
     | '/skincare/'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/clothing/$brand'
     | '/clothing/results'
     | '/skincare/$brand'
+    | '/skincare/results'
     | '/clothing'
     | '/footwear'
     | '/skincare'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/clothing/$brand'
     | '/clothing/results'
     | '/skincare/$brand'
+    | '/skincare/results'
     | '/clothing/'
     | '/footwear/'
     | '/skincare/'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   ClothingBrandRoute: typeof ClothingBrandRoute
   ClothingResultsRoute: typeof ClothingResultsRoute
   SkincareBrandRoute: typeof SkincareBrandRoute
+  SkincareResultsRoute: typeof SkincareResultsRoute
   ClothingIndexRoute: typeof ClothingIndexRoute
   FootwearIndexRoute: typeof FootwearIndexRoute
   SkincareIndexRoute: typeof SkincareIndexRoute
@@ -197,6 +210,13 @@ declare module '@tanstack/react-router' {
       path: '/clothing'
       fullPath: '/clothing/'
       preLoaderRoute: typeof ClothingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skincare/results': {
+      id: '/skincare/results'
+      path: '/skincare/results'
+      fullPath: '/skincare/results'
+      preLoaderRoute: typeof SkincareResultsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/skincare/$brand': {
@@ -243,6 +263,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClothingBrandRoute: ClothingBrandRoute,
   ClothingResultsRoute: ClothingResultsRoute,
   SkincareBrandRoute: SkincareBrandRoute,
+  SkincareResultsRoute: SkincareResultsRoute,
   ClothingIndexRoute: ClothingIndexRoute,
   FootwearIndexRoute: FootwearIndexRoute,
   SkincareIndexRoute: SkincareIndexRoute,
