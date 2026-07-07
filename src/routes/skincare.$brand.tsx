@@ -99,10 +99,7 @@ function SkincareBrandDetail() {
 
       <div className="mt-14 rounded-2xl border border-border/60 bg-card p-6 sm:p-8">
         <h2 className="font-serif text-2xl text-foreground">The full picture</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Plain facts, not grades. Where something isn't perfect or fully
-          disclosed, we say so — never as a mark against the brand.
-        </p>
+
         <dl className="mt-5 divide-y divide-border/60">
           {facts.map((row) => (
             <div
