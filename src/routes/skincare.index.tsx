@@ -49,6 +49,7 @@ function SkincarePage() {
       <BrandListing
         brands={SKINCARE_BRANDS}
         config={SKINCARE_FILTERS}
+        matchConfig={SKINCARE_MATCH}
         detailTo="/skincare/$brand"
         getCardBadges={(b) => getSkincareBrandBadges(b)}
       />
