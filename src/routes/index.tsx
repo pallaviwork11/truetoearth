@@ -32,7 +32,7 @@ function Hero() {
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Link
-            to="/footwear"
+            to="/clothing"
             className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 hover:bg-primary/90"
           >
             Start exploring
