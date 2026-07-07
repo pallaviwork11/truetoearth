@@ -14,14 +14,13 @@ import {
   type PriceBand,
 } from "../lib/brand-filters";
 
-interface Brand {
+type Brand = {
   id: string;
   name: string;
   tagline: string;
   priceBand: PriceBand;
   image?: string;
-  [key: string]: unknown;
-}
+};
 
 interface Props<B extends Brand> {
   brands: B[];
