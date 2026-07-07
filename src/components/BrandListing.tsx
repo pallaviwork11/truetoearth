@@ -68,6 +68,7 @@ export function BrandListing<B extends Brand>({
   config,
   detailTo,
   cardIcons,
+  getCardBadges,
 }: Props<B>) {
   const [f, setF] = useState<BrandFilterState>(() => makeEmpty(config));
 
