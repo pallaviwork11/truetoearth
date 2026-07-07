@@ -55,9 +55,12 @@ export const SKINCARE_FILTERS: FilterConfig<SkincareBrand> = {
     { key: "certifiedVegan", label: "Vegan", icon: "🌱" },
     { key: "refillable", label: "Refillable", icon: "♻️" },
     { key: "plasticFree", label: "Plastic-free", icon: "🚫" },
+    { key: "carbonNeutral", label: "Carbon-neutral", icon: "🌍" },
+    { key: "organicRich", label: "Organic-rich", icon: "🌿" },
     { key: "bCorp", label: "B Corp", icon: "✅" },
   ],
 };
+
 
 // Display order = curated order. No scoring, no sorting.
 export const SKINCARE_BRANDS: SkincareBrand[] = [
