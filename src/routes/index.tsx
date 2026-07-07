@@ -63,8 +63,8 @@ function Hero() {
 function HowItWorks() {
   const steps = [
     { n: "1", t: "Pick a category", d: "Clothing and skincare now. Footwear, bags and food, in time." },
-    { n: "2", t: "Filter by what matters", d: "Materials, ethics, price, longevity — you decide the trade-off." },
-    { n: "3", t: "Choose with confidence", d: "Only the ones that pass, laid out honestly, side by side." },
+    { n: "2", t: "Tell us what matters", d: "Refillable, fair labour, materials, price. You set the priorities." },
+    { n: "3", t: "Meet your matches", d: "See which brands fit you best, backed by honest facts." },
   ];
   return (
     <section className="border-y border-border/50 bg-card/40">
