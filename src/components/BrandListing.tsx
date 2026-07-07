@@ -99,12 +99,16 @@ export function BrandListing<B extends Brand>({
   matchHero,
   hideMatchUI,
   initialMatch,
+  match: controlledMatch,
+  onMatchChange,
   matchSummary,
 }: Props<B>) {
   const [f, setF] = useState<BrandFilterState>(() => makeEmpty(config));
-  const [match, setMatch] = useState<MatchState>(() =>
+  const [internalMatch, setInternalMatch] = useState<MatchState>(() =>
     initialMatch ?? (matchConfig ? makeEmptyMatch(matchConfig) : {}),
   );
+  const match = controlledMatch ?? internalMatch;
+  const setMatch = onMatchChange ?? setInternalMatch;
   const matchActive = !!matchConfig && totalWeight(match) > 0;
 
   const filtered = useMemo(
