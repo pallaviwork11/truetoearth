@@ -4,6 +4,7 @@ import { BrandListing } from "../components/BrandListing";
 import {
   SKINCARE_BRANDS,
   SKINCARE_FILTERS,
+  SKINCARE_MATCH,
   getSkincareBrandBadges,
 } from "../data/skincare";
 
