@@ -81,6 +81,77 @@ export const CLOTHING_BADGES: BadgeDef[] = [
   },
 ];
 
+// ============================================================================
+// SKINCARE BADGES — different vocabulary from clothing.
+// TO ADD A NEW SKINCARE BADGE:
+//   1. Add an entry to SKINCARE_BADGES below (key, icon, label, description).
+//   2. Add a matching boolean field on SkincareBrand in src/data/skincare.ts.
+//   3. Set it true on brands that have earned it — badge auto-appears on card,
+//      detail, and (if listed in SKINCARE_FILTERS.boolFacets) as a filter chip.
+// ============================================================================
+export const SKINCARE_BADGES: BadgeDef[] = [
+  {
+    key: "leapingBunny",
+    icon: "🐰",
+    label: "Leaping Bunny",
+    description: "Leaping Bunny certified — no animal testing at any stage of production.",
+  },
+  {
+    key: "certifiedVegan",
+    icon: "🌱",
+    label: "Certified Vegan",
+    description: "Independently verified vegan formulas (e.g. PETA-Approved Vegan).",
+  },
+  {
+    key: "refillable",
+    icon: "♻️",
+    label: "Refillable",
+    description: "Genuine refill system — return pouches, closed-loop bottles, or bulk refills.",
+  },
+  {
+    key: "plasticFree",
+    icon: "🚫",
+    label: "Plastic-Free",
+    description: "Plastic-free packaging or solid formats that skip the bottle entirely.",
+  },
+  {
+    key: "organicRich",
+    icon: "🌾",
+    label: "Organic-Rich",
+    description: "Formulas built on certified-organic botanicals across the range.",
+  },
+  {
+    key: "bCorp",
+    icon: "✅",
+    label: "B Corp",
+    description: "Certified B Corporation — verified social and environmental standards.",
+  },
+  {
+    key: "carbonNeutral",
+    icon: "🌍",
+    label: "Carbon-Neutral",
+    description: "Verified carbon-neutral operations or Climate Neutral certified.",
+  },
+  {
+    key: "onePercentPlanet",
+    icon: "🌏",
+    label: "1% for the Planet",
+    description: "Member of 1% for the Planet — 1% of revenue to environmental causes.",
+  },
+  {
+    key: "ewgVerified",
+    icon: "🔬",
+    label: "EWG Verified",
+    description: "EWG Verified — meets the Environmental Working Group's strictest ingredient standards.",
+  },
+  {
+    key: "biodynamic",
+    icon: "🌿",
+    label: "Biodynamic",
+    description: "Ingredients grown on certified biodynamic farms.",
+  },
+];
+
 export function getBadgesFor<T extends Record<string, any>>(
   brand: T,
   defs: BadgeDef[] = CLOTHING_BADGES,

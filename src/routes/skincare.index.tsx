@@ -1,7 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Sparkles } from "lucide-react";
 import { BrandListing } from "../components/BrandListing";
-import { SKINCARE_BRANDS, SKINCARE_FILTERS } from "../data/skincare";
+import {
+  SKINCARE_BRANDS,
+  SKINCARE_FILTERS,
+  getSkincareBrandBadges,
+} from "../data/skincare";
 
 export const Route = createFileRoute("/skincare/")({
   head: () => ({
@@ -10,12 +14,13 @@ export const Route = createFileRoute("/skincare/")({
       {
         name: "description",
         content:
-          "Genuinely sustainable skincare brands — filter by certification, packaging, and the values you care about.",
+          "Genuinely sustainable skincare brands — filter by certification, packaging, and the strengths you care about.",
       },
       { property: "og:title", content: "Skincare — The Better Choice" },
       {
         property: "og:description",
-        content: "Ten skincare brands worth using, filtered by what matters to you.",
+        content:
+          "Ten skincare brands worth using, presented with earned strengths and honest facts.",
       },
     ],
   }),
@@ -35,7 +40,8 @@ function SkincarePage() {
         </h1>
         <p className="mt-4 font-serif text-lg italic text-foreground/75">
           Ten brands where the formula, the packaging and the ethics all
-          hold up — filter by what matters most to you.
+          hold up — each shown with the strengths they've earned, never
+          scored or ranked against each other.
         </p>
       </div>
 
@@ -43,13 +49,7 @@ function SkincarePage() {
         brands={SKINCARE_BRANDS}
         config={SKINCARE_FILTERS}
         detailTo="/skincare/$brand"
-        cardIcons={[
-          { key: "refillable", icon: "♻️", title: "Refillable" },
-          { key: "plasticFree", icon: "🚫", title: "Plastic-free" },
-          { key: "crueltyFree", icon: "🐰", title: "Cruelty-free" },
-          { key: "vegan", icon: "🌱", title: "Vegan" },
-          { key: "carbonNeutral", icon: "🌍", title: "Carbon-neutral" },
-        ]}
+        getCardBadges={(b) => getSkincareBrandBadges(b)}
       />
     </div>
   );
