@@ -342,23 +342,6 @@ function BadgeRow({ badges, max }: { badges: CardBadge[]; max: number }) {
     </div>
   );
 }
-        {filtered.length === 0 && (
-          <div className="col-span-full rounded-2xl border border-dashed border-border/70 p-10 text-center animate-fade-in">
-            <p className="font-serif text-lg italic text-foreground/70">
-              Nothing matches all of those, yet.
-            </p>
-            <button
-              onClick={clearAll}
-              className="mt-4 text-sm text-primary underline underline-offset-4"
-            >
-              Clear filters
-            </button>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
 
 function Pill({
   children,
