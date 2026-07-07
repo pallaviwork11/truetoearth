@@ -50,9 +50,16 @@ interface Props<B extends Brand> {
   // is shown above the filter bar and ranks brands by fit for the user.
   matchConfig?: MatchConfig<B>;
   // When true, render Match as an expanded HERO section at the top of the
-  // page with a sticky bar on scroll (used on /clothing). Otherwise render
-  // the compact collapsed MatchPanel (used on /skincare).
+  // page with a sticky bar on scroll (used on /clothing single-page mode).
   matchHero?: boolean;
+  // When true, DON'T render any match-editing UI here — the parent route
+  // owns priority-setting (used on /clothing/results). Ranking still applies.
+  hideMatchUI?: boolean;
+  // Optional starting match state (used on /clothing/results, decoded from URL).
+  initialMatch?: MatchState;
+  // Slim summary rendered where the match UI would sit (e.g. "Ranked by
+  // your priorities" + Adjust). Only shown when hideMatchUI is true.
+  matchSummary?: React.ReactNode;
 }
 
 // Animated counter for "12 → 8".
@@ -87,10 +94,13 @@ export function BrandListing<B extends Brand>({
   getCardBadges,
   matchConfig,
   matchHero,
+  hideMatchUI,
+  initialMatch,
+  matchSummary,
 }: Props<B>) {
   const [f, setF] = useState<BrandFilterState>(() => makeEmpty(config));
   const [match, setMatch] = useState<MatchState>(() =>
-    matchConfig ? makeEmptyMatch(matchConfig) : {},
+    initialMatch ?? (matchConfig ? makeEmptyMatch(matchConfig) : {}),
   );
   const matchActive = !!matchConfig && totalWeight(match) > 0;
 
@@ -152,8 +162,8 @@ export function BrandListing<B extends Brand>({
 
   return (
     <div className="mt-6 space-y-6">
-      {/* Match — hero on /clothing, compact collapsed panel on /skincare. */}
-      {matchConfig && matchHero && (
+      {/* Match UI — hidden entirely when the parent route owns priorities. */}
+      {!hideMatchUI && matchConfig && matchHero && (
         <MatchHero
           config={matchConfig}
           state={match}
@@ -161,7 +171,7 @@ export function BrandListing<B extends Brand>({
           onReset={() => setMatch(makeEmptyMatch(matchConfig))}
         />
       )}
-      {matchConfig && !matchHero && (
+      {!hideMatchUI && matchConfig && !matchHero && (
         <MatchPanel
           config={matchConfig}
           state={match}
@@ -169,6 +179,7 @@ export function BrandListing<B extends Brand>({
           onReset={() => setMatch(makeEmptyMatch(matchConfig))}
         />
       )}
+      {hideMatchUI && matchSummary}
 
 
 

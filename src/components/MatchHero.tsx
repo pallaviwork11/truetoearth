@@ -18,7 +18,7 @@ interface Props<B extends { priceBand: any }> {
 
 const STEPS: MatchWeight[] = [0, 1, 2, 3];
 
-function DimensionsGrid<B extends { priceBand: any }>({
+export function DimensionsGrid<B extends { priceBand: any }>({
   config,
   state,
   onChange,

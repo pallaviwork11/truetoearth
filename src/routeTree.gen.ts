@@ -15,6 +15,7 @@ import { Route as SkincareIndexRouteImport } from './routes/skincare.index'
 import { Route as FootwearIndexRouteImport } from './routes/footwear.index'
 import { Route as ClothingIndexRouteImport } from './routes/clothing.index'
 import { Route as SkincareBrandRouteImport } from './routes/skincare.$brand'
+import { Route as ClothingResultsRouteImport } from './routes/clothing.results'
 import { Route as ClothingBrandRouteImport } from './routes/clothing.$brand'
 import { Route as FootwearSubcategoryIndexRouteImport } from './routes/footwear.$subcategory.index'
 import { Route as FootwearSubcategoryProductRouteImport } from './routes/footwear.$subcategory.$product'
@@ -49,6 +50,11 @@ const SkincareBrandRoute = SkincareBrandRouteImport.update({
   path: '/skincare/$brand',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClothingResultsRoute = ClothingResultsRouteImport.update({
+  id: '/clothing/results',
+  path: '/clothing/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ClothingBrandRoute = ClothingBrandRouteImport.update({
   id: '/clothing/$brand',
   path: '/clothing/$brand',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/clothing/$brand': typeof ClothingBrandRoute
+  '/clothing/results': typeof ClothingResultsRoute
   '/skincare/$brand': typeof SkincareBrandRoute
   '/clothing/': typeof ClothingIndexRoute
   '/footwear/': typeof FootwearIndexRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/clothing/$brand': typeof ClothingBrandRoute
+  '/clothing/results': typeof ClothingResultsRoute
   '/skincare/$brand': typeof SkincareBrandRoute
   '/clothing': typeof ClothingIndexRoute
   '/footwear': typeof FootwearIndexRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/clothing/$brand': typeof ClothingBrandRoute
+  '/clothing/results': typeof ClothingResultsRoute
   '/skincare/$brand': typeof SkincareBrandRoute
   '/clothing/': typeof ClothingIndexRoute
   '/footwear/': typeof FootwearIndexRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/clothing/$brand'
+    | '/clothing/results'
     | '/skincare/$brand'
     | '/clothing/'
     | '/footwear/'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/clothing/$brand'
+    | '/clothing/results'
     | '/skincare/$brand'
     | '/clothing'
     | '/footwear'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/clothing/$brand'
+    | '/clothing/results'
     | '/skincare/$brand'
     | '/clothing/'
     | '/footwear/'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ClothingBrandRoute: typeof ClothingBrandRoute
+  ClothingResultsRoute: typeof ClothingResultsRoute
   SkincareBrandRoute: typeof SkincareBrandRoute
   ClothingIndexRoute: typeof ClothingIndexRoute
   FootwearIndexRoute: typeof FootwearIndexRoute
@@ -193,6 +206,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SkincareBrandRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/clothing/results': {
+      id: '/clothing/results'
+      path: '/clothing/results'
+      fullPath: '/clothing/results'
+      preLoaderRoute: typeof ClothingResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/clothing/$brand': {
       id: '/clothing/$brand'
       path: '/clothing/$brand'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ClothingBrandRoute: ClothingBrandRoute,
+  ClothingResultsRoute: ClothingResultsRoute,
   SkincareBrandRoute: SkincareBrandRoute,
   ClothingIndexRoute: ClothingIndexRoute,
   FootwearIndexRoute: FootwearIndexRoute,
