@@ -20,8 +20,13 @@ export function SiteFooter() {
             </div>
             <ul className="space-y-2">
               <li>
-                <Link to="/footwear" className="hover:text-primary">
-                  Footwear
+                <Link to="/clothing" className="hover:text-primary">
+                  Clothing
+                </Link>
+              </li>
+              <li>
+                <Link to="/skincare" className="hover:text-primary">
+                  Skincare
                 </Link>
               </li>
               <li>
