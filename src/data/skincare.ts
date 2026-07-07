@@ -67,7 +67,7 @@ export const SKINCARE_BRANDS: SkincareBrand[] = [
     knownFor: "Fully refillable high-performance skincare",
     priceBand: "€€€",
     summary:
-      "The world's-first fully refillable skincare line — high-performance actives in glass bottles you refill from return pouches, not replace. Leaping Bunny certified and plastic-free in shipping.",
+      "The first fully refillable skincare line, delivering high-performance actives in glass bottles you refill from return pouches, Leaping Bunny certified and plastic-free.",
     website: "https://activistskincare.com",
     keyIngredients: [
       "Vitamin C",
@@ -92,7 +92,7 @@ export const SKINCARE_BRANDS: SkincareBrand[] = [
     knownFor: "Refillable, B Corp, 100% vegan",
     priceBand: "€€",
     summary:
-      "A Canadian B Corp built around refills — bamboo compacts, magnetic pans and seed-paper packaging, with formulas that are 75% organic and fully vegan. One of the most complete refill systems in clean beauty.",
+      "A Canadian B Corp built around refills, with bamboo compacts and seed-paper packaging, formulas that are 75% organic and fully vegan.",
     website: "https://elatebeauty.com",
     keyIngredients: [
       "~75% organic botanicals",
@@ -115,7 +115,7 @@ export const SKINCARE_BRANDS: SkincareBrand[] = [
     knownFor: "Returnable aluminum, carbon-neutral",
     priceBand: "€€",
     summary:
-      "A B Corp that replaced bathroom plastic with returnable aluminum bottles — send the empties back, they sanitize and refill. Woman-owned, carbon-neutral, and fully vegan.",
+      "A B Corp that replaced bathroom plastic with returnable aluminium bottles you send back to be refilled, woman-owned, carbon-neutral and fully vegan.",
     website: "https://plaineproducts.com",
     keyIngredients: ["Plant-based, non-GMO", "Sulfate/paraben-free"],
     certifications: ["B Corp", "Leaping Bunny", "1% for the Planet"],
@@ -136,7 +136,7 @@ export const SKINCARE_BRANDS: SkincareBrand[] = [
     knownFor: "Affordable, heavily-certified clean skincare",
     priceBand: "€",
     summary:
-      "Affordable clean skincare — sold at Target — with a serious certification stack: B Corp, Climate Neutral, 1% for the Planet, and carbon-footprint labels on the packaging. Accessible sustainability.",
+      "Affordable clean skincare with a rare depth of certification, B Corp, Climate Neutral and Leaping Bunny, with a carbon-footprint label on every product.",
     website: "https://cocokind.com",
     keyIngredients: ["Organic-forward plant actives (coconut oil, matcha)"],
     certifications: ["B Corp", "Leaping Bunny", "Climate Neutral", "1% for the Planet"],
@@ -155,7 +155,7 @@ export const SKINCARE_BRANDS: SkincareBrand[] = [
     knownFor: "Skin-first clean makeup, recycled packaging",
     priceBand: "€€€",
     summary:
-      "Skin-first tinted essentials in recycled aluminum and glass, with refillable complexion products and a searchable ingredient database. Leaping Bunny certified, and transparent about what isn't perfect.",
+      "Skin-first tinted essentials in recycled aluminium and glass, with refillable complexion products and full ingredient transparency, Leaping Bunny certified.",
     website: "https://iliabeauty.com",
     keyIngredients: [
       "Squalane",
@@ -177,7 +177,7 @@ export const SKINCARE_BRANDS: SkincareBrand[] = [
     knownFor: "Zero-waste, palm-oil-free, refillable",
     priceBand: "€€",
     summary:
-      "Small-batch, palm-oil-free skincare with a genuinely zero-waste refill system and compostable packaging. Leaping Bunny certified with organic, regeneratively-sourced ingredients.",
+      "Small-batch, palm-oil-free skincare with a genuinely zero-waste refill system and compostable packaging, made from organic, regeneratively sourced botanicals.",
     website: "https://meowmeowtweet.com",
     keyIngredients: [
       "Organic, regeneratively-sourced botanicals",
@@ -199,7 +199,7 @@ export const SKINCARE_BRANDS: SkincareBrand[] = [
     knownFor: "Certified-organic, vegan, widely available",
     priceBand: "€€",
     summary:
-      "Australian certified-organic makeup and skincare — vegan, cruelty-free, and made to a \"Pure Products\" standard, with a mail-back empties programme. Among the widest-shipping brands here.",
+      "Certified-organic makeup and skincare that is fully vegan and cruelty-free, with a mail-back empties programme and some of the widest shipping reach here.",
     website: "https://inikaorganic.com",
     keyIngredients: ["Certified-organic botanicals", "Natural-origin focus"],
     certifications: ["Certified organic", "PETA Vegan", "Leaping Bunny"],
@@ -216,7 +216,7 @@ export const SKINCARE_BRANDS: SkincareBrand[] = [
     knownFor: "Biodynamic farm-grown, carbon-neutral",
     priceBand: "€€€",
     summary:
-      "Italian skincare and haircare grown on the brand's own biodynamic farm, made with 100% renewable energy and packaged in glass and aluminum. PETA vegan and carbon-neutral.",
+      "Italian skincare grown on the brand's own biodynamic farm, made with renewable energy and packaged in glass and aluminium, PETA vegan and carbon-neutral.",
     website: "https://oway.com",
     keyIngredients: ["90–95% botanical", "Biodynamic farm-grown in Italy"],
     certifications: ["PETA Vegan", "Carbon-neutral"],
@@ -233,7 +233,7 @@ export const SKINCARE_BRANDS: SkincareBrand[] = [
     knownFor: "EWG-verified, plastic-free solids",
     priceBand: "€",
     summary:
-      "EWG-verified, plant-based skincare in plastic-free solid formats — bars and solids that cut out the bottle entirely. Vegan, cruelty-free, and plants a tree per purchase.",
+      "EWG-verified, plant-based skincare in plastic-free solid formats that cut out the bottle entirely, vegan, cruelty-free and tree-planting with every purchase.",
     website: "https://attitudeliving.com",
     keyIngredients: ["92.9% natural-origin, plant-based"],
     certifications: ["EWG Verified"],
@@ -250,7 +250,7 @@ export const SKINCARE_BRANDS: SkincareBrand[] = [
     knownFor: "Plant-powered, plastic-negative",
     priceBand: "€€",
     summary:
-      "Plant-powered skincare with no petrochemicals or synthetic fragrance, from a plastic-negative, carbon-neutral brand. Gender-inclusive essentials with a clean formulation focus.",
+      "Plant-powered skincare free of petrochemicals and synthetic fragrance, from a plastic-negative, carbon-neutral brand with a clean formulation focus.",
     website: "https://ursamajor.com",
     keyIngredients: [
       "Sea fennel",
