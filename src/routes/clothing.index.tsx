@@ -48,6 +48,7 @@ function ClothingPage() {
       <BrandListing
         brands={CLOTHING_BRANDS}
         config={CLOTHING_FILTERS}
+        matchConfig={CLOTHING_MATCH}
         detailTo="/clothing/$brand"
         getCardBadges={(b) => getClothingBrandBadges(b)}
       />
