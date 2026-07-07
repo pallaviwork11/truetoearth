@@ -25,7 +25,7 @@ function Hero() {
           A quiet guide to better things
         </span>
         <h1 className="mt-6 font-serif text-5xl leading-[1.05] tracking-tight text-foreground sm:text-6xl md:text-7xl">
-          The genuinely better versions of things you already buy.
+          Because how it's made matters.
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/75">
           Thoughtful brands, matched to what you value.
