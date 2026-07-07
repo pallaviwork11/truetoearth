@@ -1,0 +1,294 @@
+import { useMemo, useState, useEffect, useRef } from "react";
+import { Link } from "@tanstack/react-router";
+import { X } from "lucide-react";
+import { MultiSelect } from "./MultiSelect";
+import { BrandCardImage } from "./BrandCardImage";
+import {
+  PRICE_BANDS,
+  countActive,
+  deriveArrayOptions,
+  makeEmpty,
+  matchesBrand,
+  type BrandFilterState,
+  type FilterConfig,
+  type PriceBand,
+} from "../lib/brand-filters";
+
+interface Brand {
+  id: string;
+  name: string;
+  tagline: string;
+  priceBand: PriceBand;
+  image?: string;
+  [key: string]: unknown;
+}
+
+interface Props<B extends Brand> {
+  brands: B[];
+  config: FilterConfig<B>;
+  detailTo: "/clothing/$brand" | "/skincare/$brand";
+  // icons shown on the card (matches the value chips vibe)
+  cardIcons: { key: keyof B & string; icon: string; title: string }[];
+}
+
+// Animated counter for "12 → 8".
+function useAnimatedNumber(value: number) {
+  const [display, setDisplay] = useState(value);
+  const from = useRef(value);
+  useEffect(() => {
+    if (display === value) return;
+    from.current = display;
+    const start = performance.now();
+    const dur = 320;
+    let raf = 0;
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const cur = Math.round(from.current + (value - from.current) * eased);
+      setDisplay(cur);
+      if (t < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value]);
+  return display;
+}
+
+export function BrandListing<B extends Brand>({
+  brands,
+  config,
+  detailTo,
+  cardIcons,
+}: Props<B>) {
+  const [f, setF] = useState<BrandFilterState>(() => makeEmpty(config));
+
+  const filtered = useMemo(
+    () => brands.filter((b) => matchesBrand(b, f, config)),
+    [brands, f, config],
+  );
+
+  const displayCount = useAnimatedNumber(filtered.length);
+
+  function optionsFor(key: keyof B & string) {
+    const all = deriveArrayOptions(brands, key);
+    const baseline = brands.filter((b) => matchesBrand(b, f, config, key));
+    return all.map((value) => {
+      const count = baseline.filter((b) =>
+        ((b as any)[key] as string[]).includes(value),
+      ).length;
+      return { value, label: value, count, disabled: count === 0 };
+    });
+  }
+
+  const togglePrice = (v: PriceBand) =>
+    setF((prev) => ({
+      ...prev,
+      price: prev.price.includes(v)
+        ? prev.price.filter((x) => x !== v)
+        : [...prev.price, v],
+    }));
+
+  const setArray = (key: string, next: string[]) =>
+    setF((prev) => ({ ...prev, arrays: { ...prev.arrays, [key]: next } }));
+
+  const toggleArrayValue = (key: string, v: string) =>
+    setF((prev) => ({
+      ...prev,
+      arrays: {
+        ...prev.arrays,
+        [key]: prev.arrays[key].includes(v)
+          ? prev.arrays[key].filter((x) => x !== v)
+          : [...prev.arrays[key], v],
+      },
+    }));
+
+  const setBool = (key: string, val: boolean) =>
+    setF((prev) => ({ ...prev, bools: { ...prev.bools, [key]: val } }));
+
+  const active = countActive(f);
+  const clearAll = () => setF(makeEmpty(config));
+
+  return (
+    <div className="mt-6">
+      {/* Filter bar */}
+      <div className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">
+        What matters to you?
+      </div>
+      <div className="-mx-6 overflow-x-auto px-6">
+        <div className="flex flex-nowrap items-center gap-2 pb-2 md:flex-wrap">
+          {/* Price */}
+          <div className="flex h-11 shrink-0 items-center gap-1 rounded-full border border-border bg-card p-1">
+            {PRICE_BANDS.map((b) => {
+              const on = f.price.includes(b);
+              return (
+                <button
+                  key={b}
+                  type="button"
+                  onClick={() => togglePrice(b)}
+                  className={`min-w-[44px] rounded-full px-3 py-1.5 font-serif text-sm transition-all duration-200 ${
+                    on
+                      ? "scale-[1.03] bg-secondary text-secondary-foreground shadow-soft"
+                      : "text-foreground/70 hover:text-foreground"
+                  }`}
+                  aria-pressed={on}
+                >
+                  {b}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Array multi-selects */}
+          {config.arrayFacets.map((facet) => (
+            <MultiSelect
+              key={facet.key}
+              label={facet.label}
+              selected={f.arrays[facet.key] ?? []}
+              options={optionsFor(facet.key)}
+              onChange={(next) => setArray(facet.key, next)}
+            />
+          ))}
+
+          {/* Boolean value chips */}
+          {config.boolFacets.map((b) => {
+            const on = !!f.bools[b.key];
+            return (
+              <button
+                key={b.key}
+                type="button"
+                onClick={() => setBool(b.key, !on)}
+                className={`inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm transition-all duration-200 ${
+                  on
+                    ? "scale-[1.03] bg-primary text-primary-foreground shadow-soft"
+                    : "bg-accent/60 text-foreground/80 hover:bg-accent"
+                }`}
+                aria-pressed={on}
+              >
+                <span>{b.icon}</span>
+                {b.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Count + active pills */}
+      <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+        <span className="text-foreground/70">
+          <span
+            key={filtered.length}
+            className="inline-block tabular-nums animate-fade-in"
+          >
+            {displayCount}
+          </span>{" "}
+          {filtered.length === 1 ? "result" : "results"}
+        </span>
+        {active > 0 && (
+          <>
+            <span className="text-border">·</span>
+            {f.price.map((v) => (
+              <Pill key={"p" + v} onRemove={() => togglePrice(v as PriceBand)}>
+                {v}
+              </Pill>
+            ))}
+            {config.arrayFacets.flatMap((facet) =>
+              (f.arrays[facet.key] ?? []).map((v) => (
+                <Pill
+                  key={facet.key + v}
+                  onRemove={() => toggleArrayValue(facet.key, v)}
+                >
+                  {v}
+                </Pill>
+              )),
+            )}
+            {config.boolFacets
+              .filter((b) => f.bools[b.key])
+              .map((b) => (
+                <Pill key={b.key} onRemove={() => setBool(b.key, false)}>
+                  {b.icon} {b.label}
+                </Pill>
+              ))}
+            <button
+              onClick={clearAll}
+              className="ml-1 text-xs text-primary underline underline-offset-4"
+            >
+              Clear all
+            </button>
+          </>
+        )}
+      </div>
+
+      {/* Grid */}
+      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+        {filtered.map((b) => (
+          <Link
+            key={b.id}
+            to={detailTo}
+            params={{ brand: b.id }}
+            className="shadow-soft group flex flex-col overflow-hidden rounded-2xl bg-card transition-all duration-300 animate-fade-in hover:-translate-y-1.5 hover:shadow-lift"
+          >
+            <div className="aspect-[4/3] overflow-hidden bg-muted">
+              <BrandCardImage brandName={b.name} image={b.image} />
+            </div>
+            <div className="flex flex-1 flex-col p-5">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
+                <div className="min-w-0">
+                  <div className="truncate font-serif text-xl text-foreground">
+                    {b.name}
+                  </div>
+                  <div className="mt-1 line-clamp-2 text-sm text-foreground/70">
+                    {b.tagline}
+                  </div>
+                </div>
+                <div className="shrink-0 rounded-full border border-border px-2.5 py-0.5 font-serif text-sm text-foreground/80">
+                  {b.priceBand}
+                </div>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-1.5 text-base leading-none">
+                {cardIcons
+                  .filter((c) => (b as any)[c.key])
+                  .map((c) => (
+                    <span key={c.key} title={c.title}>
+                      {c.icon}
+                    </span>
+                  ))}
+              </div>
+            </div>
+          </Link>
+        ))}
+        {filtered.length === 0 && (
+          <div className="col-span-full rounded-2xl border border-dashed border-border/70 p-10 text-center animate-fade-in">
+            <p className="font-serif text-lg italic text-foreground/70">
+              Nothing matches all of those, yet.
+            </p>
+            <button
+              onClick={clearAll}
+              className="mt-4 text-sm text-primary underline underline-offset-4"
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Pill({
+  children,
+  onRemove,
+}: {
+  children: React.ReactNode;
+  onRemove: () => void;
+}) {
+  return (
+    <button
+      onClick={onRemove}
+      className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-3 py-1 text-xs text-foreground/80 ring-1 ring-inset ring-primary/30 transition-all duration-200 animate-fade-in hover:bg-primary/25 hover:scale-105"
+    >
+      {children}
+      <X className="h-3 w-3" />
+    </button>
+  );
+}
