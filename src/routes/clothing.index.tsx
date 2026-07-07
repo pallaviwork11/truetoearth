@@ -4,6 +4,7 @@ import { BrandListing } from "../components/BrandListing";
 import {
   CLOTHING_BRANDS,
   CLOTHING_FILTERS,
+  CLOTHING_MATCH,
   getClothingBrandBadges,
 } from "../data/clothing";
 
