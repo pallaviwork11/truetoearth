@@ -293,3 +293,29 @@ export function getClothingBrand(id: string) {
 export function getClothingBrandBadges(b: ClothingBrand): BadgeDef[] {
   return getBadgesFor(b, CLOTHING_BADGES);
 }
+
+// ============================================================================
+// PERSONAL MATCH — dimensions map to boolean fields on ClothingBrand.
+// TO ADD A NEW MATCH DIMENSION: add an entry below. `test` returns 1 if the
+// brand satisfies the dimension, 0 otherwise. A new brand with the right
+// boolean fields automatically participates — no per-brand tuning needed.
+// ============================================================================
+import type { MatchConfig } from "../lib/brand-match";
+
+export const CLOTHING_MATCH: MatchConfig<ClothingBrand> = {
+  includePricePreference: true,
+  dimensions: [
+    { key: "materialPioneer", label: "Material innovation", test: (b) => (b.materialPioneer ? 1 : 0) },
+    {
+      key: "fairLabour",
+      label: "Fair labour",
+      test: (b) =>
+        b.livingWageVerified || b.fairWearMember || b.fairTrade ? 1 : 0,
+    },
+    { key: "circularity", label: "Circularity", test: (b) => (b.circularityChampion ? 1 : 0) },
+    { key: "vegan", label: "Vegan", test: (b) => (b.certifiedVegan ? 1 : 0) },
+    { key: "bCorp", label: "Certified / accountable", test: (b) => (b.bCorp ? 1 : 0) },
+    { key: "organic", label: "Organic", test: (b) => (b.organicCertified ? 1 : 0) },
+    { key: "transparency", label: "Transparency", test: (b) => (b.fullyTransparent ? 1 : 0) },
+  ],
+};

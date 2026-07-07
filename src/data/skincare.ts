@@ -276,3 +276,23 @@ export function getSkincareBrand(id: string) {
 export function getSkincareBrandBadges(b: SkincareBrand): BadgeDef[] {
   return getBadgesFor(b, SKINCARE_BADGES);
 }
+
+// ============================================================================
+// PERSONAL MATCH — dimensions map to boolean fields on SkincareBrand.
+// TO ADD A NEW MATCH DIMENSION: add an entry below. A new brand with the right
+// boolean fields automatically participates — no per-brand tuning needed.
+// ============================================================================
+import type { MatchConfig } from "../lib/brand-match";
+
+export const SKINCARE_MATCH: MatchConfig<SkincareBrand> = {
+  includePricePreference: true,
+  dimensions: [
+    { key: "refillable", label: "Refillable", test: (b) => (b.refillable ? 1 : 0) },
+    { key: "plasticFree", label: "Plastic-free", test: (b) => (b.plasticFree ? 1 : 0) },
+    { key: "leapingBunny", label: "Cruelty-free", test: (b) => (b.leapingBunny ? 1 : 0) },
+    { key: "vegan", label: "Vegan", test: (b) => (b.certifiedVegan ? 1 : 0) },
+    { key: "organic", label: "Organic", test: (b) => (b.organicRich ? 1 : 0) },
+    { key: "carbonNeutral", label: "Carbon-neutral", test: (b) => (b.carbonNeutral ? 1 : 0) },
+    { key: "bCorp", label: "Certified / accountable", test: (b) => (b.bCorp ? 1 : 0) },
+  ],
+};
