@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Footprints, Sparkles, Shirt, ShoppingBag, Apple } from "lucide-react";
+
 import heroImage from "../assets/clay-hero.jpg";
 
 export const Route = createFileRoute("/")({
@@ -31,7 +32,7 @@ function Hero() {
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Link
-            to="/footwear"
+            to="/clothing"
             className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 hover:bg-primary/90"
           >
             Start exploring
@@ -61,7 +62,7 @@ function Hero() {
 
 function HowItWorks() {
   const steps = [
-    { n: "1", t: "Pick a category", d: "Footwear now. Skincare, clothing, bags and food, in time." },
+    { n: "1", t: "Pick a category", d: "Clothing and skincare now. Footwear, bags and food, in time." },
     { n: "2", t: "Filter by what matters", d: "Materials, ethics, price, longevity — you decide the trade-off." },
     { n: "3", t: "Choose with confidence", d: "Only the ones that pass, laid out honestly, side by side." },
   ];
@@ -86,9 +87,12 @@ function HowItWorks() {
 }
 
 function Categories() {
+  const live = [
+    { label: "Clothing", to: "/clothing" as const, Icon: Shirt },
+    { label: "Skincare", to: "/skincare" as const, Icon: Sparkles },
+  ];
   const soon = [
-    { label: "Skincare", Icon: Sparkles },
-    { label: "Clothing", Icon: Shirt },
+    { label: "Footwear", Icon: Footprints },
     { label: "Bags", Icon: ShoppingBag },
     { label: "Food", Icon: Apple },
   ];
@@ -105,21 +109,24 @@ function Categories() {
       </div>
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2 md:grid-cols-3">
-        <Link
-          to="/footwear"
-          className="shadow-soft group flex h-44 flex-col justify-between rounded-2xl bg-card p-6 transition-transform hover:-translate-y-1 hover:shadow-lift"
-        >
-          <Footprints
-            className="h-7 w-7 text-primary transition-transform group-hover:scale-110"
-            strokeWidth={1.5}
-          />
-          <div>
-            <div className="font-serif text-2xl text-foreground">Footwear</div>
-            <div className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
-              Browse picks →
+        {live.map(({ label, to, Icon }) => (
+          <Link
+            key={label}
+            to={to}
+            className="shadow-soft group flex h-44 flex-col justify-between rounded-2xl bg-card p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift"
+          >
+            <Icon
+              className="h-7 w-7 text-primary transition-transform group-hover:scale-110"
+              strokeWidth={1.5}
+            />
+            <div>
+              <div className="font-serif text-2xl text-foreground">{label}</div>
+              <div className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
+                Browse picks →
+              </div>
             </div>
-          </div>
-        </Link>
+          </Link>
+        ))}
         {soon.map(({ label, Icon }) => (
           <div
             key={label}

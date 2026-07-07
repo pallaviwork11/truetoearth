@@ -2,7 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 
-const COMING_SOON = ["Skincare", "Clothing", "Bags", "Food"];
+// Live vs coming-soon categories. Footwear currently holds placeholder data
+// so we've hidden it — the routes stay in the codebase for later revisit.
+const COMING_SOON = ["Footwear", "Bags", "Food"];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -52,14 +54,21 @@ export function SiteHeader() {
             {open && (
               <div
                 role="menu"
-                className="shadow-soft absolute right-0 mt-3 w-56 overflow-hidden rounded-2xl border border-border/60 bg-card p-2"
+                className="shadow-soft absolute right-0 mt-3 w-56 overflow-hidden rounded-2xl border border-border/60 bg-card p-2 animate-fade-in"
               >
                 <Link
-                  to="/footwear"
+                  to="/clothing"
                   onClick={() => setOpen(false)}
                   className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent"
                 >
-                  Footwear
+                  Clothing
+                </Link>
+                <Link
+                  to="/skincare"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent"
+                >
+                  Skincare
                 </Link>
                 <div className="my-1 border-t border-border/60" />
                 {COMING_SOON.map((label) => (
@@ -99,7 +108,7 @@ export function SiteHeader() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-border/60 bg-background sm:hidden">
+        <div className="border-t border-border/60 bg-background sm:hidden animate-fade-in">
           <nav className="mx-auto flex max-w-6xl flex-col px-6 py-4 text-base">
             <Link
               to="/"
@@ -109,11 +118,18 @@ export function SiteHeader() {
               Home
             </Link>
             <Link
-              to="/footwear"
+              to="/clothing"
               onClick={() => setMobileOpen(false)}
               className="min-h-[44px] py-3 text-foreground/80"
             >
-              Footwear
+              Clothing
+            </Link>
+            <Link
+              to="/skincare"
+              onClick={() => setMobileOpen(false)}
+              className="min-h-[44px] py-3 text-foreground/80"
+            >
+              Skincare
             </Link>
             <div className="py-3 text-xs uppercase tracking-widest text-muted-foreground">
               Coming soon
