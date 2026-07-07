@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { MultiSelect } from "./MultiSelect";
 import { BrandCardImage } from "./BrandCardImage";
+import { MatchPanel } from "./MatchPanel";
 import {
   PRICE_BANDS,
   countActive,
@@ -13,6 +14,13 @@ import {
   type FilterConfig,
   type PriceBand,
 } from "../lib/brand-filters";
+import {
+  makeEmptyMatch,
+  scoreBrand,
+  totalWeight,
+  type MatchConfig,
+  type MatchState,
+} from "../lib/brand-match";
 
 type Brand = {
   id: string;
@@ -37,6 +45,9 @@ interface Props<B extends Brand> {
   cardIcons?: { key: keyof B & string; icon: string; title: string }[];
   // Badge pills row (used by clothing). If provided, shown instead of cardIcons.
   getCardBadges?: (brand: B) => CardBadge[];
+  // Optional personal-match config. When provided, a "Find your match" panel
+  // is shown above the filter bar and ranks brands by fit for the user.
+  matchConfig?: MatchConfig<B>;
 }
 
 // Animated counter for "12 → 8".
@@ -69,15 +80,30 @@ export function BrandListing<B extends Brand>({
   detailTo,
   cardIcons,
   getCardBadges,
+  matchConfig,
 }: Props<B>) {
   const [f, setF] = useState<BrandFilterState>(() => makeEmpty(config));
+  const [match, setMatch] = useState<MatchState>(() =>
+    matchConfig ? makeEmptyMatch(matchConfig) : {},
+  );
+  const matchActive = !!matchConfig && totalWeight(match) > 0;
 
   const filtered = useMemo(
     () => brands.filter((b) => matchesBrand(b, f, config)),
     [brands, f, config],
   );
 
+  const scored = useMemo(() => {
+    if (!matchConfig || !matchActive) {
+      return filtered.map((b) => ({ brand: b, score: 0, topOn: [] as string[] }));
+    }
+    return filtered
+      .map((b) => ({ brand: b, ...scoreBrand(b, match, matchConfig) }))
+      .sort((a, b) => b.score - a.score);
+  }, [filtered, match, matchConfig, matchActive]);
+
   const displayCount = useAnimatedNumber(filtered.length);
+
 
   function optionsFor(key: keyof B & string) {
     const all = deriveArrayOptions(brands, key);
