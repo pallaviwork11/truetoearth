@@ -1,12 +1,12 @@
-# The Better Choice
+# Earth & Ours
 
 > A calm, editorial guide to genuinely sustainable everyday products — clothing, skincare, and footwear brands matched to what you value.
 
-The Better Choice looks past marketing labels to surface brands that hold up on materials, certifications, labor, and circularity. Each category starts with a short priorities step, then ranks brands by what matters to you — no overall scores, just honest facts and earned badges.
+Earth & Ours looks past marketing labels to surface brands that hold up on materials, certifications, labor, and circularity. Each category starts with a short priorities step, then ranks brands by what matters to you — no overall scores, just honest facts and earned badges.
 
 ## Pages
 
-- [Home](/): What The Better Choice is and how it works.
+- [Home](/): What Earth & Ours is and how it works.
 - [Clothing priorities](/clothing): Set what matters in a clothing brand.
 - [Clothing matches](/clothing/results): Ranked clothing brands with badges and filters.
 - [Skincare priorities](/skincare): Set what matters in a skincare brand.
