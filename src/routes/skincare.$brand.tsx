@@ -89,7 +89,7 @@ function SkincareBrandDetail() {
             href={b.website}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-7 inline-flex min-h-[44px] w-fit items-center gap-1.5 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5 hover:bg-primary/90"
+            className="mt-7 inline-flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5 hover:bg-primary/90 sm:w-fit sm:justify-start"
           >
             Visit {b.name}
             <ArrowUpRight className="h-4 w-4" />
