@@ -52,7 +52,7 @@ export function DimensionsGrid<B extends { priceBand: any }>({
                   role="radio"
                   aria-checked={w === s}
                   aria-label={`${d.label}: ${WEIGHT_LABELS[s]}`}
-                  className={`min-h-[44px] rounded-full px-2 text-[12px] font-medium leading-tight transition-all sm:text-[13px] ${
+                  className={`min-h-[44px] rounded-full px-1.5 text-[11px] font-medium leading-tight transition-all sm:px-2 sm:text-[13px] ${
                     w === s
                       ? "bg-primary text-primary-foreground shadow-soft"
                       : "text-foreground/65 hover:bg-accent/70 hover:text-foreground"
