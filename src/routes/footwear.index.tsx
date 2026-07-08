@@ -5,13 +5,13 @@ import { SUBCATEGORIES } from "../data/footwear";
 export const Route = createFileRoute("/footwear/")({
   head: () => ({
     meta: [
-      { title: "Footwear — The Better Choice" },
+      { title: "Footwear — Earth & Ours" },
       {
         name: "description",
         content:
           "Genuinely sustainable footwear — choose a category to browse our curated picks.",
       },
-      { property: "og:title", content: "Footwear — The Better Choice" },
+      { property: "og:title", content: "Footwear — Earth & Ours" },
       {
         property: "og:description",
         content:

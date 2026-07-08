@@ -7,10 +7,12 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-[minmax(0,2fr)_1fr_1fr]">
           <div>
             <div className="font-serif text-2xl font-semibold text-foreground">
-              The Better Choice<span className="text-primary">.</span>
+              Earth & Ours<span className="text-primary">.</span>
             </div>
             <p className="mt-3 max-w-sm font-serif text-lg italic text-foreground/70">
-              Now only brands worth choosing. Matched to what you value.
+              Conscious brands, carefully chosen.
+              <br />
+              For the earth, and everything we call ours.
             </p>
           </div>
           <div className="text-sm">
@@ -43,7 +45,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-12 border-t border-border/50 pt-6 text-xs text-muted-foreground">
-          © 2026 The Better Choice · Independently curated.
+          © 2026 Earth & Ours · Independently curated.
         </div>
       </div>
     </footer>

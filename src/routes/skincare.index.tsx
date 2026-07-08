@@ -20,7 +20,7 @@ export const Route = createFileRoute("/skincare/")({
   validateSearch: zodValidator(searchSchema),
   head: () => ({
     meta: [
-      { title: "Skincare — What matters most to you? — The Better Choice" },
+      { title: "Skincare — What matters most to you? — Earth & Ours" },
       {
         name: "description",
         content:
