@@ -13,12 +13,12 @@ export const Route = createFileRoute("/clothing/$brand")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.brand.name} — The Better Choice` },
+          { title: `${loaderData.brand.name} — Earth & Ours` },
           { name: "description", content: loaderData.brand.summary },
           { property: "og:title", content: loaderData.brand.name },
           { property: "og:description", content: loaderData.brand.summary },
         ]
-      : [{ title: "Not found — The Better Choice" }],
+      : [{ title: "Not found — Earth & Ours" }],
   }),
   component: ClothingBrandDetail,
 });
