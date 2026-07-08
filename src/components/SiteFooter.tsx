@@ -43,8 +43,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-12 border-t border-border/50 pt-6 text-xs text-muted-foreground">
-          © 2026 The Better Choice · Independently made, no sponsored
-          placements.
+          © 2026 The Better Choice · Independently curated.
         </div>
       </div>
     </footer>
