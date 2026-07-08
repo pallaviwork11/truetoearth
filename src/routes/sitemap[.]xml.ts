@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { CLOTHING_BRANDS } from "../data/clothing";
 import { SKINCARE_BRANDS } from "../data/skincare";
-import { FOOTWEAR_PRODUCTS, FOOTWEAR_SUBCATEGORIES } from "../data/footwear";
+import { PRODUCTS, SUBCATEGORIES } from "../data/footwear";
 
 const BASE_URL = "https://the-better-choice.lovable.app";
 
