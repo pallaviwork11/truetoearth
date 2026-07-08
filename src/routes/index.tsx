@@ -21,6 +21,9 @@ function Hero() {
   return (
     <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-12 sm:px-6 sm:pt-16 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center md:gap-16 md:py-24">
       <div>
+        <div className="mb-4 inline-flex rounded-full bg-accent px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-accent-foreground">
+          LOOK PAST THE LABEL
+        </div>
         <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-foreground text-balance sm:text-6xl md:text-7xl">
           Because how it's made matters.
         </h1>
