@@ -19,7 +19,7 @@ function Landing() {
 
 function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-4 sm:px-6 sm:pt-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center md:gap-16 md:py-12">
+    <section className="mx-auto grid max-w-6xl gap-8 px-5 pb-10 pt-4 sm:px-6 sm:pt-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center md:gap-14 md:pb-8 md:pt-8">
       <div>
         <div className="mb-4 inline-flex rounded-full bg-accent px-3 py-1.5 text-[10px] font-semibold tracking-widest text-accent-foreground">
           Conscious brands, carefully chosen.
@@ -36,6 +36,18 @@ function Hero() {
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 hover:bg-primary/90"
           >
             Start exploring
+          </a>
+          <a
+            href="#how-it-works"
+            onClick={(e) => {
+              e.preventDefault();
+              document
+                .getElementById("how-it-works")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-border bg-transparent px-6 py-3 text-sm font-medium text-foreground/80 transition-colors hover:bg-accent/40 hover:text-foreground"
+          >
+            How it works
           </a>
         </div>
       </div>
@@ -55,6 +67,7 @@ function Hero() {
 }
 
 function HowItWorks() {
+
   const steps = [
     { n: "1", t: "Pick a category", d: "Clothing and skincare now. Footwear, bags and food, in time." },
     { n: "2", t: "Tell us what matters", d: "Refillable, fair labour, materials, price. You set the priorities." },
