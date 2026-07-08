@@ -4,7 +4,7 @@ import { Leaf } from "lucide-react";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — The Better Choice" },
+      { title: "About — Earth & Ours" },
       {
         name: "description",
         content:
