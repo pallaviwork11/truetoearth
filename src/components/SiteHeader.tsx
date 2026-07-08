@@ -85,13 +85,6 @@ export function SiteHeader() {
               </div>
             )}
           </div>
-          <Link
-            to="/about"
-            className="text-foreground/80 transition-colors hover:text-primary"
-            activeProps={{ className: "text-primary font-medium" }}
-          >
-            About
-          </Link>
         </nav>
 
         {/* Mobile trigger */}

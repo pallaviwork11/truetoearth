@@ -37,12 +37,6 @@ function Hero() {
           >
             Start exploring
           </a>
-          <Link
-            to="/about"
-            className="text-sm text-foreground/70 underline underline-offset-4 hover:text-primary"
-          >
-            How we choose
-          </Link>
         </div>
       </div>
       <div className="relative">
