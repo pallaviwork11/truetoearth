@@ -138,13 +138,6 @@ export function SiteHeader() {
                 </span>
               </div>
             ))}
-            <Link
-              to="/about"
-              onClick={() => setMobileOpen(false)}
-              className="min-h-[44px] border-t border-border/60 py-3 text-foreground/80"
-            >
-              About
-            </Link>
           </nav>
         </div>
       )}
