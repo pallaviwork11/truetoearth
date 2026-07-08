@@ -28,11 +28,6 @@ export function SiteFooter() {
                   Skincare
                 </Link>
               </li>
-              <li>
-                <Link to="/about" className="hover:text-primary">
-                  About
-                </Link>
-              </li>
             </ul>
           </div>
           <div className="text-sm">
