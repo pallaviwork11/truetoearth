@@ -22,13 +22,13 @@ function Hero() {
     <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-12 sm:px-6 sm:pt-16 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center md:gap-16 md:py-24">
       <div>
         <div className="mb-4 inline-flex rounded-full bg-accent px-3 py-1.5 text-[10px] font-semibold tracking-widest text-accent-foreground">
-          We looked past the label, so you don't have to.
+          Conscious brands, carefully chosen.
         </div>
         <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-foreground text-balance sm:text-6xl md:text-7xl">
           Because how it's made matters.
         </h1>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground/75 sm:mt-6 sm:text-lg">
-          Now only brands worth choosing. Matched to what you value.
+          For the earth, and everything we call ours.
         </p>
         <div className="mt-5 flex flex-col items-stretch gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
           <a

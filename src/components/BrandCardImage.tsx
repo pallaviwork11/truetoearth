@@ -52,7 +52,7 @@ export function BrandCardImage({ brandName, image, className = "" }: Props) {
       />
       <div className="relative px-6 text-center">
         <div className="text-[10px] uppercase tracking-[0.2em] text-foreground/50">
-          The Better Choice
+          Earth & Ours
         </div>
         <div className="mt-2 font-serif text-3xl leading-tight text-foreground/85 sm:text-4xl">
           {brandName}
