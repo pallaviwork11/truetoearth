@@ -19,21 +19,18 @@ function Landing() {
 
 function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl gap-12 px-6 pb-16 pt-16 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center md:gap-16 md:pt-24">
+    <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-12 sm:px-6 sm:pt-16 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center md:gap-16 md:py-24">
       <div>
-        <span className="inline-block rounded-full bg-accent px-3 py-1 text-xs uppercase tracking-widest text-accent-foreground">
-          A quiet guide to better things
-        </span>
-        <h1 className="mt-6 font-serif text-5xl leading-[1.05] tracking-tight text-foreground sm:text-6xl md:text-7xl">
+        <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-foreground text-balance sm:text-6xl md:text-7xl">
           Because how it's made matters.
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/75">
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground/75 sm:mt-6 sm:text-lg">
           Thoughtful brands, matched to what you value.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
+        <div className="mt-5 flex flex-col items-stretch gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
           <a
             href="#categories"
-            className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 hover:bg-primary/90"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 hover:bg-primary/90"
           >
             Start exploring
           </a>
