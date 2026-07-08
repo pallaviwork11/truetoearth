@@ -85,13 +85,6 @@ export function SiteHeader() {
               </div>
             )}
           </div>
-          <Link
-            to="/about"
-            className="text-foreground/80 transition-colors hover:text-primary"
-            activeProps={{ className: "text-primary font-medium" }}
-          >
-            About
-          </Link>
         </nav>
 
         {/* Mobile trigger */}
@@ -145,13 +138,6 @@ export function SiteHeader() {
                 </span>
               </div>
             ))}
-            <Link
-              to="/about"
-              onClick={() => setMobileOpen(false)}
-              className="min-h-[44px] border-t border-border/60 py-3 text-foreground/80"
-            >
-              About
-            </Link>
           </nav>
         </div>
       )}
