@@ -19,7 +19,7 @@ function Landing() {
 
 function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl gap-8 px-5 pb-10 pt-4 sm:px-6 sm:pt-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center md:gap-14 md:pb-8 md:pt-8">
+    <section className="mx-auto grid max-w-6xl gap-8 px-5 pb-10 pt-4 sm:px-6 sm:pt-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:min-h-[calc(100vh-4rem)] md:items-center md:gap-14 md:pb-16 md:pt-8 lg:max-h-[920px] lg:pb-24">
       <div>
         <div className="mb-4 inline-flex rounded-full bg-accent px-3 py-1.5 text-[10px] font-semibold tracking-widest text-accent-foreground">
           Conscious brands, carefully chosen.
