@@ -10,8 +10,7 @@ export function SiteFooter() {
               The Better Choice<span className="text-primary">.</span>
             </div>
             <p className="mt-3 max-w-sm font-serif text-lg italic text-foreground/70">
-              The genuinely better versions of things you already buy —
-              chosen with care.
+              Now only brands worth choosing. Matched to what you value.
             </p>
           </div>
           <div className="text-sm">
