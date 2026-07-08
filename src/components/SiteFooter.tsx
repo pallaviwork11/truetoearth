@@ -10,8 +10,7 @@ export function SiteFooter() {
               The Better Choice<span className="text-primary">.</span>
             </div>
             <p className="mt-3 max-w-sm font-serif text-lg italic text-foreground/70">
-              The genuinely better versions of things you already buy —
-              chosen with care.
+              Now only brands worth choosing. Matched to what you value.
             </p>
           </div>
           <div className="text-sm">
@@ -29,11 +28,6 @@ export function SiteFooter() {
                   Skincare
                 </Link>
               </li>
-              <li>
-                <Link to="/about" className="hover:text-primary">
-                  About
-                </Link>
-              </li>
             </ul>
           </div>
           <div className="text-sm">
@@ -49,8 +43,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-12 border-t border-border/50 pt-6 text-xs text-muted-foreground">
-          © 2026 The Better Choice · Independently made, no sponsored
-          placements.
+          © 2026 The Better Choice · Independently curated.
         </div>
       </div>
     </footer>
