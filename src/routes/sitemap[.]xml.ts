@@ -31,10 +31,10 @@ export const Route = createFileRoute("/sitemap.xml")({
         for (const b of SKINCARE_BRANDS) {
           entries.push({ path: `/skincare/${b.id}`, changefreq: "monthly", priority: "0.7" });
         }
-        for (const s of FOOTWEAR_SUBCATEGORIES) {
+        for (const s of SUBCATEGORIES) {
           entries.push({ path: `/footwear/${s.id}`, changefreq: "weekly", priority: "0.7" });
         }
-        for (const p of FOOTWEAR_PRODUCTS) {
+        for (const p of PRODUCTS) {
           entries.push({
             path: `/footwear/${p.subcategory}/${p.id}`,
             changefreq: "monthly",
