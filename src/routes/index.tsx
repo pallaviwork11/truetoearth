@@ -28,7 +28,7 @@ function Hero() {
           Because how it's made matters.
         </h1>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground/75 sm:mt-6 sm:text-lg">
-          Thoughtful brands, matched to what you value.
+          Now only brands worth choosing. Matched to what you value.
         </p>
         <div className="mt-5 flex flex-col items-stretch gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
           <a
