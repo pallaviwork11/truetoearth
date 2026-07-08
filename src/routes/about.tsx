@@ -8,9 +8,9 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "How we choose products at The Better Choice: materials, certifications, labor ethics and durability — explained plainly.",
+          "How we choose products at Earth & Ours: materials, certifications, labor ethics and durability — explained plainly.",
       },
-      { property: "og:title", content: "About — The Better Choice" },
+      { property: "og:title", content: "About — Earth & Ours" },
       {
         property: "og:description",
         content:
@@ -25,13 +25,13 @@ function AboutPage() {
   return (
     <article className="mx-auto max-w-2xl px-6 py-20">
       <div className="text-xs uppercase tracking-widest text-primary">
-        About The Better Choice
+        About Earth & Ours
       </div>
       <h1 className="mt-3 font-serif text-4xl leading-[1.1] text-foreground sm:text-5xl">
         We pick things the way a good friend would.
       </h1>
       <p className="mt-6 font-serif text-xl italic leading-relaxed text-foreground/75">
-        The Better Choice isn't a marketplace. It's a small, opinionated
+        Earth & Ours isn't a marketplace. It's a small, opinionated
         notebook of the genuinely better versions of everyday things — the
         ones we'd actually buy again, with our own money, and recommend
         without flinching.
