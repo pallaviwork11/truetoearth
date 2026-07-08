@@ -29,7 +29,7 @@ export function BrandCardImage({ brandName, image, className = "" }: Props) {
     return (
       <img
         src={image}
-        alt={brandName}
+        alt={`${brandName} brand imagery`}
         loading="lazy"
         className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] ${className}`}
       />

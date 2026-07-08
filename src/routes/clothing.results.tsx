@@ -66,7 +66,7 @@ function ClothingResults() {
           Clothing · Step 2 of 2
         </div>
         <h1 className="mt-4 font-serif text-4xl leading-tight text-foreground sm:text-5xl md:text-6xl">
-          {hasPriorities ? "Your matches." : "Wardrobes worth building."}
+          {hasPriorities ? "Your sustainable clothing matches." : "Wardrobes worth building."}
         </h1>
         <p className="mt-4 font-serif text-lg italic text-foreground/75">
           {hasPriorities
