@@ -74,7 +74,7 @@ function HowItWorks() {
     { n: "3", t: "Meet your matches", d: "See which brands fit you best, backed by honest facts." },
   ];
   return (
-    <section className="border-y border-border/50 bg-card/40">
+    <section id="how-it-works" className="scroll-mt-20 border-y border-border/50 bg-card/40">
       <div className="mx-auto max-w-6xl px-6 py-16">
         <h2 className="font-serif text-2xl text-foreground/80 sm:text-3xl">
           How it works
