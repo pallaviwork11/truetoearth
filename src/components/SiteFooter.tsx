@@ -12,7 +12,7 @@ export function SiteFooter() {
             <p className="mt-3 max-w-sm font-serif text-lg italic text-foreground/70">
               Conscious brands, carefully chosen.
               <br />
-              For the earth, and everything we call ours.
+              True to the earth, and to you.
             </p>
           </div>
           <div className="text-sm">
