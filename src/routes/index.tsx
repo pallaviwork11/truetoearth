@@ -28,7 +28,7 @@ function Hero() {
           Because how it's made matters.
         </h1>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-foreground/75 sm:mt-5 sm:text-lg">
-          For the earth, and everything we call ours.
+          True to the earth, and to you.
         </p>
         <div className="mt-5 flex flex-col items-stretch gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
           <a
