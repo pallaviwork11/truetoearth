@@ -21,13 +21,13 @@ export const Route = createFileRoute("/clothing/results")({
   validateSearch: zodValidator(searchSchema),
   head: () => ({
     meta: [
-      { title: "Clothing matches — Earth & Ours" },
+      { title: "Clothing matches — True to Earth" },
       {
         name: "description",
         content:
           "Clothing brands ranked by the priorities you set — with honest facts and earned badges, never scores.",
       },
-      { property: "og:title", content: "Clothing matches — Earth & Ours" },
+      { property: "og:title", content: "Clothing matches — True to Earth" },
       {
         property: "og:description",
         content:

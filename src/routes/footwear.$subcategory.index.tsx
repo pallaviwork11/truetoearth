@@ -30,7 +30,7 @@ export const Route = createFileRoute("/footwear/$subcategory/")({
     meta: loaderData
       ? [
           {
-            title: `${loaderData.sub.label} — Earth & Ours`,
+            title: `${loaderData.sub.label} — True to Earth`,
           },
           {
             name: "description",
@@ -38,10 +38,10 @@ export const Route = createFileRoute("/footwear/$subcategory/")({
           },
           {
             property: "og:title",
-            content: `${loaderData.sub.label} — Earth & Ours`,
+            content: `${loaderData.sub.label} — True to Earth`,
           },
         ]
-      : [{ title: "Not found — Earth & Ours" }],
+      : [{ title: "Not found — True to Earth" }],
   }),
   component: SubcategoryPage,
 });

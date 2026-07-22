@@ -27,7 +27,7 @@ export function SiteHeader() {
           className="font-serif text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
           onClick={() => setMobileOpen(false)}
         >
-          Earth & Ours<span className="text-primary">.</span>
+          True to Earth<span className="text-primary">.</span>
         </Link>
 
         {/* Desktop nav */}

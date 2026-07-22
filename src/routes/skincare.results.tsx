@@ -21,13 +21,13 @@ export const Route = createFileRoute("/skincare/results")({
   validateSearch: zodValidator(searchSchema),
   head: () => ({
     meta: [
-      { title: "Skincare matches — Earth & Ours" },
+      { title: "Skincare matches — True to Earth" },
       {
         name: "description",
         content:
           "Skincare brands ranked by the priorities you set — with honest facts and earned badges, never scores.",
       },
-      { property: "og:title", content: "Skincare matches — Earth & Ours" },
+      { property: "og:title", content: "Skincare matches — True to Earth" },
       {
         property: "og:description",
         content:

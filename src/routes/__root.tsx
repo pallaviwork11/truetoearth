@@ -81,13 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Earth & Ours — Genuinely better everyday things" },
+      { title: "True to Earth — Genuinely better everyday things" },
       {
         name: "description",
         content:
           "A calm, editorial guide to genuinely sustainable everyday products — filtered by what you care about.",
       },
-      { property: "og:title", content: "Earth & Ours — Genuinely better everyday things" },
+      { property: "og:title", content: "True to Earth — Genuinely better everyday things" },
       {
         property: "og:description",
         content:
@@ -95,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Earth & Ours — Genuinely better everyday things" },
+      { name: "twitter:title", content: "True to Earth — Genuinely better everyday things" },
       { name: "twitter:description", content: "A calm, editorial guide to genuinely sustainable everyday products — filtered by what you care about." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ac6a22fb-70be-43e1-b634-01ccdd3b2a92/id-preview-1dc7b5a9--a25444c9-bed1-4299-ba30-62b2ea624964.lovable.app-1783494577603.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ac6a22fb-70be-43e1-b634-01ccdd3b2a92/id-preview-1dc7b5a9--a25444c9-bed1-4299-ba30-62b2ea624964.lovable.app-1783494577603.png" },
