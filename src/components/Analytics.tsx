@@ -23,7 +23,7 @@ export function Analytics() {
     lastPath.current = path;
 
     // Let the route's head() metadata (document.title) settle first.
-    const id = window.setTimeout(() => trackPageView(path), 0);
+    const id = window.setTimeout(() => trackPageView(path), 300);
     return () => window.clearTimeout(id);
   }, [location.pathname, location.searchStr]);
 
