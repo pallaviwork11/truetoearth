@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getProduct, getSubcategory } from "../data/footwear";
+import { SITE_NAME, canonical, metaDescription } from "../lib/seo";
 
 export const Route = createFileRoute("/footwear/$subcategory/$product")({
   loader: ({ params }) => {
@@ -9,27 +10,44 @@ export const Route = createFileRoute("/footwear/$subcategory/$product")({
     if (!sub || !product || product.subcategory !== sub.id) throw notFound();
     return { sub, product };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          {
-            title: `${loaderData.product.brand} ${loaderData.product.name} — True to Earth`,
-          },
-          {
-            name: "description",
-            content: loaderData.product.whyWeChose,
-          },
-          {
-            property: "og:title",
-            content: `${loaderData.product.brand} ${loaderData.product.name}`,
-          },
-          {
-            property: "og:description",
-            content: loaderData.product.whyWeChose,
-          },
-        ]
-      : [{ title: "Not found — True to Earth" }],
-  }),
+  head: ({ params, loaderData }) => {
+    if (!loaderData) return { meta: [{ title: `Not found — ${SITE_NAME}` }] };
+    const p = loaderData.product;
+    const full = `${p.brand} ${p.name}: ${p.whyWeChose}`;
+    const desc = metaDescription(
+      full,
+      `Materials, certifications and origin, laid out plainly on ${SITE_NAME}.`,
+    );
+    const url = canonical(`/footwear/${params.subcategory}/${params.product}`);
+    return {
+      meta: [
+        { title: `${p.brand} ${p.name} — ${SITE_NAME}` },
+        { name: "description", content: desc },
+        {
+          property: "og:title",
+          content: `${p.brand} ${p.name} — ${loaderData.sub.label} | ${SITE_NAME}`,
+        },
+        { property: "og:description", content: desc },
+        { property: "og:type", content: "product" },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: `${p.brand} ${p.name}`,
+            brand: { "@type": "Brand", name: p.brand },
+            description: desc,
+            category: loaderData.sub.label,
+            url,
+          }),
+        },
+      ],
+    };
+  },
   component: ProductDetail,
 });
 

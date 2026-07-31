@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Leaf } from "lucide-react";
+import { SITE_NAME, canonical } from "../lib/seo";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -10,11 +11,28 @@ export const Route = createFileRoute("/about")({
         content:
           "How we choose products at True to Earth: materials, certifications, labor ethics and durability — explained plainly.",
       },
-      { property: "og:title", content: "About — True to Earth" },
+      { property: "og:title", content: "How we choose — True to Earth" },
       {
         property: "og:description",
         content:
-          "The selection criteria behind every pick — materials, ethics, durability.",
+          "The selection criteria behind every pick — materials, certifications, labor ethics and durability, explained plainly.",
+      },
+      { property: "og:type", content: "article" },
+      { property: "og:url", content: canonical("/about") },
+    ],
+    links: [{ rel: "canonical", href: canonical("/about") }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: `How we choose — ${SITE_NAME}`,
+          description:
+            "The selection criteria behind every pick — materials, certifications, labor ethics and durability.",
+          mainEntityOfPage: canonical("/about"),
+          publisher: { "@type": "Organization", name: SITE_NAME, url: canonical("/") },
+        }),
       },
     ],
   }),

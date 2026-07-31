@@ -11,6 +11,7 @@ import {
   type MatchState,
 } from "../lib/brand-match";
 import { decodeMatch, encodeMatch } from "../lib/match-url";
+import { canonical } from "../lib/seo";
 
 const searchSchema = z.object({
   p: fallback(z.string(), "").default(""),
@@ -28,14 +29,16 @@ export const Route = createFileRoute("/skincare/")({
       },
       {
         property: "og:title",
-        content: "Skincare — What matters most to you?",
+        content: "Sustainable skincare brands — True to Earth",
       },
       {
         property: "og:description",
         content:
-          "A two-step way to find skincare brands: tell us your priorities, then see the matches.",
+          "A two-step way to find skincare brands: tell us your priorities, then see the matches, backed by honest facts.",
       },
+      { property: "og:url", content: canonical("/skincare") },
     ],
+    links: [{ rel: "canonical", href: canonical("/skincare") }],
   }),
   component: SkincarePriorities,
 });
