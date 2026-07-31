@@ -4,7 +4,7 @@ import { CLOTHING_BRANDS } from "../data/clothing";
 import { SKINCARE_BRANDS } from "../data/skincare";
 import { PRODUCTS, SUBCATEGORIES } from "../data/footwear";
 
-const BASE_URL = "https://the-better-choice.lovable.app";
+const BASE_URL = "https://truetoearth.lovable.app";
 
 interface SitemapEntry {
   path: string;

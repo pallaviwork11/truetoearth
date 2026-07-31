@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://the-better-choice.lovable.app/sitemap.xml
+Sitemap: https://truetoearth.lovable.app/sitemap.xml
