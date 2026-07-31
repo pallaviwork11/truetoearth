@@ -11,6 +11,7 @@ import {
   type MatchState,
 } from "../lib/brand-match";
 import { decodeMatch, encodeMatch } from "../lib/match-url";
+import { canonical } from "../lib/seo";
 
 const searchSchema = z.object({
   p: fallback(z.string(), "").default(""),
