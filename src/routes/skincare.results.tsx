@@ -12,6 +12,7 @@ import {
 } from "../data/skincare";
 import { totalWeight, type MatchState } from "../lib/brand-match";
 import { decodeMatch, encodeMatch } from "../lib/match-url";
+import { canonical } from "../lib/seo";
 
 const searchSchema = z.object({
   p: fallback(z.string(), "").default(""),
@@ -27,13 +28,15 @@ export const Route = createFileRoute("/skincare/results")({
         content:
           "Skincare brands ranked by the priorities you set — with honest facts and earned badges, never scores.",
       },
-      { property: "og:title", content: "Skincare matches — True to Earth" },
+      { property: "og:title", content: "Your skincare matches — True to Earth" },
       {
         property: "og:description",
         content:
           "Your skincare brand matches — ranked by what matters to you, filtered by formula, packaging, and ethics.",
       },
+      { property: "og:url", content: canonical("/skincare/results") },
     ],
+    links: [{ rel: "canonical", href: canonical("/skincare/results") }],
   }),
   component: SkincareResults,
 });
