@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getClothingBrand, getClothingBrandBadges } from "../data/clothing";
 import { BrandCardImage } from "../components/BrandCardImage";
 import { BrandBadge } from "../components/BrandListing";
+import { SITE_NAME, canonical, metaDescription } from "../lib/seo";
 
 export const Route = createFileRoute("/clothing/$brand")({
   loader: ({ params }) => {
@@ -10,16 +11,38 @@ export const Route = createFileRoute("/clothing/$brand")({
     if (!brand) throw notFound();
     return { brand };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.brand.name} — True to Earth` },
-          { name: "description", content: loaderData.brand.summary },
-          { property: "og:title", content: loaderData.brand.name },
-          { property: "og:description", content: loaderData.brand.summary },
-        ]
-      : [{ title: "Not found — True to Earth" }],
-  }),
+  head: ({ params, loaderData }) => {
+    if (!loaderData) return { meta: [{ title: `Not found — ${SITE_NAME}` }] };
+    const b = loaderData.brand;
+    const desc = metaDescription(
+      b.summary,
+      `A sustainable clothing brand on ${SITE_NAME}.`,
+    );
+    const url = canonical(`/clothing/${params.brand}`);
+    return {
+      meta: [
+        { title: `${b.name} — ${SITE_NAME}` },
+        { name: "description", content: desc },
+        { property: "og:title", content: `${b.name} — Sustainable clothing | ${SITE_NAME}` },
+        { property: "og:description", content: desc },
+        { property: "og:type", content: "article" },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Brand",
+            name: b.name,
+            description: desc,
+            url,
+          }),
+        },
+      ],
+    };
+  },
   component: ClothingBrandDetail,
 });
 
