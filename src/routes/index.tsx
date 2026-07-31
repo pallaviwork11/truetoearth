@@ -2,8 +2,47 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Footprints, Sparkles, Shirt, ShoppingBag, Apple } from "lucide-react";
 
 import heroImage from "../assets/clay-hero.jpg";
+import { SITE_NAME, SITE_URL, canonical } from "../lib/seo";
+
+const HOME_TITLE = "True to Earth — Sustainable brands, matched to your values";
+const HOME_DESC =
+  "A calm, editorial guide to genuinely sustainable clothing and skincare brands — set your priorities and see which brands fit, backed by honest facts.";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: HOME_TITLE },
+      { name: "description", content: HOME_DESC },
+      { property: "og:title", content: HOME_TITLE },
+      { property: "og:description", content: HOME_DESC },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: canonical("/") },
+    ],
+    links: [{ rel: "canonical", href: canonical("/") }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              name: SITE_NAME,
+              url: SITE_URL,
+              description: HOME_DESC,
+            },
+            {
+              "@type": "Organization",
+              name: SITE_NAME,
+              url: SITE_URL,
+              description:
+                "An independent editorial guide to genuinely sustainable everyday brands.",
+            },
+          ],
+        }),
+      },
+    ],
+  }),
   component: Landing,
 });
 
