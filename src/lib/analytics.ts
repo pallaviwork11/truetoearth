@@ -14,7 +14,7 @@ declare global {
 }
 
 export const GA_TRACKING_ID: string | undefined =
-  (import.meta.env.VITE_GA_TRACKING_ID as string | undefined) || undefined;
+  (import.meta.env.VITE_GA_TRACKING_ID as string | undefined) || "G-41XD9HNH09";
 
 const isBrowser = () => typeof window !== "undefined";
 
@@ -23,29 +23,12 @@ export function isAnalyticsReady(): boolean {
   return Boolean(GA_TRACKING_ID && isBrowser() && typeof window.gtag === "function");
 }
 
-let initialised = false;
+/**
+ * No-op: gtag.js is loaded and configured directly in the document head
+ * (see src/routes/__root.tsx) so the tag is present in the served HTML.
+ */
+export function initAnalytics(): void {}
 
-/** Injects gtag.js once, with the SPA-safe config (no automatic page_view). */
-export function initAnalytics(): void {
-  if (initialised || !GA_TRACKING_ID || !isBrowser()) return;
-  initialised = true;
-
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`;
-  document.head.appendChild(script);
-
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer!.push(args);
-  };
-
-  window.gtag("js", new Date());
-  window.gtag("config", GA_TRACKING_ID, {
-    // SPA: we fire page_view manually on every route change.
-    send_page_view: false,
-  });
-}
 
 /** Fires a manual page_view for the current route. */
 export function trackPageView(path: string): void {
