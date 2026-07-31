@@ -12,6 +12,7 @@ import {
 } from "../data/clothing";
 import { totalWeight, type MatchState } from "../lib/brand-match";
 import { decodeMatch, encodeMatch } from "../lib/match-url";
+import { canonical } from "../lib/seo";
 
 const searchSchema = z.object({
   p: fallback(z.string(), "").default(""),
@@ -27,13 +28,15 @@ export const Route = createFileRoute("/clothing/results")({
         content:
           "Clothing brands ranked by the priorities you set — with honest facts and earned badges, never scores.",
       },
-      { property: "og:title", content: "Clothing matches — True to Earth" },
+      { property: "og:title", content: "Your clothing matches — True to Earth" },
       {
         property: "og:description",
         content:
           "Your clothing brand matches — ranked by what matters to you, filtered by materials, certifications, and origin.",
       },
+      { property: "og:url", content: canonical("/clothing/results") },
     ],
+    links: [{ rel: "canonical", href: canonical("/clothing/results") }],
   }),
   component: ClothingResults,
 });
