@@ -19,6 +19,7 @@ import {
   type FilterState,
 } from "../lib/filters";
 import { MultiSelect } from "../components/MultiSelect";
+import { SITE_NAME, canonical, metaDescription } from "../lib/seo";
 
 export const Route = createFileRoute("/footwear/$subcategory/")({
   loader: ({ params }) => {
@@ -26,23 +27,24 @@ export const Route = createFileRoute("/footwear/$subcategory/")({
     if (!sub) throw notFound();
     return { sub };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          {
-            title: `${loaderData.sub.label} — True to Earth`,
-          },
-          {
-            name: "description",
-            content: `Genuinely sustainable ${loaderData.sub.label.toLowerCase()} — filter by what matters to you.`,
-          },
-          {
-            property: "og:title",
-            content: `${loaderData.sub.label} — True to Earth`,
-          },
-        ]
-      : [{ title: "Not found — True to Earth" }],
-  }),
+  head: ({ params, loaderData }) => {
+    if (!loaderData) return { meta: [{ title: `Not found — ${SITE_NAME}` }] };
+    const label = loaderData.sub.label;
+    const desc = metaDescription(
+      `Genuinely sustainable ${label.toLowerCase()} — filter by materials, certifications, origin and price to find what fits what you care about.`,
+    );
+    const url = canonical(`/footwear/${params.subcategory}`);
+    return {
+      meta: [
+        { title: `${label} — ${SITE_NAME}` },
+        { name: "description", content: desc },
+        { property: "og:title", content: `${label} — Sustainable footwear | ${SITE_NAME}` },
+        { property: "og:description", content: desc },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: SubcategoryPage,
 });
 
