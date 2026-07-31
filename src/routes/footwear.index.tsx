@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Footprints } from "lucide-react";
 import { SUBCATEGORIES } from "../data/footwear";
+import { canonical } from "../lib/seo";
 
 export const Route = createFileRoute("/footwear/")({
   head: () => ({
@@ -9,15 +10,17 @@ export const Route = createFileRoute("/footwear/")({
       {
         name: "description",
         content:
-          "Genuinely sustainable footwear — choose a category to browse our curated picks.",
+          "Genuinely sustainable footwear — choose a category to browse our curated picks, with materials, certifications and origin laid out plainly.",
       },
-      { property: "og:title", content: "Footwear — True to Earth" },
+      { property: "og:title", content: "Sustainable footwear — True to Earth" },
       {
         property: "og:description",
         content:
-          "Sustainable sneakers, runners and slip-ons — chosen with care.",
+          "Sustainable sneakers, runners and slip-ons — chosen with care, with the honest facts behind every pick.",
       },
+      { property: "og:url", content: canonical("/footwear") },
     ],
+    links: [{ rel: "canonical", href: canonical("/footwear") }],
   }),
   component: FootwearLanding,
 });
