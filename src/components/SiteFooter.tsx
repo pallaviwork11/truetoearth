@@ -4,13 +4,13 @@ export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-border/60">
       <div className="mx-auto max-w-6xl px-6 py-14">
-        <div className="grid gap-10 md:grid-cols-[minmax(0,2fr)_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[minmax(0,2fr)_1fr_1fr_1fr]">
           <div>
             <div className="font-serif text-2xl font-semibold text-foreground">
               True to Earth<span className="text-primary">.</span>
             </div>
             <p className="mt-3 max-w-sm font-serif text-lg italic text-foreground/70">
-              Conscious brands, carefully chosen.
+              Choose better, together.
               <br />
               True to the earth, and to you.
             </p>
@@ -28,6 +28,23 @@ export function SiteFooter() {
               <li>
                 <Link to="/skincare" className="hover:text-primary">
                   Skincare
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div className="text-sm">
+            <div className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">
+              For brands
+            </div>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/analytics" className="hover:text-primary">
+                  Analytics
+                </Link>
+              </li>
+              <li>
+                <Link to="/guide" className="hover:text-primary">
+                  Sustainability guide
                 </Link>
               </li>
             </ul>

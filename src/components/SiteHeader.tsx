@@ -7,13 +7,13 @@ import { ChevronDown, Menu, X } from "lucide-react";
 const COMING_SOON = ["Footwear", "Bags", "Food"];
 
 export function SiteHeader() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<"shop" | "brand" | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function onDoc(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(null);
     }
     document.addEventListener("mousedown", onDoc);
     return () => document.removeEventListener("mousedown", onDoc);
@@ -40,50 +40,50 @@ export function SiteHeader() {
           >
             Home
           </Link>
-          <div ref={ref} className="relative">
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              className="flex items-center gap-1 text-foreground/80 transition-colors hover:text-primary"
-              aria-haspopup="menu"
-              aria-expanded={open}
-            >
-              Categories
-              <ChevronDown className="h-3.5 w-3.5" />
-            </button>
-            {open && (
-              <div
-                role="menu"
-                className="shadow-soft absolute right-0 mt-3 w-56 overflow-hidden rounded-2xl border border-border/60 bg-card p-2 animate-fade-in"
+          <div ref={ref} className="flex items-center gap-7">
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setOpen((v) => (v === "shop" ? null : "shop"))}
+                className="flex items-center gap-1 text-foreground/80 transition-colors hover:text-primary"
+                aria-haspopup="menu"
+                aria-expanded={open === "shop"}
               >
-                <Link
-                  to="/clothing"
-                  onClick={() => setOpen(false)}
-                  className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent"
-                >
-                  Clothing
-                </Link>
-                <Link
-                  to="/skincare"
-                  onClick={() => setOpen(false)}
-                  className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent"
-                >
-                  Skincare
-                </Link>
-                <div className="my-1 border-t border-border/60" />
-                {COMING_SOON.map((label) => (
-                  <div
-                    key={label}
-                    className="flex items-center justify-between rounded-xl px-3 py-2 text-sm text-foreground/40"
-                  >
-                    <span>{label}</span>
-                    <span className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                      Soon
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
+                For shoppers
+                <ChevronDown className="h-3.5 w-3.5" />
+              </button>
+              {open === "shop" && (
+                <div role="menu" className="shadow-soft absolute right-0 mt-3 w-56 overflow-hidden rounded-2xl border border-border/60 bg-card p-2 animate-fade-in">
+                  <Link to="/clothing" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">Clothing</Link>
+                  <Link to="/skincare" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">Skincare</Link>
+                  <div className="my-1 border-t border-border/60" />
+                  {COMING_SOON.map((label) => (
+                    <div key={label} className="flex items-center justify-between rounded-xl px-3 py-2 text-sm text-foreground/40">
+                      <span>{label}</span>
+                      <span className="text-[10px] uppercase tracking-widest text-muted-foreground">Soon</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setOpen((v) => (v === "brand" ? null : "brand"))}
+                className="flex items-center gap-1 text-foreground/80 transition-colors hover:text-primary"
+                aria-haspopup="menu"
+                aria-expanded={open === "brand"}
+              >
+                For brands
+                <ChevronDown className="h-3.5 w-3.5" />
+              </button>
+              {open === "brand" && (
+                <div role="menu" className="shadow-soft absolute right-0 mt-3 w-56 overflow-hidden rounded-2xl border border-border/60 bg-card p-2 animate-fade-in">
+                  <Link to="/analytics" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">1. Analytics</Link>
+                  <Link to="/guide" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">2. Sustainability guide</Link>
+                </div>
+              )}
+            </div>
           </div>
         </nav>
 
@@ -110,6 +110,9 @@ export function SiteHeader() {
             >
               Home
             </Link>
+            <div className="pt-3 text-xs uppercase tracking-widest text-muted-foreground">
+              For shoppers
+            </div>
             <Link
               to="/clothing"
               onClick={() => setMobileOpen(false)}
@@ -138,6 +141,11 @@ export function SiteHeader() {
                 </span>
               </div>
             ))}
+            <div className="pt-5 pb-1 text-xs uppercase tracking-widest text-muted-foreground">
+              For brands
+            </div>
+            <Link to="/analytics" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">1. Analytics</Link>
+            <Link to="/guide" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">2. Sustainability guide</Link>
           </nav>
         </div>
       )}

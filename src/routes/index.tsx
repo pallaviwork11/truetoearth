@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Footprints, Sparkles, Shirt, ShoppingBag, Apple } from "lucide-react";
+import { useState } from "react";
+import { Footprints, BarChart3, BookOpen, Sparkles, Shirt, ShoppingBag, Apple } from "lucide-react";
 
 import heroImage from "../assets/clay-hero.jpg";
+import brandsImage from "../assets/clay-brands.jpg";
 import { SITE_NAME, SITE_URL, canonical } from "../lib/seo";
 
 const HOME_TITLE = "True to Earth — Sustainable brands, matched to your values";
@@ -52,6 +54,7 @@ function Landing() {
       <Hero />
       <HowItWorks />
       <Categories />
+      <ForBrands />
     </>
   );
 }
@@ -61,7 +64,7 @@ function Hero() {
     <section className="mx-auto grid max-w-6xl gap-8 px-5 pb-10 pt-4 sm:px-6 sm:pt-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:min-h-[calc(100vh-4rem)] md:items-center md:gap-14 md:pb-16 md:pt-8 lg:max-h-[920px] lg:pb-24">
       <div>
         <div className="mb-4 inline-flex rounded-full bg-accent px-3 py-1.5 text-[10px] font-semibold tracking-widest text-accent-foreground">
-          Conscious brands, carefully chosen.
+          Choose better, together.
         </div>
         <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-foreground text-balance sm:text-6xl md:text-7xl">
           Because how it's made matters.
@@ -74,19 +77,13 @@ function Hero() {
             href="#categories"
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 hover:bg-primary/90"
           >
-            Start exploring
+            I'm a shopper
           </a>
           <a
-            href="#how-it-works"
-            onClick={(e) => {
-              e.preventDefault();
-              document
-                .getElementById("how-it-works")
-                ?.scrollIntoView({ behavior: "smooth", block: "start" });
-            }}
+            href="#for-brands"
             className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-border bg-transparent px-6 py-3 text-sm font-medium text-foreground/80 transition-colors hover:bg-accent/40 hover:text-foreground"
           >
-            How it works
+            I'm a brand
           </a>
         </div>
       </div>
@@ -107,17 +104,38 @@ function Hero() {
 
 function HowItWorks() {
 
-  const steps = [
+  const [aud, setAud] = useState<"shop" | "brand">("shop");
+  const shopSteps = [
     { n: "1", t: "Pick a category", d: "Clothing and skincare now. Footwear, bags and food, in time." },
     { n: "2", t: "Tell us what matters", d: "Refillable, fair labour, materials, price. You set the priorities." },
     { n: "3", t: "Meet your matches", d: "See which brands fit you best, backed by honest facts." },
   ];
+  const brandSteps = [
+    { n: "1", t: "Pick your group", d: "Choose your segment and company size." },
+    { n: "2", t: "See where your impact comes from", d: "Official French data, broken down by life-cycle stage." },
+    { n: "3", t: "Plan your next step", d: "Simulate a reduction, meet your group's leaders, see the rules that apply to you." },
+  ];
+  const steps = aud === "shop" ? shopSteps : brandSteps;
   return (
     <section id="how-it-works" className="scroll-mt-20 border-y border-border/50 bg-card/40">
       <div className="mx-auto max-w-6xl px-6 py-16">
         <h2 className="font-serif text-2xl text-foreground/80 sm:text-3xl">
           How it works
         </h2>
+        <div role="tablist" className="mt-5 inline-flex rounded-full border border-border bg-card p-1">
+          {([["shop", "For shoppers"], ["brand", "For brands"]] as const).map(([k, l]) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={aud === k}
+              onClick={() => setAud(k)}
+              className={`min-h-[40px] rounded-full px-4 text-sm font-medium transition-colors ${aud === k ? "bg-primary text-primary-foreground" : "text-foreground/70 hover:bg-accent"}`}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
         <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-10">
           {steps.map((s) => (
             <li key={s.n} className="border-t border-border/60 pt-5">
@@ -145,6 +163,7 @@ function Categories() {
   return (
     <section id="categories" className="mx-auto max-w-6xl px-6 py-20">
       <div className="max-w-2xl">
+        <div className="mb-3 text-xs uppercase tracking-widest text-primary">For shoppers</div>
         <h2 className="font-serif text-3xl text-foreground sm:text-4xl">
           Start with a category
         </h2>
@@ -193,6 +212,56 @@ function Categories() {
             </div>
           </div>
         ))}
+      </div>
+    </section>
+  );
+}
+
+function ForBrands() {
+  const cards = [
+    { label: "Analytics", d: "Where your impact comes from, and how to reduce it.", to: "/analytics" as const, Icon: BarChart3 },
+    { label: "Sustainability guide", d: "The EU and French rules that apply to you, now and next.", to: "/guide" as const, Icon: BookOpen },
+  ];
+  return (
+    <section id="for-brands" className="scroll-mt-20 mx-auto max-w-6xl px-6 py-20">
+      <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-14">
+        <div>
+          <div className="mb-3 text-xs uppercase tracking-widest text-primary">For brands</div>
+          <h2 className="font-serif text-3xl text-foreground sm:text-4xl">
+            Know your footprint. Know your rules.
+          </h2>
+          <p className="mt-3 text-foreground/70">
+            Built on official French government data on clothing's environmental cost.
+          </p>
+          <p className="mt-3 text-xs text-muted-foreground">
+            Official French government data · No sponsors · Independent analysis
+          </p>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            {cards.map(({ label, d, to, Icon }) => (
+              <Link
+                key={label}
+                to={to}
+                className="shadow-soft group flex min-h-44 flex-col justify-between gap-4 rounded-2xl bg-card p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift"
+              >
+                <Icon className="h-7 w-7 text-primary transition-transform group-hover:scale-110" strokeWidth={1.5} />
+                <div>
+                  <div className="font-serif text-2xl text-foreground">{label}</div>
+                  <p className="mt-1 text-sm text-foreground/70">{d}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="shadow-soft overflow-hidden rounded-2xl bg-muted">
+          <img
+            src={brandsImage}
+            alt="Handmade clay still life of a small bar chart, a folded garment and a leaf on a warm cream backdrop"
+            width={1280}
+            height={1024}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+        </div>
       </div>
     </section>
   );

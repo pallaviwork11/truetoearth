@@ -321,7 +321,7 @@ export function BrandListing<B extends Brand>({
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-muted">
               <BrandCardImage brandName={b.name} image={b.image} />
-              {matchActive && (
+              {matchActive && score > 0 && (
                 <div className="absolute left-3 top-3 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold text-primary-foreground shadow-soft">
                   {score}% match
                 </div>
