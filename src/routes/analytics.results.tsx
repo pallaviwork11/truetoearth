@@ -98,25 +98,34 @@ function Page() {
       </section>
 
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <article id="chart-1" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card p-4">
+        <article id="chart-1" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
           <h3 className="font-serif text-[17px] text-foreground">Life-cycle stages by group</h3>
           <p className="mt-1 text-xs text-muted-foreground">Share of the 9 life-cycle stages · all products, all sizes · hover for details</p>
-          <div className="mt-3 overflow-hidden rounded-xl" style={{ aspectRatio: "2 / 1" }}>
+          <div
+            className="mt-3 overflow-hidden rounded-xl"
+            style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
+          >
             <iframe
               src="https://datastudio.google.com/embed/reporting/864a48bb-13c8-47a5-8a44-4842149ee516/page/p_as8ffu3k9d"
               title="Life-cycle stages by group — Looker Studio chart"
-              style={{ border: 0, width: "100%", height: "100%", display: "block", margin: 0, background: "#fff" }}
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, display: "block", margin: 0, background: "#fff" }}
               allowFullScreen
+              scrolling="no"
               sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             />
           </div>
         </article>
         {placeholders.map((n) => (
-          <article key={n} id={`chart-${n}`} className="scroll-mt-24 rounded-2xl border border-border/60 bg-card p-4">
+          <article key={n} id={`chart-${n}`} className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
             <h3 className="font-serif text-[17px] text-muted-foreground">Chart {n}</h3>
             <p className="mt-1 text-xs text-transparent select-none" aria-hidden="true">&nbsp;</p>
-            <div className="mt-3 flex items-center justify-center rounded-xl border border-dashed border-border/70" style={{ aspectRatio: "2 / 1" }}>
-              <span className="text-xs text-muted-foreground">Coming soon</span>
+            <div
+              className="mt-3 overflow-hidden rounded-xl"
+              style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)" }}
+            >
+              <div className="flex items-center justify-center rounded-xl border border-dashed border-border/70" style={{ position: "absolute", inset: 0 }}>
+                <span className="text-xs text-muted-foreground">Coming soon</span>
+              </div>
             </div>
           </article>
         ))}
