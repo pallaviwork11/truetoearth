@@ -39,7 +39,7 @@ export function SiteFooter() {
             <ul className="space-y-2">
               <li>
                 <Link to="/analytics" className="hover:text-primary">
-                  Analytics
+                  Fashion analytics
                 </Link>
               </li>
               <li>

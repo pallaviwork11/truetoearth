@@ -219,7 +219,7 @@ function Categories() {
 
 function ForBrands() {
   const cards = [
-    { label: "Analytics", d: "Where your impact comes from, and how to reduce it.", to: "/analytics" as const, Icon: BarChart3 },
+    { label: "Fashion analytics", d: "Where your impact comes from, and how to reduce it.", to: "/analytics" as const, Icon: BarChart3 },
     { label: "Sustainability guide", d: "The EU and French rules that apply to you, now and next.", to: "/guide" as const, Icon: BookOpen },
   ];
   return (
