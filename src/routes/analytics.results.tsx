@@ -131,6 +131,19 @@ function Page() {
             ))}
           </div>
         </article>
+        <article className="overflow-hidden rounded-2xl border border-border/60 bg-card p-4">
+          <h3 className="font-serif text-[17px] text-foreground">All 9 stages, in detail</h3>
+          <p className="mt-1 text-xs text-muted-foreground">Interactive Looker Studio chart · all products, all sizes · hover for details</p>
+          <div className="mt-4 overflow-hidden rounded-xl">
+            <iframe
+              src="https://datastudio.google.com/embed/reporting/473191e7-5e73-4b1e-8781-d0db1a2d0cce/page/p_as8ffu3k9d"
+              title="All 9 stages, in detail — Looker Studio chart"
+              style={{ border: 0, width: "100%", aspectRatio: "600/400", display: "block" }}
+              allowFullScreen
+              sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+            />
+          </div>
+        </article>
       </section>
 
       <p className="border-t border-border/60 pt-3 text-xs leading-relaxed text-muted-foreground">
