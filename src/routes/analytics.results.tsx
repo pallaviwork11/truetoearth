@@ -48,13 +48,15 @@ function Page() {
             <Link to="/analytics" search={search} className="underline underline-offset-4">← Change filters</Link>
           </p>
         </div>
-        <img
-          src={image}
-          alt="Handmade clay still life of a small bar chart, a folded garment and a leaf on a warm cream backdrop"
-          width={1280}
-          height={1024}
-          className="shadow-soft h-[160px] w-auto shrink-0 self-start rounded-2xl sm:self-center"
-        />
+        <div className="shadow-soft w-[260px] max-w-full shrink-0 self-start overflow-hidden rounded-2xl bg-muted sm:self-center">
+          <img
+            src={image}
+            alt="Handmade clay still life of a small bar chart, a folded garment and a leaf on a warm cream backdrop"
+            width={1280}
+            height={1024}
+            className="block h-auto w-full object-contain"
+          />
+        </div>
       </section>
 
       <section className="shadow-soft mt-6 rounded-2xl border border-border/60 bg-card p-5">

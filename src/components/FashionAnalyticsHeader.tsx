@@ -65,7 +65,7 @@ export function FashionAnalyticsHeader({ eyebrow, title }: { eyebrow: string; ti
           alt="Handmade clay still life of a small bar chart, a folded garment and a leaf on a warm cream backdrop"
           width={1280}
           height={1024}
-          className="h-auto w-full object-cover md:h-[280px]"
+          className="block h-auto w-full object-contain"
         />
       </div>
     </section>
