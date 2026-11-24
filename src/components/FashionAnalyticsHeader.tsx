@@ -14,17 +14,15 @@ export const CATEGORIES = [
   "Shirts", "Coats & jackets", "Jeans", "Boxers & briefs (knitted)", "Socks", "Swimwear", "Multipacks", "Boxer shorts (woven)",
 ];
 
-export type AnalyticsSearch = { segment?: string; size?: string; category?: string };
+export type AnalyticsSearch = { segment?: string; size?: string };
 
 export function validateAnalyticsSearch(s: Record<string, unknown>): AnalyticsSearch {
   const pick = (v: unknown, list: string[]) => (typeof v === "string" && list.includes(v) ? v : undefined);
   const out: AnalyticsSearch = {};
   const seg = pick(s["segment"], SEGMENTS);
   const size = pick(s["size"], SIZES);
-  const cat = pick(s["category"], CATEGORIES);
   if (seg) out.segment = seg;
   if (size) out.size = size;
-  if (cat) out.category = cat;
   return out;
 }
 
@@ -32,7 +30,6 @@ export function resolveSelection(s: AnalyticsSearch) {
   return {
     segment: s.segment ?? SEGMENTS[0]!,
     size: s.size ?? SIZES[0]!,
-    category: s.category ?? CATEGORIES[0]!,
   };
 }
 

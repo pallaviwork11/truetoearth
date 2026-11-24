@@ -1,10 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
 import { canonical } from "../lib/seo";
 import image from "../assets/clay-brands.jpg";
-import { matchRows, summarize, MIN_BRANDS } from "../lib/fashion-data";
 import {
-  validateAnalyticsSearch, resolveSelection, REPORT_URL, DATASET_URL, linkCls, SEGMENTS,
+  validateAnalyticsSearch, resolveSelection, REPORT_URL, DATASET_URL, linkCls,
 } from "../components/FashionAnalyticsHeader";
 
 const TITLE = "Fashion analytics results | True to Earth";
@@ -27,19 +25,30 @@ export const Route = createFileRoute("/analytics/results")({
   component: Page,
 });
 
-const C_RAW = "#DB9B43", C_FIN = "#C86542", C_OTHER = "#E3D9CE";
-const pct = (n: number) => `${n.toFixed(1)}%`;
+type Stats = { brands: string; products: string; footprint: string; durability: string; raw: string; fin: string };
+const STATS: Record<string, Stats> = {
+  "General fashion": { brands: "112", products: "95,931", footprint: "453.5", durability: "1.19", raw: "37.3", fin: "26.6" },
+  "Sportswear & outdoor": { brands: "36", products: "18,853", footprint: "399.7", durability: "1.32", raw: "33.1", fin: "27.6" },
+  "Kids fashion": { brands: "10", products: "9,103", footprint: "485.3", durability: "1.17", raw: "30.7", fin: "28.2" },
+  "Denim": { brands: "8", products: "7,203", footprint: "544.7", durability: "1.20", raw: "42.2", fin: "25.5" },
+  "Underwear, lingerie & socks": { brands: "21", products: "4,438", footprint: "492.3", durability: "1.06", raw: "43.3", fin: "22.1" },
+};
+
+const chart1Link = (
+  <a href="#chart-1" className="text-[11px] text-primary underline underline-offset-2">(Chart 1)</a>
+);
 
 function Page() {
   const search = Route.useSearch();
   const sel = resolveSelection(search);
-  const narrow = { size: sel.size, category: sel.category };
-  const exact = summarize(matchRows({ segment: sel.segment, ...narrow }));
-  const fallback = exact.brands < MIN_BRANDS;
-  const tiles = fallback ? summarize(matchRows({ segment: sel.segment, size: "All sizes", category: "All product categories" })) : exact;
-  const scope = [sel.size !== "All sizes" ? sel.size : null, sel.category !== "All product categories" ? sel.category : null].filter(Boolean).join(" · ") || "all products";
-  const bars = SEGMENTS.map((seg) => ({ seg, s: summarize(matchRows({ segment: seg, ...narrow })) }));
-  const [tip, setTip] = useState<string | null>(null);
+  const st = STATS[sel.segment]!;
+  const tiles: [string, string, string | null][] = [
+    ["Brands", st.brands, null],
+    ["Products", st.products, null],
+    ["Footprint per 100 g (median)", st.footprint, "Lower means lower impact"],
+    ["Durability (median)", st.durability, "Official scale 0.67 to 1.45, higher is more durable"],
+  ];
+  const placeholders = [2, 3, 4];
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-6 md:py-8">
@@ -64,86 +73,63 @@ function Page() {
 
       <section>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {[
-            ["Products", tiles.products.toLocaleString("en-US")],
-            ["Brands", String(tiles.brands)],
-            ["Raw materials share", pct(tiles.rawShare)],
-            ["Raw materials + finishing", pct(tiles.rawShare + tiles.finShare)],
-          ].map(([l, v]) => (
+          {tiles.map(([l, v, h]) => (
             <div key={l} className="rounded-xl bg-muted px-4 py-3">
               <div className="text-xs text-muted-foreground">{l}</div>
               <div className="mt-1 text-[22px] font-medium text-foreground">{v}</div>
+              {h && <div className="mt-0.5 text-[11px] leading-snug text-muted-foreground">{h}</div>}
             </div>
           ))}
         </div>
-        {fallback && <p className="mt-2 text-xs text-muted-foreground">Not enough brands for this view, showing the whole segment.</p>}
+        {sel.size !== "All sizes" && (
+          <p className="mt-2 text-xs text-muted-foreground">Cards show the whole segment. Company-size detail is coming soon.</p>
+        )}
+        {sel.segment === "Denim" && (
+          <p className="mt-2 text-xs text-muted-foreground">Note: 2 of the 8 Denim brands account for about 97% of its products.</p>
+        )}
       </section>
 
       <section className="rounded-2xl border border-border/60 bg-card p-4">
         <h2 className="text-[13px] font-medium text-foreground">Key takeaways</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] text-foreground">
-          <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact.</li>
+          <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
+          <li>In {sel.segment}, raw materials are {st.raw}% and finishing {st.fin}% of life-cycle impact. {chart1Link}</li>
         </ul>
       </section>
 
-      {/* Chart grid: room for 7 more same-size cards. */}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <article className="rounded-2xl border border-border/60 bg-card p-4">
-          <h3 className="font-serif text-[17px] text-foreground">Raw materials and finishing lead everywhere</h3>
-          <p className="mt-1 text-xs text-muted-foreground">Share of the 9 life-cycle stages · {scope}</p>
-          <div className="mt-4 space-y-3">
-            {bars.map(({ seg, s }) => {
-              const active = seg === sel.segment;
-              const empty = s.brands < MIN_BRANDS;
-              const parts = [["Raw materials", s.rawShare, C_RAW], ["Finishing", s.finShare, C_FIN], ["Other 7 stages", s.otherShare, C_OTHER]] as const;
-              return (
-                <div key={seg} className="grid grid-cols-[minmax(0,9.5rem)_1fr] items-center gap-3">
-                  <span className={`truncate text-xs text-foreground ${active ? "font-medium" : "opacity-60"}`}>{seg}</span>
-                  {empty ? (
-                    <span className="text-xs text-muted-foreground">Not enough brands</span>
-                  ) : (
-                    <div className="relative flex h-3 overflow-visible rounded bg-muted" style={{ opacity: active ? 1 : 0.45 }}>
-                      {parts.map(([name, v, c], i) => {
-                        const key = `${seg}|${name}`;
-                        return (
-                          <button key={name} type="button" aria-label={`${seg}, ${name}: ${pct(v)}`}
-                            onMouseEnter={() => setTip(key)} onMouseLeave={() => setTip(null)}
-                            onClick={() => setTip(tip === key ? null : key)}
-                            className={`relative h-full ${i === 0 ? "rounded-l" : ""} ${i === 2 ? "rounded-r" : ""}`}
-                            style={{ width: `${v}%`, background: c }}>
-                            {tip === key && (
-                              <span className="absolute bottom-full left-1/2 z-10 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-card px-2 py-1 text-[11px] text-foreground shadow-soft">
-                                {seg} · {name} · {pct(v)}
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          <div className="mt-4 flex flex-wrap gap-4 text-xs text-foreground">
-            {[["Raw materials", C_RAW], ["Finishing", C_FIN], ["Other 7 stages", C_OTHER]].map(([l, c]) => (
-              <span key={l} className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: c }} />{l}</span>
-            ))}
-          </div>
-        </article>
-        <article className="overflow-hidden rounded-2xl border border-border/60 bg-card p-4">
-          <h3 className="font-serif text-[17px] text-foreground">All 9 stages, in detail</h3>
-          <p className="mt-1 text-xs text-muted-foreground">Interactive Looker Studio chart · all products, all sizes · hover for details</p>
-          <div className="mt-4 overflow-hidden rounded-xl">
+        <article id="chart-1" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card p-4">
+          <h3 className="font-serif text-[17px] text-foreground">Life-cycle stages by group</h3>
+          <p className="mt-1 text-xs text-muted-foreground">Share of the 9 life-cycle stages · all products, all sizes · hover for details</p>
+          <div className="mt-3 overflow-hidden rounded-xl" style={{ aspectRatio: "3 / 2" }}>
             <iframe
-              src="https://datastudio.google.com/embed/reporting/473191e7-5e73-4b1e-8781-d0db1a2d0cce/page/p_as8ffu3k9d"
-              title="All 9 stages, in detail — Looker Studio chart"
-              style={{ border: 0, width: "100%", aspectRatio: "600/400", display: "block" }}
+              src="https://datastudio.google.com/embed/reporting/864a48bb-13c8-47a5-8a44-4842149ee516/page/p_as8ffu3k9d"
+              title="Life-cycle stages by group — Looker Studio chart"
+              style={{ border: 0, width: "100%", height: "100%", display: "block" }}
               allowFullScreen
               sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             />
           </div>
         </article>
+        {placeholders.map((n) => (
+          <article key={n} id={`chart-${n}`} className="scroll-mt-24 rounded-2xl border border-border/60 bg-card p-4">
+            <h3 className="font-serif text-[17px] text-muted-foreground">Chart {n}</h3>
+            <p className="mt-1 text-xs text-transparent select-none" aria-hidden="true">&nbsp;</p>
+            <div className="mt-3 flex items-center justify-center rounded-xl border border-dashed border-border/70" style={{ aspectRatio: "3 / 2" }}>
+              <span className="text-xs text-muted-foreground">Coming soon</span>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="rounded-2xl border border-border/60 bg-card p-4">
+        <h3 className="font-serif text-[17px] text-foreground">Raw-material simulator</h3>
+        <p className="mt-1 text-xs text-muted-foreground">Coming soon: see how a reduction in raw-material impact would change a brand's position.</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {["−10%", "−20%", "−30%", "−40%", "−50%"].map((l) => (
+            <button key={l} type="button" disabled className="cursor-not-allowed rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground opacity-70">{l}</button>
+          ))}
+        </div>
       </section>
 
       <p className="border-t border-border/60 pt-3 text-xs leading-relaxed text-muted-foreground">
@@ -151,7 +137,7 @@ function Page() {
         <a href={DATASET_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>
           Affichage environnemental des vêtements, Ministère de la Transition écologique, data.gouv.fr
         </a>
-        , updated 9 November 2026 · Unit: share of the 9 life-cycle stages ·{" "}
+        , updated 9 November 2026 ·{" "}
         <a href={REPORT_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>
           View the full report in Looker Studio (view only)
         </a>

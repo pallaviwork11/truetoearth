@@ -2,11 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { canonical } from "../lib/seo";
 import {
-  FashionAnalyticsHeader, SEGMENTS, SIZES, CATEGORIES, validateAnalyticsSearch, resolveSelection,
+  FashionAnalyticsHeader, SEGMENTS, SIZES, validateAnalyticsSearch, resolveSelection,
 } from "../components/FashionAnalyticsHeader";
 
 const TITLE = "Fashion analytics | True to Earth";
-const DESC = "Pick your fashion segment, company size and product category to see where clothing's life-cycle impact comes from, using official French data.";
+const DESC = "Pick your fashion segment and company size to see where clothing's life-cycle impact comes from, using official French data.";
 
 export const Route = createFileRoute("/analytics/")({
   validateSearch: validateAnalyticsSearch,
@@ -49,7 +49,6 @@ function Page() {
   const initial = resolveSelection(Route.useSearch());
   const [segment, setSegment] = useState(initial.segment);
   const [size, setSize] = useState(initial.size);
-  const [category, setCategory] = useState(initial.category);
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 md:py-16">
@@ -65,17 +64,10 @@ function Page() {
           <div className="text-xs text-muted-foreground">Employees</div>
           <Pills options={SIZES} value={size} onChange={setSize} />
         </div>
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="font-serif text-xl text-foreground">Product category</span>
-            <span className="rounded-full bg-accent px-2.5 py-0.5 text-[10px] uppercase tracking-widest text-accent-foreground">Optional</span>
-          </div>
-          <Pills options={CATEGORIES} value={category} onChange={setCategory} />
-        </div>
         <div className="pt-2">
           <Link
             to="/analytics/results"
-            search={{ segment, size, category }}
+            search={{ segment, size }}
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 hover:bg-primary/90"
           >
             View analytics →
