@@ -61,9 +61,20 @@ function Page() {
           <p className="mt-2 text-[13px] text-muted-foreground">
             (Only brands that have declared their products' environmental cost in the{" "}
             <a href={DATASET_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>official French dataset</a>{" "}
-            are included.) ·{" "}
-            <Link to="/analytics" search={search} className={linkCls}>← Change filters</Link>
+            are included.)
           </p>
+          <div className="mt-3 flex w-fit flex-wrap items-center gap-x-4 gap-y-1 rounded-[10px] border border-border bg-card px-3 py-2">
+            <span className="text-[13px] text-muted-foreground">
+              Viewing: {sel.segment} · {sel.size}
+            </span>
+            <Link
+              to="/analytics"
+              search={search}
+              className="text-[13px] font-medium text-primary underline-offset-2 hover:underline"
+            >
+              Change filters →
+            </Link>
+          </div>
         </div>
         <div className="shadow-soft w-[200px] max-w-full shrink-0 self-start overflow-hidden rounded-2xl bg-muted sm:self-center">
           <img src={image} alt="Handmade clay still life of a small bar chart, a folded garment and a leaf on a warm cream backdrop"
