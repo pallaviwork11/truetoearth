@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { canonical } from "../lib/seo";
 import image from "../assets/clay-brands.jpg";
+import { RawMaterialSimulator } from "../components/RawMaterialSimulator";
 import {
   validateAnalyticsSearch, resolveSelection, REPORT_URL, DATASET_URL, linkCls,
 } from "../components/FashionAnalyticsHeader";
@@ -142,15 +143,7 @@ function Page() {
         ))}
       </section>
 
-      <section className="rounded-2xl border border-border/60 bg-card p-4">
-        <h3 className="font-serif text-[17px] text-foreground">Raw-material simulator</h3>
-        <p className="mt-1 text-xs text-muted-foreground">Coming soon: see how a reduction in raw-material impact would change a brand's position.</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {["−10%", "−20%", "−30%", "−40%", "−50%"].map((l) => (
-            <button key={l} type="button" disabled className="cursor-not-allowed rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground opacity-70">{l}</button>
-          ))}
-        </div>
-      </section>
+      <RawMaterialSimulator />
 
       <p className="border-t border-border/60 pt-3 text-xs leading-relaxed text-muted-foreground">
         Source:{" "}

@@ -1,0 +1,642 @@
+{
+ "source": "data.gouv.fr Affichage environnemental des vêtements (updated 9 Nov 2026), BigQuery export 24 Nov 2026",
+ "method": "Per 100 g = stage total ÷ weight × 100 per brand; brands with ≥30 products of the type; reduction_pct = cut needed from the median brand to reach the checkpoint",
+ "types": [
+  {
+   "category": "Boxer / Slip (tricoté)",
+   "label_en": "Boxers & briefs (knitted)",
+   "brands_ranked": 27,
+   "stage_totals": {
+    "raw_materials": 1078814.6,
+    "spinning": 192685.9,
+    "weaving_knitting": 110065.3,
+    "finishing": 1095493.3,
+    "making": 119083.2,
+    "accessories": 57841.7,
+    "transport": 76762.8,
+    "use": 905322.2,
+    "end_of_life": 214192.7
+   },
+   "stages": {
+    "raw_materials": {
+     "median_per_100g": 163.8,
+     "checkpoints": [
+      {
+       "type": "level",
+       "label": "Top 25% of brands",
+       "value_per_100g": 138.7,
+       "reduction_pct": 15
+      },
+      {
+       "type": "brand",
+       "label": "Tape à l'œil",
+       "products": 713,
+       "value_per_100g": 116.4,
+       "reduction_pct": 29,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "level",
+       "label": "Top 10% of brands",
+       "value_per_100g": 112.0,
+       "reduction_pct": 32
+      },
+      {
+       "type": "brand",
+       "label": "Paul Smith",
+       "products": 84,
+       "value_per_100g": 111.7,
+       "reduction_pct": 32,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "Bonobo",
+       "products": 45,
+       "value_per_100g": 112.1,
+       "reduction_pct": 32,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "celio",
+       "products": 61,
+       "value_per_100g": 109.5,
+       "reduction_pct": 33,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "Jules",
+       "products": 155,
+       "value_per_100g": 105.2,
+       "reduction_pct": 36,
+       "website": "",
+       "what_they_do": []
+      }
+     ]
+    },
+    "finishing": {
+     "median_per_100g": 150.8,
+     "checkpoints": [
+      {
+       "type": "level",
+       "label": "Top 25% of brands",
+       "value_per_100g": 90.3,
+       "reduction_pct": 40
+      },
+      {
+       "type": "level",
+       "label": "Top 10% of brands",
+       "value_per_100g": 50.8,
+       "reduction_pct": 66
+      },
+      {
+       "type": "brand",
+       "label": "Smoon",
+       "products": 35,
+       "value_per_100g": 42.6,
+       "reduction_pct": 72,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "FUSION",
+       "products": 34,
+       "value_per_100g": 37.2,
+       "reduction_pct": 75,
+       "website": "",
+       "what_they_do": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "category": "Chaussettes",
+   "label_en": "Socks",
+   "brands_ranked": 33,
+   "stage_totals": {
+    "raw_materials": 671254.9,
+    "spinning": 55576.3,
+    "weaving_knitting": 34471.5,
+    "finishing": 340093.0,
+    "making": 26552.4,
+    "accessories": 22.0,
+    "transport": 38348.3,
+    "use": 225042.7,
+    "end_of_life": 145748.2
+   },
+   "stages": {
+    "raw_materials": {
+     "median_per_100g": 166.4,
+     "checkpoints": [
+      {
+       "type": "level",
+       "label": "Top 25% of brands",
+       "value_per_100g": 144.9,
+       "reduction_pct": 13
+      },
+      {
+       "type": "level",
+       "label": "Top 10% of brands",
+       "value_per_100g": 117.4,
+       "reduction_pct": 29
+      },
+      {
+       "type": "brand",
+       "label": "Bonobo",
+       "products": 137,
+       "value_per_100g": 102.7,
+       "reduction_pct": 38,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "ARMEDANGELS",
+       "products": 39,
+       "value_per_100g": 93.8,
+       "reduction_pct": 44,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "Bobo Choses",
+       "products": 58,
+       "value_per_100g": 88.5,
+       "reduction_pct": 47,
+       "website": "",
+       "what_they_do": []
+      }
+     ]
+    },
+    "finishing": {
+     "median_per_100g": 92.9,
+     "checkpoints": [
+      {
+       "type": "level",
+       "label": "Top 25% of brands",
+       "value_per_100g": 49.1,
+       "reduction_pct": 47
+      },
+      {
+       "type": "level",
+       "label": "Top 10% of brands",
+       "value_per_100g": 45.2,
+       "reduction_pct": 51
+      },
+      {
+       "type": "brand",
+       "label": "Le Bourget",
+       "products": 181,
+       "value_per_100g": 36.5,
+       "reduction_pct": 61,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "FUSION",
+       "products": 43,
+       "value_per_100g": 32.8,
+       "reduction_pct": 65,
+       "website": "",
+       "what_they_do": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "category": "Jean",
+   "label_en": "Jeans",
+   "brands_ranked": 43,
+   "stage_totals": {
+    "raw_materials": 9876135.1,
+    "spinning": 1132676.9,
+    "weaving_knitting": 1666535.3,
+    "finishing": 7298846.5,
+    "making": 1785550.5,
+    "accessories": 887886.4,
+    "transport": 515280.7,
+    "use": 2809886.9,
+    "end_of_life": 1217541.2
+   },
+   "stages": {
+    "raw_materials": {
+     "median_per_100g": 240.3,
+     "checkpoints": [
+      {
+       "type": "level",
+       "label": "Top 25% of brands",
+       "value_per_100g": 189.1,
+       "reduction_pct": 21
+      },
+      {
+       "type": "level",
+       "label": "Top 10% of brands",
+       "value_per_100g": 122.0,
+       "reduction_pct": 49
+      },
+      {
+       "type": "brand",
+       "label": "Zadig&Voltaire",
+       "products": 46,
+       "value_per_100g": 115.0,
+       "reduction_pct": 52,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "Samsøe Samsøe",
+       "products": 61,
+       "value_per_100g": 112.1,
+       "reduction_pct": 53,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "Nobody's Child",
+       "products": 54,
+       "value_per_100g": 112.2,
+       "reduction_pct": 53,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "1083",
+       "products": 53,
+       "value_per_100g": 110.9,
+       "reduction_pct": 54,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "ARMEDANGELS",
+       "products": 361,
+       "value_per_100g": 98.1,
+       "reduction_pct": 59,
+       "website": "",
+       "what_they_do": []
+      }
+     ]
+    },
+    "finishing": {
+     "median_per_100g": 163.6,
+     "checkpoints": [
+      {
+       "type": "level",
+       "label": "Top 25% of brands",
+       "value_per_100g": 142.4,
+       "reduction_pct": 13
+      },
+      {
+       "type": "level",
+       "label": "Top 10% of brands",
+       "value_per_100g": 126.3,
+       "reduction_pct": 23
+      },
+      {
+       "type": "brand",
+       "label": "Atelier Tuffery",
+       "products": 56,
+       "value_per_100g": 66.1,
+       "reduction_pct": 60,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "1083",
+       "products": 53,
+       "value_per_100g": 57.6,
+       "reduction_pct": 65,
+       "website": "",
+       "what_they_do": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "category": "Manteau / Veste",
+   "label_en": "Coats & jackets",
+   "brands_ranked": 74,
+   "stage_totals": {
+    "raw_materials": 15014246.9,
+    "spinning": 976363.8,
+    "weaving_knitting": 2297185.0,
+    "finishing": 7308844.5,
+    "making": 1082903.8,
+    "accessories": 2925605.6,
+    "transport": 1130544.2,
+    "use": 932078.5,
+    "end_of_life": 3390877.5
+   },
+   "stages": {
+    "raw_materials": {
+     "median_per_100g": 175.0,
+     "checkpoints": [
+      {
+       "type": "level",
+       "label": "Top 25% of brands",
+       "value_per_100g": 146.3,
+       "reduction_pct": 16
+      },
+      {
+       "type": "level",
+       "label": "Top 10% of brands",
+       "value_per_100g": 135.7,
+       "reduction_pct": 22
+      },
+      {
+       "type": "brand",
+       "label": "Rossignol",
+       "products": 85,
+       "value_per_100g": 120.4,
+       "reduction_pct": 31,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "Picture Organic Clothing",
+       "products": 176,
+       "value_per_100g": 119.6,
+       "reduction_pct": 32,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "Icepeak",
+       "products": 77,
+       "value_per_100g": 117.1,
+       "reduction_pct": 33,
+       "website": "",
+       "what_they_do": []
+      }
+     ]
+    },
+    "finishing": {
+     "median_per_100g": 99.9,
+     "checkpoints": [
+      {
+       "type": "level",
+       "label": "Top 25% of brands",
+       "value_per_100g": 91.0,
+       "reduction_pct": 9
+      },
+      {
+       "type": "level",
+       "label": "Top 10% of brands",
+       "value_per_100g": 70.5,
+       "reduction_pct": 29
+      },
+      {
+       "type": "brand",
+       "label": "Another Tomorrow",
+       "products": 37,
+       "value_per_100g": 54.2,
+       "reduction_pct": 46,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "FUSION",
+       "products": 59,
+       "value_per_100g": 33.3,
+       "reduction_pct": 67,
+       "website": "",
+       "what_they_do": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "category": "Pull",
+   "label_en": "Jumpers & knitwear",
+   "brands_ranked": 83,
+   "stage_totals": {
+    "raw_materials": 19116520.1,
+    "spinning": 1733751.7,
+    "weaving_knitting": 1480611.6,
+    "finishing": 11237422.5,
+    "making": 560625.8,
+    "accessories": 237685.6,
+    "transport": 1288630.6,
+    "use": 3617058.3,
+    "end_of_life": 3140009.8
+   },
+   "stages": {
+    "raw_materials": {
+     "median_per_100g": 212.6,
+     "checkpoints": [
+      {
+       "type": "level",
+       "label": "Top 25% of brands",
+       "value_per_100g": 174.1,
+       "reduction_pct": 18
+      },
+      {
+       "type": "level",
+       "label": "Top 10% of brands",
+       "value_per_100g": 137.0,
+       "reduction_pct": 36
+      },
+      {
+       "type": "brand",
+       "label": "Passenger",
+       "products": 99,
+       "value_per_100g": 111.0,
+       "reduction_pct": 48,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "SKFK",
+       "products": 113,
+       "value_per_100g": 108.1,
+       "reduction_pct": 49,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "Rifò",
+       "products": 71,
+       "value_per_100g": 77.1,
+       "reduction_pct": 64,
+       "website": "",
+       "what_they_do": []
+      }
+     ]
+    },
+    "finishing": {
+     "median_per_100g": 127.1,
+     "checkpoints": [
+      {
+       "type": "level",
+       "label": "Top 25% of brands",
+       "value_per_100g": 106.9,
+       "reduction_pct": 16
+      },
+      {
+       "type": "level",
+       "label": "Top 10% of brands",
+       "value_per_100g": 65.0,
+       "reduction_pct": 49
+      },
+      {
+       "type": "brand",
+       "label": "Rifò",
+       "products": 71,
+       "value_per_100g": 57.0,
+       "reduction_pct": 55,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "Odlo",
+       "products": 35,
+       "value_per_100g": 45.1,
+       "reduction_pct": 64,
+       "website": "",
+       "what_they_do": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "category": "T-shirt / Polo",
+   "label_en": "T-shirts & polos",
+   "brands_ranked": 97,
+   "stage_totals": {
+    "raw_materials": 11308454.8,
+    "spinning": 1533570.2,
+    "weaving_knitting": 1036964.0,
+    "finishing": 10652592.0,
+    "making": 809175.5,
+    "accessories": 64485.0,
+    "transport": 815391.3,
+    "use": 7671047.9,
+    "end_of_life": 2064225.0
+   },
+   "stages": {
+    "raw_materials": {
+     "median_per_100g": 169.5,
+     "checkpoints": [
+      {
+       "type": "level",
+       "label": "Top 25% of brands",
+       "value_per_100g": 130.4,
+       "reduction_pct": 23
+      },
+      {
+       "type": "level",
+       "label": "Top 10% of brands",
+       "value_per_100g": 111.4,
+       "reduction_pct": 34
+      },
+      {
+       "type": "brand",
+       "label": "TEX",
+       "products": 118,
+       "value_per_100g": 101.1,
+       "reduction_pct": 40,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "SKFK",
+       "products": 111,
+       "value_per_100g": 100.0,
+       "reduction_pct": 41,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "Petit Bateau",
+       "products": 95,
+       "value_per_100g": 100.3,
+       "reduction_pct": 41,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "Passenger",
+       "products": 84,
+       "value_per_100g": 96.8,
+       "reduction_pct": 43,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "PangoLin",
+       "products": 38,
+       "value_per_100g": 64.0,
+       "reduction_pct": 62,
+       "website": "",
+       "what_they_do": []
+      }
+     ]
+    },
+    "finishing": {
+     "median_per_100g": 138.8,
+     "checkpoints": [
+      {
+       "type": "level",
+       "label": "Top 25% of brands",
+       "value_per_100g": 93.1,
+       "reduction_pct": 33
+      },
+      {
+       "type": "level",
+       "label": "Top 10% of brands",
+       "value_per_100g": 56.0,
+       "reduction_pct": 60
+      },
+      {
+       "type": "brand",
+       "label": "FUSION",
+       "products": 258,
+       "value_per_100g": 40.0,
+       "reduction_pct": 71,
+       "website": "",
+       "what_they_do": []
+      },
+      {
+       "type": "brand",
+       "label": "WISE",
+       "products": 40,
+       "value_per_100g": 35.1,
+       "reduction_pct": 75,
+       "website": "",
+       "what_they_do": []
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

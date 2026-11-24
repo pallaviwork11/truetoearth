@@ -1,0 +1,336 @@
+import { useMemo, useRef, useState } from "react";
+import data from "../data/simulator.json";
+import spool from "../assets/clay-spool.png";
+import medal from "../assets/clay-medal.png";
+import medalStar from "../assets/clay-medal-star.png";
+import leaf from "../assets/clay-leaf.png";
+
+type Checkpoint = {
+  type: string; label: string; value_per_100g: number; reduction_pct: number;
+  products?: number; website?: string; what_they_do?: string[];
+};
+type StageData = { median_per_100g: number; checkpoints: Checkpoint[] };
+type SimType = {
+  label_en: string; brands_ranked: number;
+  stage_totals: Record<string, number>;
+  stages: Record<string, StageData>;
+};
+type Stop = { pct: number; items: Checkpoint[] };
+
+const STAGES: [string, string, string][] = [
+  ["raw_materials", "Raw materials", "#5383EC"],
+  ["spinning", "Spinning", "#EBA35F"],
+  ["weaving_knitting", "Weaving_Knitting", "#A782E0"],
+  ["finishing", "Finishing", "#B9C677"],
+  ["making", "Making", "#5AB4C6"],
+  ["accessories", "Accessories", "#E5C452"],
+  ["transport", "Transport", "#D97DB6"],
+  ["use", "Use", "#6766B7"],
+  ["end_of_life", "End of life", "#D6BB8C"],
+];
+const SLIDER_STAGES = ["raw_materials", "finishing"] as const;
+type SliderStage = (typeof SLIDER_STAGES)[number];
+const ORDER = ["Boxers & briefs (knitted)", "Socks", "Jeans", "Coats & jackets", "Jumpers & knitwear", "T-shirts & polos"];
+
+const TYPES: SimType[] = ORDER.map((l) => (data.types as SimType[]).find((t) => t.label_en === l)!).filter(Boolean);
+
+export function buildStops(checkpoints: Checkpoint[]): Stop[] {
+  const sorted = [...checkpoints].sort((a, b) => a.reduction_pct - b.reduction_pct);
+  const stops: Stop[] = [{ pct: 0, items: [] }];
+  for (const c of sorted) {
+    const last = stops[stops.length - 1]!;
+    if (last.pct > 0 && c.reduction_pct - last.pct <= 3) last.items.push(c);
+    else stops.push({ pct: c.reduction_pct, items: [c] });
+  }
+  return stops;
+}
+
+const nearest = (stops: Stop[], cut: number) =>
+  stops.reduce((b, s) => (Math.abs(s.pct - cut) < Math.abs(b.pct - cut) ? s : b), stops[0]!);
+
+// native thumb centre for value v (0..100) on a track of width 100% with 12px thumb
+const pos = (v: number) => `calc(6px + (100% - 12px) * ${v / 100})`;
+
+type Cuts = Record<string, Record<SliderStage, number>>;
+
+export function RawMaterialSimulator() {
+  const stopsByType = useMemo(
+    () => TYPES.map((t) => ({
+      raw_materials: buildStops(t.stages["raw_materials"]!.checkpoints),
+      finishing: buildStops(t.stages["finishing"]!.checkpoints),
+    })),
+    [],
+  );
+  const [cuts, setCuts] = useState<Cuts>(() =>
+    Object.fromEntries(TYPES.map((t) => [t.label_en, { raw_materials: 0, finishing: 0 }])),
+  );
+  const [active, setActive] = useState(TYPES.length - 1);
+  const [drag, setDrag] = useState<string | null>(null);
+  const [tip, setTip] = useState<{ text: string; x: number; y: number } | null>(null);
+  const chartRef = useRef<HTMLDivElement>(null);
+
+  const showTip = (e: React.MouseEvent, text: string) => {
+    const r = chartRef.current?.getBoundingClientRect();
+    if (!r) return;
+    setTip({ text, x: e.clientX - r.left, y: e.clientY - r.top });
+  };
+  const setCut = (i: number, st: SliderStage, cut: number) => {
+    const name = TYPES[i]!.label_en;
+    setCuts((c) => ({ ...c, [name]: { ...c[name]!, [st]: cut } }));
+    setActive(i);
+  };
+
+  const ticks = Array.from({ length: 11 }, (_, i) => i * 10);
+
+  return (
+    <section className="rounded-2xl border border-border/60 bg-card p-5">
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h2 className="font-serif text-[20px] leading-snug text-foreground">What if you cut raw materials and finishing?</h2>
+          <p className="mt-1 text-[13px] text-muted-foreground">
+            Drag the grey handles inside the blue and green bands. Each stop is a real level reached by brands in the official data.
+          </p>
+        </div>
+        <img src={spool} alt="" aria-hidden="true" width={56} height={56} loading="lazy" className="h-14 w-14 shrink-0 object-contain" />
+      </div>
+
+      {/* Chart */}
+      <div className="mt-4 overflow-x-auto rounded-xl bg-white">
+        <div ref={chartRef} className="relative min-w-[640px] px-3 py-3" onMouseLeave={() => setTip(null)}>
+          <div className="mb-3 flex flex-wrap justify-center gap-x-4 gap-y-1">
+            {STAGES.map(([k, l, c]) => (
+              <span key={k} className="flex items-center gap-1.5 text-[11px] text-foreground">
+                <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: c }} />{l}
+              </span>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-[150px_1fr] gap-x-3">
+            {TYPES.map((t, i) => {
+              const total = Object.values(t.stage_totals).reduce((a, b) => a + b, 0);
+              let left = 0;
+              return (
+                <div key={t.label_en} className="contents">
+                  <div className="flex items-center justify-end py-1.5 text-right text-[12px] font-semibold leading-tight text-foreground">
+                    <button type="button" onClick={() => setActive(i)} className={i === active ? "underline underline-offset-4" : ""}>
+                      {t.label_en}
+                    </button>
+                  </div>
+                  <div className="relative py-1.5">
+                    <Grid ticks={ticks} />
+                    <div className="relative h-[52px]">
+                      {STAGES.map(([k, l, color]) => {
+                        const share = (t.stage_totals[k]! / total) * 100;
+                        const l0 = left;
+                        left += share;
+                        const tipText = `${t.label_en} · ${l}: ${share.toFixed(1)}%`;
+                        const isSlider = (SLIDER_STAGES as readonly string[]).includes(k);
+                        return (
+                          <div
+                            key={k}
+                            className="group absolute inset-y-0"
+                            style={{ left: `${l0}%`, width: `${share}%`, background: color }}
+                            onMouseMove={(e) => {
+                              if (!(e.target as HTMLElement).dataset["dot"]) showTip(e, tipText);
+                            }}
+                          >
+                            {isSlider && (
+                              <Slider
+                                id={`${i}-${k}`}
+                                color={color}
+                                stops={stopsByType[i]![k as SliderStage]}
+                                cut={cuts[t.label_en]![k as SliderStage]}
+                                onCut={(c) => setCut(i, k as SliderStage, c)}
+                                dragging={drag === `${i}-${k}`}
+                                setDrag={setDrag}
+                                onDotTip={showTip}
+                                label={`${t.label_en} ${l} cut`}
+                              />
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+            <div />
+            <div className="relative h-8 text-[10px] text-muted-foreground">
+              {ticks.map((v, j) => (
+                <span key={v} className="absolute -translate-x-1/2" style={{ left: `${v}%`, top: j % 2 ? 14 : 2 }}>{v}%</span>
+              ))}
+            </div>
+          </div>
+
+          {tip && (
+            <div
+              className="pointer-events-none absolute z-30 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-[11px] text-background shadow-soft"
+              style={{ left: tip.x, top: tip.y - 34 }}
+            >
+              {tip.text}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Panel */}
+      <div className="mt-4">
+        <div className="text-[13px] font-medium text-foreground">{TYPES[active]!.label_en}</div>
+        <div className="mt-2 grid grid-cols-1 gap-3 md:grid-cols-2">
+          {SLIDER_STAGES.map((st) => (
+            <StageCard key={st} type={TYPES[active]!} stage={st} stops={stopsByType[active]![st]} cut={cuts[TYPES[active]!.label_en]![st]} />
+          ))}
+        </div>
+      </div>
+
+      <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+        Per 100 g = each brand's stage total ÷ total weight × 100. Brands with at least 30 products of that type. The bars show each type's stage shares; the cards compare with the typical (median) brand. Source: data.gouv.fr, updated 9 November 2026.
+      </p>
+    </section>
+  );
+}
+
+function Grid({ ticks }: { ticks: number[] }) {
+  return (
+    <div className="pointer-events-none absolute inset-0">
+      {ticks.map((v) => (
+        <span key={v} className="absolute inset-y-0 w-px bg-border" style={{ left: `${v}%` }} />
+      ))}
+    </div>
+  );
+}
+
+function Slider(props: {
+  id: string; color: string; stops: Stop[]; cut: number; onCut: (c: number) => void;
+  dragging: boolean; setDrag: (s: string | null) => void;
+  onDotTip: (e: React.MouseEvent, t: string) => void; label: string;
+}) {
+  const { id, stops, cut, onCut, dragging, setDrag, onDotTip, label } = props;
+  const v = 100 - cut;
+  const idx = stops.findIndex((s) => s.pct === cut);
+  const minV = 100 - stops[stops.length - 1]!.pct;
+  return (
+    <>
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0"
+        style={{
+          left: pos(v),
+          backgroundImage:
+            "repeating-linear-gradient(135deg, rgba(255,255,255,0.9) 0 1px, transparent 1px 6px), linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7))",
+        }}
+      />
+      {stops.map((s, j) =>
+        j === idx ? null : (
+          <button
+            key={s.pct}
+            type="button"
+            data-dot="1"
+            tabIndex={-1}
+            aria-label={`Cut ${s.pct}%`}
+            onClick={() => onCut(s.pct)}
+            onMouseMove={(e) => onDotTip(e, s.pct === 0 ? "0%" : `${s.items.map((c) => c.label).join(", ")} · −${s.pct}%`)}
+            className={`absolute top-1/2 z-20 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow transition-opacity ${dragging ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
+            style={{ left: pos(100 - s.pct) }}
+          />
+        ),
+      )}
+      <input
+        type="range"
+        min={0}
+        max={100}
+        step={1}
+        value={v}
+        aria-label={label}
+        aria-valuetext={`−${cut}%`}
+        className="sim-range absolute inset-0 z-10 h-full w-full"
+        onChange={(e) => {
+          const nv = Math.max(minV, Number(e.target.value));
+          onCut(nearest(stops, 100 - nv).pct);
+        }}
+        onKeyDown={(e) => {
+          let n = idx;
+          if (e.key === "ArrowLeft" || e.key === "ArrowDown") n = Math.min(stops.length - 1, idx + 1);
+          else if (e.key === "ArrowRight" || e.key === "ArrowUp") n = Math.max(0, idx - 1);
+          else if (e.key === "Home") n = 0;
+          else if (e.key === "End") n = stops.length - 1;
+          else return;
+          e.preventDefault();
+          onCut(stops[n]!.pct);
+        }}
+        onPointerDown={() => setDrag(id)}
+        onPointerUp={() => setDrag(null)}
+        onBlur={() => setDrag(null)}
+      />
+      <span
+        className={`pointer-events-none absolute -top-7 z-20 -translate-x-1/2 rounded-md bg-foreground px-1.5 py-0.5 text-[11px] font-medium text-background transition-opacity ${dragging ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
+        style={{ left: pos(v) }}
+      >
+        {cut === 0 ? "0%" : `−${cut}%`}
+      </span>
+    </>
+  );
+}
+
+function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderStage; stops: Stop[]; cut: number }) {
+  const sd = type.stages[stage]!;
+  const color = stage === "raw_materials" ? "#5383EC" : "#B9C677";
+  const title = stage === "raw_materials" ? "Raw materials" : "Finishing";
+  const idx = Math.max(0, stops.findIndex((s) => s.pct === cut));
+  const stop = stops[idx]!;
+  const next = stops[idx + 1];
+  const level = stop.items.find((c) => c.type === "level");
+  const brands = stop.items.filter((c) => c.type === "brand");
+  const median = sd.median_per_100g;
+  const icon = level ? (/10%/.test(level.label) ? medalStar : medal) : leaf;
+
+  return (
+    <div className="rounded-xl border border-border/60 bg-card p-4" style={{ borderTop: `3px solid ${color}` }}>
+      <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{title}</div>
+      <div className="mt-1 text-[28px] font-medium leading-none text-foreground">{cut === 0 ? "0%" : `−${cut}%`}</div>
+      <p className="mt-3 text-[13px] text-foreground">
+        Typical {type.label_en} brand: {Math.round(median)} per 100 g. At −{cut}%: {Math.round(median * (1 - cut / 100))} per 100 g.
+      </p>
+      {cut > 0 && level && (
+        <div className="mt-2 flex items-center gap-2">
+          <img src={icon} alt="" aria-hidden="true" width={32} height={32} loading="lazy" className="h-8 w-8 shrink-0 object-contain" />
+          <p className="text-[13px] text-foreground">
+            That is the level of the {level.label.toLowerCase()} for {type.label_en} ({type.brands_ranked} brands compared).
+          </p>
+        </div>
+      )}
+      {cut > 0 && brands.length > 0 && (
+        <div className="mt-3">
+          <div className="flex items-center gap-2">
+            {!level && <img src={leaf} alt="" aria-hidden="true" width={32} height={32} loading="lazy" className="h-8 w-8 shrink-0 object-contain" />}
+            <div className="text-xs font-medium text-foreground">Brands at this level</div>
+          </div>
+          <div className="mt-2 space-y-2">
+            {brands.map((b) => (
+              <div key={b.label} className="rounded-lg bg-muted px-3 py-2">
+                <div className="text-[13px] font-medium text-foreground">
+                  {b.website ? (
+                    <a href={b.website} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">{b.label}</a>
+                  ) : b.label}
+                </div>
+                <div className="text-xs text-muted-foreground">{b.value_per_100g} per 100 g · {b.products} products</div>
+                {b.what_they_do && b.what_they_do.length > 0 ? (
+                  <ul className="mt-1 list-disc pl-4 text-xs text-foreground">
+                    {b.what_they_do.map((w) => <li key={w}>{w}</li>)}
+                  </ul>
+                ) : (
+                  <div className="mt-1 text-xs text-muted-foreground">How they do it: research in progress.</div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      <p className="mt-3 text-xs text-muted-foreground">
+        {next
+          ? `Next stop: ${next.items.map((c) => c.label).join(", ")} at −${next.pct}%.`
+          : "You've reached the lowest level in the data for this product type."}
+      </p>
+    </div>
+  );
+}
