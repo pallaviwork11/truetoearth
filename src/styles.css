@@ -120,12 +120,12 @@ body {
 .sim-range::-webkit-slider-runnable-track { background: transparent; height: 100%; }
 .sim-range::-moz-range-track { background: transparent; }
 .sim-range::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 12px; height: 46px; margin-top: 3px; border-radius: 6px;
+  -webkit-appearance: none; width: 10px; height: 36px; margin-top: -5px; border-radius: 6px;
   background: linear-gradient(#80868b, #5f6368); border: 2px solid #fff;
   box-shadow: 0 2px 6px rgba(0,0,0,0.25); transition: transform .15s, box-shadow .15s;
 }
 .sim-range::-moz-range-thumb {
-  width: 12px; height: 46px; border-radius: 6px; box-sizing: border-box;
+  width: 10px; height: 36px; border-radius: 6px; box-sizing: border-box;
   background: linear-gradient(#80868b, #5f6368); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.25);
 }
 .sim-range:hover::-webkit-slider-thumb, .sim-range:active::-webkit-slider-thumb, .sim-range:focus-visible::-webkit-slider-thumb {
