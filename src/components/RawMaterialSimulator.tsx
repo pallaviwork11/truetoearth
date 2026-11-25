@@ -87,14 +87,14 @@ export function RawMaterialSimulator() {
 
   return (
     <section className="rounded-2xl border border-border/60 bg-card p-[18px]">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-center justify-between gap-4 max-sm:flex-col max-sm:items-start">
         <div className="min-w-0">
           <h2 className="font-serif text-[20px] leading-snug text-foreground">What if you cut raw materials and finishing?</h2>
           <p className="mt-1 text-[13px] text-muted-foreground">
             Drag the grey handles inside the blue and green bands. Each stop is a real level reached by brands in the official data.
           </p>
         </div>
-        <img src={spool} alt="Handmade clay spool of terracotta thread beside a folded clay fabric swatch and clay buttons" width={200} height={150} loading="lazy" className="h-[150px] w-[200px] shrink-0 object-contain" />
+        <img src={spool} alt="Handmade clay spool of terracotta thread beside a folded clay fabric swatch and clay buttons" width={200} height={150} loading="lazy" className="h-[150px] w-auto shrink-0 object-contain" />
       </div>
 
       {/* Chart */}
@@ -108,13 +108,13 @@ export function RawMaterialSimulator() {
             ))}
           </div>
 
-          <div className="grid grid-cols-[150px_1fr] gap-x-3">
+          <div className="grid grid-cols-[max-content_1fr] gap-x-3">
             {TYPES.map((t, i) => {
               const total = Object.values(t.stage_totals).reduce((a, b) => a + b, 0);
               let left = 0;
               return (
                 <div key={t.label_en} className="contents">
-                  <div className="flex items-center justify-end h-[38px] text-right text-[13px] font-semibold leading-tight text-foreground">
+                  <div className="flex h-[38px] items-center justify-end whitespace-nowrap text-right text-[13px] font-semibold leading-tight text-foreground max-sm:whitespace-normal">
                     <button type="button" onClick={() => setActive(i)} className={i === active ? "underline underline-offset-4" : ""}>
                       {t.label_en}
                     </button>
