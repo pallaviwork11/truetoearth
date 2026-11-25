@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import image from "../assets/clay-brands.jpg";
 
-import { DataSourceNote, REPORT_URL, linkCls } from "./DataSourceNote";
+import { REPORT_URL, linkCls } from "./DataSourceNote";
 
 export { DATASET_URL, EMBED_URL, REPORT_URL, linkCls } from "./DataSourceNote";
 
@@ -42,12 +42,6 @@ export function FashionAnalyticsHeader({ eyebrow, title }: { eyebrow: string; ti
         </p>
         <p className="mt-3 max-w-xl text-sm text-muted-foreground">
           (Only brands that have declared their products' environmental cost in the official French dataset are included.)
-        </p>
-        <p className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
-          <DataSourceNote /> ·{" "}
-          <a href={REPORT_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>
-            View the full report in Looker Studio (view only)
-          </a>
         </p>
       </div>
       <div className="shadow-soft overflow-hidden rounded-2xl bg-muted">
