@@ -11,3 +11,5 @@
 
 - Simulator stop summaries use recorded checkpoint values, preferring a level checkpoint when percentages group multiple values; this avoids rounding-derived estimates while brand cards retain individual values.
 - Simulator brand segment pills render only supplied checkpoint segment data; this avoids inventing brand classifications.
+- The Sustainability guide uses an immutable supplied rules module and a shared URL search contract under a guide layout; separate question and result leaves preserve shareable answers without duplicating law logic.
+- Guide deadline cards only interpret complete day-month-year dates, while timelines preserve all supplied year-bearing text; this avoids inventing exact deadlines for fiscal years, plans or estimates.

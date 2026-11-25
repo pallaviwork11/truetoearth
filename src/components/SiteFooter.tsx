@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { defaultSearch as guideDefaults } from "@/lib/guide";
 
 export function SiteFooter() {
   return (
@@ -43,7 +44,7 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link to="/guide" className="hover:text-primary">
+                <Link to="/guide" search={guideDefaults} className="hover:text-primary">
                   Sustainability guide
                 </Link>
               </li>

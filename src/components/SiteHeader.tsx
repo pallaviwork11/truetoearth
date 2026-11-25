@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
+import { defaultSearch as guideDefaults } from "@/lib/guide";
 
 // Live vs coming-soon categories. Footwear currently holds placeholder data
 // so we've hidden it — the routes stay in the codebase for later revisit.
@@ -81,7 +82,7 @@ export function SiteHeader() {
                 <div role="menu" className="shadow-soft absolute right-0 mt-3 w-56 overflow-hidden rounded-2xl border border-border/60 bg-card p-2 animate-fade-in">
                   <Link to="/analytics" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">1. Fashion analytics</Link>
                   <Link to="/simulator" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">2. Footprint simulator</Link>
-                  <Link to="/guide" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">3. Sustainability guide</Link>
+                  <Link to="/guide" search={guideDefaults} onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">3. Sustainability guide</Link>
                 </div>
               )}
             </div>
@@ -147,7 +148,7 @@ export function SiteHeader() {
             </div>
             <Link to="/analytics" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">1. Fashion analytics</Link>
             <Link to="/simulator" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">2. Footprint simulator</Link>
-            <Link to="/guide" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">3. Sustainability guide</Link>
+            <Link to="/guide" search={guideDefaults} onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">3. Sustainability guide</Link>
           </nav>
         </div>
       )}

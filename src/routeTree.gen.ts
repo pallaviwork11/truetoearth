@@ -20,6 +20,8 @@ import { Route as ClothingIndexRouteImport } from './routes/clothing.index'
 import { Route as ClothingBrandRouteImport } from './routes/clothing.$brand'
 import { Route as ClothingResultsRouteImport } from './routes/clothing.results'
 import { Route as FootwearIndexRouteImport } from './routes/footwear.index'
+import { Route as GuideIndexRouteImport } from './routes/guide.index'
+import { Route as GuideResultsRouteImport } from './routes/guide.results'
 import { Route as SkincareIndexRouteImport } from './routes/skincare.index'
 import { Route as SkincareBrandRouteImport } from './routes/skincare.$brand'
 import { Route as SkincareResultsRouteImport } from './routes/skincare.results'
@@ -81,6 +83,16 @@ const FootwearIndexRoute = FootwearIndexRouteImport.update({
   path: '/footwear/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuideIndexRoute = GuideIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => GuideRoute,
+} as any)
+const GuideResultsRoute = GuideResultsRouteImport.update({
+  id: '/results',
+  path: '/results',
+  getParentRoute: () => GuideRoute,
+} as any)
 const SkincareIndexRoute = SkincareIndexRouteImport.update({
   id: '/skincare/',
   path: '/skincare/',
@@ -112,17 +124,19 @@ const FootwearSubcategoryProductRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/guide': typeof GuideRoute
+  '/guide': typeof GuideRouteWithChildren
   '/simulator': typeof SimulatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/analytics/results': typeof AnalyticsResultsRoute
   '/clothing/$brand': typeof ClothingBrandRoute
   '/clothing/results': typeof ClothingResultsRoute
+  '/guide/results': typeof GuideResultsRoute
   '/skincare/$brand': typeof SkincareBrandRoute
   '/skincare/results': typeof SkincareResultsRoute
   '/analytics/': typeof AnalyticsIndexRoute
   '/clothing/': typeof ClothingIndexRoute
   '/footwear/': typeof FootwearIndexRoute
+  '/guide/': typeof GuideIndexRoute
   '/skincare/': typeof SkincareIndexRoute
   '/footwear/$subcategory/$product': typeof FootwearSubcategoryProductRoute
   '/footwear/$subcategory/': typeof FootwearSubcategoryIndexRoute
@@ -130,17 +144,18 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/guide': typeof GuideRoute
   '/simulator': typeof SimulatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/analytics/results': typeof AnalyticsResultsRoute
   '/clothing/$brand': typeof ClothingBrandRoute
   '/clothing/results': typeof ClothingResultsRoute
+  '/guide/results': typeof GuideResultsRoute
   '/skincare/$brand': typeof SkincareBrandRoute
   '/skincare/results': typeof SkincareResultsRoute
   '/analytics': typeof AnalyticsIndexRoute
   '/clothing': typeof ClothingIndexRoute
   '/footwear': typeof FootwearIndexRoute
+  '/guide': typeof GuideIndexRoute
   '/skincare': typeof SkincareIndexRoute
   '/footwear/$subcategory/$product': typeof FootwearSubcategoryProductRoute
   '/footwear/$subcategory': typeof FootwearSubcategoryIndexRoute
@@ -149,17 +164,19 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/guide': typeof GuideRoute
+  '/guide': typeof GuideRouteWithChildren
   '/simulator': typeof SimulatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/analytics/results': typeof AnalyticsResultsRoute
   '/clothing/$brand': typeof ClothingBrandRoute
   '/clothing/results': typeof ClothingResultsRoute
+  '/guide/results': typeof GuideResultsRoute
   '/skincare/$brand': typeof SkincareBrandRoute
   '/skincare/results': typeof SkincareResultsRoute
   '/analytics/': typeof AnalyticsIndexRoute
   '/clothing/': typeof ClothingIndexRoute
   '/footwear/': typeof FootwearIndexRoute
+  '/guide/': typeof GuideIndexRoute
   '/skincare/': typeof SkincareIndexRoute
   '/footwear/$subcategory/$product': typeof FootwearSubcategoryProductRoute
   '/footwear/$subcategory/': typeof FootwearSubcategoryIndexRoute
@@ -175,11 +192,13 @@ export interface FileRouteTypes {
     | '/analytics/results'
     | '/clothing/$brand'
     | '/clothing/results'
+    | '/guide/results'
     | '/skincare/$brand'
     | '/skincare/results'
     | '/analytics/'
     | '/clothing/'
     | '/footwear/'
+    | '/guide/'
     | '/skincare/'
     | '/footwear/$subcategory/$product'
     | '/footwear/$subcategory/'
@@ -187,17 +206,18 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
-    | '/guide'
     | '/simulator'
     | '/sitemap.xml'
     | '/analytics/results'
     | '/clothing/$brand'
     | '/clothing/results'
+    | '/guide/results'
     | '/skincare/$brand'
     | '/skincare/results'
     | '/analytics'
     | '/clothing'
     | '/footwear'
+    | '/guide'
     | '/skincare'
     | '/footwear/$subcategory/$product'
     | '/footwear/$subcategory'
@@ -211,11 +231,13 @@ export interface FileRouteTypes {
     | '/analytics/results'
     | '/clothing/$brand'
     | '/clothing/results'
+    | '/guide/results'
     | '/skincare/$brand'
     | '/skincare/results'
     | '/analytics/'
     | '/clothing/'
     | '/footwear/'
+    | '/guide/'
     | '/skincare/'
     | '/footwear/$subcategory/$product'
     | '/footwear/$subcategory/'
@@ -224,7 +246,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  GuideRoute: typeof GuideRoute
+  GuideRoute: typeof GuideRouteWithChildren
   SimulatorRoute: typeof SimulatorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AnalyticsResultsRoute: typeof AnalyticsResultsRoute
@@ -319,6 +341,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FootwearIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guide/': {
+      id: '/guide/'
+      path: '/'
+      fullPath: '/guide/'
+      preLoaderRoute: typeof GuideIndexRouteImport
+      parentRoute: typeof GuideRoute
+    }
+    '/guide/results': {
+      id: '/guide/results'
+      path: '/results'
+      fullPath: '/guide/results'
+      preLoaderRoute: typeof GuideResultsRouteImport
+      parentRoute: typeof GuideRoute
+    }
     '/skincare/': {
       id: '/skincare/'
       path: '/skincare'
@@ -357,10 +393,22 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface GuideRouteChildren {
+  GuideResultsRoute: typeof GuideResultsRoute
+  GuideIndexRoute: typeof GuideIndexRoute
+}
+
+const GuideRouteChildren: GuideRouteChildren = {
+  GuideResultsRoute: GuideResultsRoute,
+  GuideIndexRoute: GuideIndexRoute,
+}
+
+const GuideRouteWithChildren = GuideRoute._addFileChildren(GuideRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  GuideRoute: GuideRoute,
+  GuideRoute: GuideRouteWithChildren,
   SimulatorRoute: SimulatorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   AnalyticsResultsRoute: AnalyticsResultsRoute,
