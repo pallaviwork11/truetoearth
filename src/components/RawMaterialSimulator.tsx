@@ -12,7 +12,7 @@ type Checkpoint = {
 type StageData = { median_per_100g: number; checkpoints: Checkpoint[] };
 type SimType = {
   label_en: string; brands_ranked: number;
-  stage_totals: Record<string, number>;
+  stage_totals?: Record<string, number>;
   stage_shares_pct?: Record<string, number>;
   bars_basis?: { brands: number; products: number };
   stages: Record<string, StageData>;
@@ -116,7 +116,7 @@ export function RawMaterialSimulator() {
 
           <div className="grid grid-cols-[max-content_1fr] gap-x-3">
             {TYPES.map((t, i) => {
-              const src = t.stage_shares_pct ?? t.stage_totals;
+              const src = t.stage_shares_pct ?? t.stage_totals ?? {};
               const total = STAGES.reduce((a, [k]) => a + (src[k] ?? 0), 0);
               let left = 0;
               return (
