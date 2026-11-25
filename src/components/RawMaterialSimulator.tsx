@@ -1,7 +1,8 @@
-import { useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import data from "../data/simulator.json";
 import spool from "../assets/clay-cut-spool.png";
-import medal from "../assets/clay-cut-medal.png";
+import medalSilver from "../assets/clay-cut-medal-silver.png";
 import medalStar from "../assets/clay-cut-medal-star.png";
 import leaf from "../assets/clay-cut-leaf.png";
 
@@ -70,14 +71,22 @@ export function RawMaterialSimulator() {
   );
   const [active, setActive] = useState(TYPES.length - 1);
   const [drag, setDrag] = useState<string | null>(null);
-  const [tip, setTip] = useState<{ text: string; x: number; y: number } | null>(null);
+  const [tip, setTip] = useState<{ text: string | (() => string); x: number; top: number; bottom: number } | null>(null);
   const chartRef = useRef<HTMLDivElement>(null);
+  const cutsRef = useRef(cuts);
+  cutsRef.current = cuts;
+  const legendRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
 
-  const showTip = (e: React.MouseEvent, text: string, barTop?: number) => {
-    const r = chartRef.current?.getBoundingClientRect();
-    if (!r) return;
-    const top = barTop ?? (e.currentTarget as HTMLElement).closest("[data-bar]")!.getBoundingClientRect().top;
-    setTip({ text, x: e.clientX - r.left + 16, y: top - r.top - 56 });
+  const showTip = (e: React.MouseEvent, text: string | (() => string)) => {
+    const b = (e.currentTarget as HTMLElement).closest("[data-bar]")!.getBoundingClientRect();
+    setTip({ text, x: e.clientX, top: b.top, bottom: b.bottom });
+  };
+  const segTip = (t: SimType, k: string, l: string, shown: number) => () => {
+    const c = isSliderKey(k) ? cutsRef.current[t.label_en]![k] : 0;
+    return c > 0
+      ? `${t.label_en} · ${l}: ${(shown * (1 - c / 100)).toFixed(1)}% (was ${shown.toFixed(1)}%, −${c}%)`
+      : `${t.label_en} · ${l}: ${shown.toFixed(1)}%`;
   };
   const setCut = (i: number, st: SliderStage, cut: number) => {
     const name = TYPES[i]!.label_en;
@@ -88,7 +97,7 @@ export function RawMaterialSimulator() {
   const ticks = Array.from({ length: 11 }, (_, i) => i * 10);
 
   return (
-    <section className="rounded-2xl border border-border/60 bg-card px-[18px] pb-[18px] pt-[25px]">
+    <section ref={cardRef} className="rounded-2xl border border-border/60 bg-card px-[18px] pb-[18px] pt-[25px]">
       <div className="flex items-center justify-between gap-6 max-sm:flex-col max-sm:items-start">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
@@ -106,7 +115,7 @@ export function RawMaterialSimulator() {
       {/* Chart */}
       <div className="mt-[28px] rounded-xl bg-white max-sm:overflow-x-auto sm:overflow-x-hidden">
         <div ref={chartRef} className="relative px-3 pb-3 max-sm:min-w-[640px]" onMouseLeave={() => setTip(null)}>
-          <div className="mb-[20px] flex flex-wrap justify-center gap-x-4 gap-y-1">
+          <div ref={legendRef} className="mb-[20px] flex flex-wrap justify-center gap-x-4 gap-y-1">
             {STAGES.map(([k, l, c]) => (
               <span key={k} className="flex items-center gap-1.5 text-[12px] text-foreground">
                 <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: c }} />{l}
@@ -134,10 +143,7 @@ export function RawMaterialSimulator() {
                         const shown = t.stage_shares_pct?.[k] ?? share;
                         const l0 = left;
                         left += share;
-                        const c = isSliderKey(k) ? cuts[t.label_en]![k] : 0;
-                        const tipText = c > 0
-                          ? `${t.label_en} · ${l}: ${(shown * (1 - c / 100)).toFixed(1)}% (was ${shown.toFixed(1)}%, −${c}%)`
-                          : `${t.label_en} · ${l}: ${shown.toFixed(1)}%`;
+                        const tipText = segTip(t, k, l, shown);
                         const isSlider = (SLIDER_STAGES as readonly string[]).includes(k);
                         return (
                           <div
@@ -177,15 +183,7 @@ export function RawMaterialSimulator() {
             </div>
           </div>
 
-          {tip && (
-            <div
-              className="pointer-events-none absolute z-30 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-[11px] text-background shadow-soft"
-              style={{ left: tip.x, top: tip.y }}
-            >
-              {tip.text.split(" (was")[0]}
-              {tip.text.includes(" (was") && <span className="opacity-60"> (was{tip.text.split(" (was")[1]}</span>}
-            </div>
-          )}
+          {tip && <Tip tip={tip} legendRef={legendRef} cardRef={cardRef} />}
         </div>
       </div>
 
@@ -203,6 +201,42 @@ export function RawMaterialSimulator() {
   );
 }
 
+// Fixed-position portal tooltip: above the bar (clearing the handle bubble), flips below
+// if it would overlap the legend or leave the card/viewport; shifted to stay 8px inside.
+function Tip({ tip, legendRef, cardRef }: {
+  tip: { text: string | (() => string); x: number; top: number; bottom: number };
+  legendRef: React.RefObject<HTMLDivElement | null>; cardRef: React.RefObject<HTMLElement | null>;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [p, setP] = useState<{ left: number; top: number } | null>(null);
+  const text = typeof tip.text === "function" ? tip.text() : tip.text;
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const w = el.offsetWidth, h = el.offsetHeight, pad = 8;
+    const legendBottom = legendRef.current?.getBoundingClientRect().bottom ?? 0;
+    const cardTop = cardRef.current?.getBoundingClientRect().top ?? 0;
+    let top = tip.top - 32 - h; // 32px leaves room for the value bubble above the bar
+    if (top < Math.max(legendBottom, cardTop, 0) + pad) top = tip.bottom + pad;
+    top = Math.min(top, window.innerHeight - h - pad);
+    const left = Math.max(pad, Math.min(tip.x + 12, window.innerWidth - w - pad));
+    setP({ left, top });
+  }, [tip, text, legendRef, cardRef]);
+  if (typeof document === "undefined") return null;
+  const [a, b] = text.split(" (was");
+  return createPortal(
+    <div
+      ref={ref}
+      className="pointer-events-none fixed z-50 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-[11px] text-background shadow-soft"
+      style={{ left: p?.left ?? -9999, top: p?.top ?? -9999 }}
+    >
+      {a}
+      {b !== undefined && <span className="opacity-60"> (was{b}</span>}
+    </div>,
+    document.body,
+  );
+}
+
 function Grid({ ticks }: { ticks: number[] }) {
   return (
     <div className="pointer-events-none absolute inset-0">
@@ -216,7 +250,7 @@ function Grid({ ticks }: { ticks: number[] }) {
 function Slider(props: {
   id: string; color: string; stops: Stop[]; cut: number; onCut: (c: number) => void;
   dragging: boolean; setDrag: (s: string | null) => void;
-  onDotTip: (e: React.MouseEvent, t: string) => void; label: string;
+  onDotTip: (e: React.MouseEvent, t: string | (() => string)) => void; label: string;
 }) {
   const { id, stops, cut, onCut, dragging, setDrag, onDotTip, label } = props;
   const v = 100 - cut;
@@ -293,15 +327,14 @@ export function brandBand(all: Checkpoint[], c: Checkpoint): 10 | 25 | null {
   if (v25 !== undefined && c.value_per_100g <= v25) return 25;
   return null;
 }
-// Deepest stop -> star; stop with Top 10% level or a top-10% brand -> medal; else leaf.
-export function depthKind(all: Checkpoint[], stop: Stop): "leaf" | "medal" | "star" {
-  const deepest = Math.max(...all.map((c) => c.reduction_pct));
-  if (stop.pct >= deepest) return "star";
-  const has10 = stop.items.some((c) =>
-    c.type === "level" ? /10%/.test(c.label) : brandBand(all, c) === 10);
-  return has10 ? "medal" : "leaf";
+// Deepest stop -> gold star medal; second deepest -> silver star medal; every other stop -> leaf.
+export function depthKind(all: Checkpoint[], stop: Stop): "leaf" | "silver" | "star" {
+  const pcts = [...new Set(all.map((c) => c.reduction_pct))].sort((a, b) => b - a);
+  if (stop.pct === pcts[0]) return "star";
+  if (stop.pct === pcts[1]) return "silver";
+  return "leaf";
 }
-const depthIcon = (all: Checkpoint[], stop: Stop) => ({ leaf, medal, star: medalStar })[depthKind(all, stop)];
+const depthIcon = (all: Checkpoint[], stop: Stop) => ({ leaf, silver: medalSilver, star: medalStar })[depthKind(all, stop)];
 
 // A rounded reduction may group distinct values; prefer the level, then the first brand.
 export function stopValue(stop: Stop): number | undefined {

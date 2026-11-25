@@ -74,7 +74,8 @@ describe("clay image per stop", () => {
     if (!stop) throw new Error(`Missing stop: ${pct}`);
     return depthKind(tsh, stop);
   };
-  it("Top 25% stop gets the leaf", () => expect(kind(23)).toBe("leaf"));
-  it("Top 10% stop gets the medal", () => expect(kind(34)).toBe("medal"));
+  const desc = [...new Set(tsh.map((c) => c.reduction_pct))].sort((a, b) => b - a);
+  it("second deepest stop gets the silver medal", () => expect(kind(desc[1]!)).toBe("silver"));
+  it("third deepest stop gets the leaf", () => expect(kind(desc[2]!)).toBe("leaf"));
   it("deepest stop gets the star", () => expect(kind(62)).toBe("star"));
 });
