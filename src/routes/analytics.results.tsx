@@ -58,8 +58,11 @@ function Page() {
         <div className="min-w-0">
           <div className="text-xs uppercase tracking-widest text-primary">Fashion analytics · Step 2 of 2</div>
           <h1 className="mt-2 font-serif text-2xl leading-tight text-foreground md:text-[32px] md:whitespace-nowrap">
-            How {sel.segment} brands compare.
+            {sel.segment}: footprint overview
           </h1>
+          <p className="mt-1 font-sans text-[15px] text-muted-foreground">
+            {st.brands} brands · {sel.size} · Official French data, updated 9 November 2026
+          </p>
           <p className="mt-2 text-[13px] text-muted-foreground">
             (Only brands that have declared their products' environmental cost in the{" "}
             <a href={DATASET_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>official French dataset</a>{" "}
