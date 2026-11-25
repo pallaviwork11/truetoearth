@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { canonical } from "../lib/seo";
 import image from "../assets/clay-brands.jpg";
 import { RawMaterialSimulator } from "../components/RawMaterialSimulator";
+import { DataSourceNote } from "../components/DataSourceNote";
 import {
   validateAnalyticsSearch, resolveSelection, REPORT_URL, DATASET_URL, linkCls,
 } from "../components/FashionAnalyticsHeader";
@@ -146,11 +147,7 @@ function Page() {
       <RawMaterialSimulator />
 
       <p className="border-t border-border/60 pt-3 text-xs leading-relaxed text-muted-foreground">
-        Source:{" "}
-        <a href={DATASET_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>
-          Affichage environnemental des vêtements, Ministère de la Transition écologique, data.gouv.fr
-        </a>
-        , updated 9 November 2026 ·{" "}
+        <DataSourceNote /> ·{" "}
         <a href={REPORT_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>
           View the full report in Looker Studio (view only)
         </a>

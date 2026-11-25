@@ -1,11 +1,9 @@
 import type { ReactNode } from "react";
 import image from "../assets/clay-brands.jpg";
 
-export const REPORT_URL = "https://datastudio.google.com/reporting/473191e7-5e73-4b1e-8781-d0db1a2d0cce";
-export const DATASET_URL = "https://www.data.gouv.fr/datasets/affichage-environnemental-des-vetements";
-export const EMBED_URL = "https://lookerstudio.google.com/embed/reporting/473191e7-5e73-4b1e-8781-d0db1a2d0cce/page/p_as8ffu3k9d";
+import { DataSourceNote, REPORT_URL, linkCls } from "./DataSourceNote";
 
-export const linkCls = "underline decoration-border underline-offset-2 transition-colors hover:text-primary";
+export { DATASET_URL, EMBED_URL, REPORT_URL, linkCls } from "./DataSourceNote";
 
 export const SEGMENTS = ["General fashion", "Sportswear & outdoor", "Kids fashion", "Denim", "Underwear, lingerie & socks"];
 export const SIZES = ["All sizes", "1 to 50", "51 to 500", "501 to 5,000", "5,001+"];
@@ -46,11 +44,7 @@ export function FashionAnalyticsHeader({ eyebrow, title }: { eyebrow: string; ti
           (Only brands that have declared their products' environmental cost in the official French dataset are included.)
         </p>
         <p className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
-          Source:{" "}
-          <a href={DATASET_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>
-            Affichage environnemental des vêtements, Ministère de la Transition écologique, on data.gouv.fr
-          </a>
-          , updated 9 November 2026 ·{" "}
+          <DataSourceNote /> ·{" "}
           <a href={REPORT_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>
             View the full report in Looker Studio (view only)
           </a>

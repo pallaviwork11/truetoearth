@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import data from "../data/simulator.json";
+import { DataSourceNote } from "./DataSourceNote";
 import spool from "../assets/clay-cut-spool.png";
 import medal from "../assets/clay-cut-medal.png";
 import medalStar from "../assets/clay-cut-medal-star.png";
@@ -196,7 +197,8 @@ export function RawMaterialSimulator() {
       </div>
 
       <p className="mt-[14px] text-xs leading-relaxed text-muted-foreground">
-        Per 100 g = each brand's stage total ÷ total weight × 100. Brands with at least 30 products of that type. The bars show each type's stage shares; the cards compare with the typical (median) brand. Source: data.gouv.fr, updated 9 November 2026.
+        Per 100 g = each brand's stage total ÷ total weight × 100. Brands with at least 30 products of that type. The bars show each type's stage shares; the cards compare with the typical (median) brand.{" "}
+        <DataSourceNote />
       </p>
     </section>
   );
