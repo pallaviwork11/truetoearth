@@ -76,6 +76,7 @@ describe("clay image per stop", () => {
   };
   const desc = [...new Set(tsh.map((c) => c.reduction_pct))].sort((a, b) => b - a);
   it("second deepest stop gets the silver medal", () => expect(kind(desc[1]!)).toBe("silver"));
-  it("third deepest stop gets the leaf", () => expect(kind(desc[2]!)).toBe("leaf"));
+  it("third deepest stop gets the bronze medal", () => expect(kind(desc[2]!)).toBe("bronze"));
+  it("fourth deepest stop gets the leaf", () => expect(kind(desc[3]!)).toBe("leaf"));
   it("deepest stop gets the star", () => expect(kind(62)).toBe("star"));
 });

@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import data from "../data/simulator.json";
 import spool from "../assets/clay-cut-spool.png";
+import medalBronze from "../assets/clay-cut-medal-bronze.png";
 import medalSilver from "../assets/clay-cut-medal-silver.png";
 import medalStar from "../assets/clay-cut-medal-star.png";
 import leaf from "../assets/clay-cut-leaf.png";
@@ -327,14 +328,16 @@ export function brandBand(all: Checkpoint[], c: Checkpoint): 10 | 25 | null {
   if (v25 !== undefined && c.value_per_100g <= v25) return 25;
   return null;
 }
-// Deepest stop -> gold star medal; second deepest -> silver star medal; every other stop -> leaf.
-export function depthKind(all: Checkpoint[], stop: Stop): "leaf" | "silver" | "star" {
+// Deepest -> gold star medal; 2nd -> silver; 3rd -> bronze; every other stop -> leaf.
+export function depthKind(all: Checkpoint[], stop: Stop): "leaf" | "bronze" | "silver" | "star" {
   const pcts = [...new Set(all.map((c) => c.reduction_pct))].sort((a, b) => b - a);
   if (stop.pct === pcts[0]) return "star";
   if (stop.pct === pcts[1]) return "silver";
+  if (stop.pct === pcts[2]) return "bronze";
   return "leaf";
 }
-const depthIcon = (all: Checkpoint[], stop: Stop) => ({ leaf, silver: medalSilver, star: medalStar })[depthKind(all, stop)];
+const depthIcon = (all: Checkpoint[], stop: Stop) =>
+  ({ leaf, bronze: medalBronze, silver: medalSilver, star: medalStar })[depthKind(all, stop)];
 
 // A rounded reduction may group distinct values; prefer the level, then the first brand.
 export function stopValue(stop: Stop): number | undefined {
