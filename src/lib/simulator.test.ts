@@ -8,7 +8,7 @@ const tStops = buildStops(tsh);
 const labels = (pct: number) => tStops.find((s) => s.pct === pct)!.items.map((c) => c.label);
 
 describe("simulator stops", () => {
-  it("one stop per exact cut: -40 TEX only", () => expect(labels(40)).toEqual(["TEX"]));
+  it("-40 lists Element then TEX, highest value first", () => expect(labels(40)).toEqual(["Element", "TEX"]));
   it("-41 has SKFK and Petit Bateau", () => expect(labels(41).sort()).toEqual(["Petit Bateau", "SKFK"]));
   it("-43 has Passenger only", () => expect(labels(43)).toEqual(["Passenger"]));
 });
