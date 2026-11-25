@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { canonical } from "../lib/seo";
 import { RawMaterialSimulator } from "../components/RawMaterialSimulator";
 import { CreditLine, DataSourceNote, REPORT_URL, linkCls } from "../components/DataSourceNote";
@@ -24,12 +24,11 @@ export const Route = createFileRoute("/simulator")({
 
 function Page() {
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-6 py-10 md:py-14">
-      <div>
-        <div className="text-xs uppercase tracking-widest text-primary">For brands</div>
-        <h1 className="mt-3 font-serif text-4xl leading-tight text-foreground sm:text-5xl">Footprint simulator</h1>
-      </div>
-      <RawMaterialSimulator />
+    <div className="mx-auto max-w-6xl space-y-6 px-6 pb-10 pt-3 md:pb-14">
+      <nav aria-label="Breadcrumb" className="!mb-3 font-sans text-[13px] leading-5 text-muted-foreground">
+        <Link to="/" hash="for-brands" className="hover:text-foreground hover:underline">For brands</Link> · <h1 className="inline font-sans text-[13px] font-normal">Footprint simulator</h1>
+      </nav>
+      <div className="!mt-0"><RawMaterialSimulator compact /></div>
       <p className="border-t border-border/60 pt-3 text-xs leading-relaxed text-muted-foreground">
         <DataSourceNote /> ·{" "}
         <a href={REPORT_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>

@@ -72,7 +72,7 @@ const isSliderKey = (k: string): k is SliderStage => (SLIDER_STAGES as readonly 
 
 type Cuts = Record<string, Record<SliderStage, number>>;
 
-export function RawMaterialSimulator() {
+export function RawMaterialSimulator({ compact = false }: { compact?: boolean } = {}) {
   const stopsByType = useMemo(
     () => TYPES.map((t) => ({
       raw_materials: buildStops(t.stages["raw_materials"]!.checkpoints),
@@ -123,13 +123,13 @@ export function RawMaterialSimulator() {
             Bars show how each product type's footprint splits across the 9 life-cycle stages, across all products of that type in the data. Drag the grey handles inside the blue and green bands. Each stop is a real level reached by brands in the official data.
           </p>
         </div>
-        <img src={spool} alt="Handmade clay spool of terracotta thread beside a folded clay fabric swatch and clay buttons" width={200} height={150} loading="lazy" className="h-[120px] w-auto shrink-0 object-contain max-sm:self-start" />
+        <img src={spool} alt="Handmade clay spool of terracotta thread beside a folded clay fabric swatch and clay buttons" width={200} height={150} loading="lazy" className={`${compact ? "max-h-[110px]" : "h-[120px]"} w-auto shrink-0 object-contain max-sm:self-start`} />
       </div>
 
       {/* Chart */}
-      <div className="mt-[28px] shrink-0 rounded-xl bg-white max-sm:overflow-x-auto sm:overflow-x-hidden">
-        <div ref={chartRef} className="relative px-3 pb-3 max-sm:min-w-[640px]" onMouseLeave={() => setTip(null)}>
-          <div ref={legendRef} className="mb-[20px] flex flex-wrap justify-center gap-x-4 gap-y-1">
+      <div className={`${compact ? "mt-4" : "mt-[28px]"} shrink-0 rounded-xl bg-white max-sm:overflow-x-auto sm:overflow-x-hidden`}>
+        <div ref={chartRef} className={`relative px-3 ${compact ? "pb-0" : "pb-3"} max-sm:min-w-[640px]`} onMouseLeave={() => setTip(null)}>
+          <div ref={legendRef} className={`${compact ? "mb-3" : "mb-[20px]"} flex flex-wrap justify-center gap-x-4 gap-y-1`}>
             {STAGES.map(([k, l, c]) => (
               <span key={k} className="flex items-center gap-1.5 text-[12px] text-foreground">
                 <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: c }} />{l}
@@ -190,7 +190,7 @@ export function RawMaterialSimulator() {
               );
             })}
             <div />
-            <div className="relative h-9 text-[11px] text-muted-foreground">
+            <div className={`relative ${compact ? "h-8" : "h-9"} text-[11px] text-muted-foreground`}>
               {ticks.map((v, j) => (
                 <span key={v} className="absolute -translate-x-1/2" style={{ left: `${v}%`, top: j % 2 ? 18 : 4 }}>{v}%</span>
               ))}
