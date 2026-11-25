@@ -87,12 +87,12 @@ export function RawMaterialSimulator() {
   const ticks = Array.from({ length: 11 }, (_, i) => i * 10);
 
   return (
-    <section className="rounded-2xl border border-border/60 bg-card px-[18px] pb-[18px] pt-[28px]">
+    <section className="rounded-2xl border border-border/60 bg-card px-[18px] pb-[18px] pt-[25px]">
       <div className="flex items-center justify-between gap-6 max-sm:flex-col max-sm:items-start">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span aria-hidden="true" className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: "#869176" }} />
-            <span className="text-[13px] font-semibold uppercase" style={{ color: "#C86542", letterSpacing: "0.12em" }}>Simulator</span>
+            <span aria-hidden="true" className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: "#869176" }} />
+            <span className="text-[16px] font-semibold uppercase" style={{ color: "#C86542", letterSpacing: "0.12em" }}>Simulator</span>
           </div>
           <h2 className="mt-2 font-serif text-[20px] leading-snug text-foreground">What if you cut raw materials and finishing?</h2>
           <p className="mt-1 text-[13px] text-muted-foreground">
