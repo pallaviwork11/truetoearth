@@ -6,6 +6,15 @@ export const EMBED_URL = "https://lookerstudio.google.com/embed/reporting/473191
 
 export const linkCls = "underline decoration-border underline-offset-2 transition-colors hover:text-primary";
 
+export function CreditLine() {
+  return (
+    <p className="text-center text-sm italic text-[#C86542]">
+      Love to every brand here. Thank you for choosing better, together.{" "}
+      <span className="text-[#869176]">♡</span>
+    </p>
+  );
+}
+
 export function DataSourceNote() {
   return (
     <>

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { canonical } from "../lib/seo";
 import image from "../assets/clay-brands.jpg";
 import { RawMaterialSimulator } from "../components/RawMaterialSimulator";
-import { DataSourceNote } from "../components/DataSourceNote";
+import { CreditLine, DataSourceNote } from "../components/DataSourceNote";
 import {
   validateAnalyticsSearch, resolveSelection, REPORT_URL, DATASET_URL, linkCls,
 } from "../components/FashionAnalyticsHeader";
@@ -146,7 +146,10 @@ function Page() {
 
       <RawMaterialSimulator />
 
-      <p className="border-t border-border/60 pt-3 text-xs leading-relaxed text-muted-foreground">
+      <div className="border-t border-border/60 pt-3">
+        <CreditLine />
+      </div>
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
         <DataSourceNote /> ·{" "}
         <a href={REPORT_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>
           View the full report in Looker Studio (view only)

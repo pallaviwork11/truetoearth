@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { canonical } from "../lib/seo";
+import { CreditLine } from "../components/DataSourceNote";
 
 const TITLE = "Sustainability guide for brands | True to Earth";
 const DESC = "The EU and French sustainability rules that apply to clothing brands, now and next, explained plainly.";
@@ -30,6 +31,9 @@ function Page() {
       <p className="mt-3 max-w-2xl font-serif text-lg italic text-foreground/75">
         This page is being built.
       </p>
+      <div className="mt-12 border-t border-border/60 pt-3">
+        <CreditLine />
+      </div>
     </div>
   );
 }
