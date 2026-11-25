@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Footprints, BarChart3, BookOpen, Sparkles, Shirt, ShoppingBag, Apple } from "lucide-react";
+import { Footprints, BarChart3, BookOpen, SlidersHorizontal, Sparkles, Shirt, ShoppingBag, Apple } from "lucide-react";
 
 import heroImage from "../assets/clay-hero.jpg";
 import brandsImage from "../assets/clay-brands.jpg";
@@ -220,6 +220,7 @@ function Categories() {
 function ForBrands() {
   const cards = [
     { label: "Fashion analytics", d: "Where your impact comes from, and how to reduce it.", to: "/analytics" as const, Icon: BarChart3 },
+    { label: "Footprint simulator", d: "See how far real brands cut raw materials and finishing.", to: "/simulator" as const, Icon: SlidersHorizontal },
     { label: "Sustainability guide", d: "The EU and French rules that apply to you, now and next.", to: "/guide" as const, Icon: BookOpen },
   ];
   return (
@@ -236,17 +237,17 @@ function ForBrands() {
           <p className="mt-3 text-xs text-muted-foreground">
             Official French government data · No sponsors · Independent analysis
           </p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          <div className="mt-8 grid gap-5 lg:grid-cols-3">
             {cards.map(({ label, d, to, Icon }) => (
               <Link
                 key={label}
                 to={to}
-                className="shadow-soft group flex min-h-44 flex-col justify-between gap-4 rounded-2xl bg-card p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift"
+                className="shadow-soft group flex min-w-0 flex-col justify-start gap-4 rounded-2xl bg-card p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift"
               >
                 <Icon className="h-7 w-7 text-primary transition-transform group-hover:scale-110" strokeWidth={1.5} />
                 <div>
-                  <div className="font-serif text-2xl text-foreground">{label}</div>
-                  <p className="mt-1 text-sm text-foreground/70">{d}</p>
+                  <div className="font-serif text-[22px] leading-tight text-foreground">{label}</div>
+                  <p className="mt-1 line-clamp-2 text-[15px] text-foreground/70">{d}</p>
                 </div>
               </Link>
             ))}
