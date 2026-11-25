@@ -7,7 +7,7 @@ import leaf from "../assets/clay-cut-leaf.png";
 
 type Checkpoint = {
   type: string; label: string; value_per_100g: number; reduction_pct: number;
-  products?: number; website?: string; what_they_do?: (string | { text: string; source?: string })[];
+  products?: number; website?: string; segment?: string; what_they_do?: (string | { text: string; source?: string })[];
 };
 type StageData = { median_per_100g: number; checkpoints: Checkpoint[] };
 type SimType = {
@@ -303,6 +303,11 @@ export function depthKind(all: Checkpoint[], stop: Stop): "leaf" | "medal" | "st
 }
 const depthIcon = (all: Checkpoint[], stop: Stop) => ({ leaf, medal, star: medalStar })[depthKind(all, stop)];
 
+// A rounded reduction may group distinct values; prefer the level, then the first brand.
+export function stopValue(stop: Stop): number | undefined {
+  return (stop.items.find((c) => c.type === "level") ?? stop.items[0])?.value_per_100g;
+}
+
 function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderStage; stops: Stop[]; cut: number }) {
   const sd = type.stages[stage]!;
   const color = stage === "raw_materials" ? "#5383EC" : "#B9C677";
@@ -313,6 +318,7 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
   const level = stop.items.find((c) => c.type === "level");
   const brands = stop.items.filter((c) => c.type === "brand");
   const median = sd.median_per_100g;
+  const exactValue = stopValue(stop);
   const icon = depthIcon(sd.checkpoints, stop);
   const bands = brands.map((b) => brandBand(sd.checkpoints, b));
   const sameBand = bands.length > 0 && bands.every((x) => x === bands[0]) ? bands[0] : undefined;
@@ -326,7 +332,7 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
       <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{title}</div>
       <div className="mt-1 text-[28px] font-medium leading-none text-foreground">{cut === 0 ? "0%" : `−${cut}%`}</div>
       <p className="mt-3 text-[13px] text-foreground">
-        Typical {type.label_en} brand (median of {type.brands_ranked} brands): {median} per 100 g.{cut > 0 && ` At −${cut}%: ${(median * (1 - cut / 100)).toFixed(1)} per 100 g.`}
+        Typical {type.label_en} brand (median of {type.brands_ranked} brands): {median} per 100 g.{cut > 0 && exactValue !== undefined && ` At −${cut}%: ${exactValue.toFixed(1)} per 100 g.`}
       </p>
       {cut > 0 && level && (
         <div className="mt-2 flex items-center gap-3">
@@ -355,6 +361,7 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
                     <a href={b.website} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">{b.label}</a>
                   ) : b.label}{" "}· −{b.reduction_pct}%
                 </div>
+                 {b.segment && <span className="mt-1 inline-flex rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">{b.segment}</span>}
                 <div className="text-xs text-muted-foreground">{b.value_per_100g} per 100 g · {b.products} products</div>
                 {b.what_they_do && b.what_they_do.length > 0 ? (
                   <>

@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Simulator stop summaries use recorded checkpoint values, preferring a level checkpoint when percentages group multiple values; this avoids rounding-derived estimates while brand cards retain individual values.
+- Simulator brand segment pills render only supplied checkpoint segment data; this avoids inventing brand classifications.

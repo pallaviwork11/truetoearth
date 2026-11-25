@@ -1,0 +1,3 @@
+- [x] Use recorded simulator checkpoint values and verify the Boxers −29% example.
+- [x] Prepare muted brand segment pills for supplied segment data.
+- [ ] Display brand segments: blocked by missing segment fields in the supplied simulator data; requested updated file.

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import data from "../data/simulator.json";
-import { buildStops, depthKind, brandBand } from "../components/RawMaterialSimulator";
+import { buildStops, depthKind, brandBand, stopValue } from "../components/RawMaterialSimulator";
 
 const t = (l: string) => data.types.find((x) => x.label_en === l)!;
 const tsh = t("T-shirts & polos").stages.raw_materials.checkpoints;
@@ -11,6 +11,24 @@ describe("simulator stops", () => {
   it("-40 lists Element then TEX, highest value first", () => expect(labels(40)).toEqual(["Element", "TEX"]));
   it("-41 has SKFK and Petit Bateau", () => expect(labels(41).sort()).toEqual(["Petit Bateau", "SKFK"]));
   it("-43 has Passenger only", () => expect(labels(43)).toEqual(["Passenger"]));
+});
+
+describe("exact checkpoint values", () => {
+  const checkpoints = t("Boxers & briefs (knitted)").stages.raw_materials.checkpoints;
+  it("Boxers raw materials at −29% uses Tape à l'œil's exact 116.4", () => {
+    const stop = buildStops(checkpoints).find((s) => s.pct === 29);
+    if (!stop) throw new Error("Missing −29% checkpoint");
+    expect(stopValue(stop)).toBe(116.4);
+  });
+  it("every nonzero stop uses a recorded checkpoint value", () => {
+    for (const type of data.types) {
+      for (const stage of Object.values(type.stages)) {
+        for (const stop of buildStops(stage.checkpoints).filter((s) => s.pct > 0)) {
+          expect(stop.items.map((c) => c.value_per_100g)).toContain(stopValue(stop));
+        }
+      }
+    }
+  });
 });
 
 describe("bands use exact per-100 g values", () => {
