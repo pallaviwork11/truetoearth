@@ -87,19 +87,19 @@ export function RawMaterialSimulator() {
 
   return (
     <section className="rounded-2xl border border-border/60 bg-card p-[18px]">
-      <div className="flex items-center justify-between gap-4 max-sm:flex-col max-sm:items-start">
-        <div className="min-w-0">
+      <div className="relative">
+        <div className="min-w-0 sm:pr-[160px]">
           <h2 className="font-serif text-[20px] leading-snug text-foreground">What if you cut raw materials and finishing?</h2>
           <p className="mt-1 text-[13px] text-muted-foreground">
             Drag the grey handles inside the blue and green bands. Each stop is a real level reached by brands in the official data.
           </p>
         </div>
-        <img src={spool} alt="Handmade clay spool of terracotta thread beside a folded clay fabric swatch and clay buttons" width={200} height={150} loading="lazy" className="h-[150px] w-auto shrink-0 object-contain" />
+        <img src={spool} alt="Handmade clay spool of terracotta thread beside a folded clay fabric swatch and clay buttons" width={200} height={150} loading="lazy" className="max-h-[110px] w-auto object-contain sm:absolute sm:right-0 sm:top-0 max-sm:mt-3" />
       </div>
 
       {/* Chart */}
-      <div className="mt-[14px] overflow-x-auto rounded-xl bg-white">
-        <div ref={chartRef} className="relative min-w-[640px] px-3 py-3" onMouseLeave={() => setTip(null)}>
+      <div className="mt-4 rounded-xl bg-white max-sm:overflow-x-auto sm:overflow-x-hidden">
+        <div ref={chartRef} className="relative px-3 pb-3 max-sm:min-w-[640px]" onMouseLeave={() => setTip(null)}>
           <div className="mb-[14px] flex flex-wrap justify-center gap-x-4 gap-y-1">
             {STAGES.map(([k, l, c]) => (
               <span key={k} className="flex items-center gap-1.5 text-[12px] text-foreground">
