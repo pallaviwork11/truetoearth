@@ -28,7 +28,8 @@
          "text": "States more than 80% of its pyjamas and underwear use organic cotton.",
          "source": "https://www.taokids.com/en/notre-demarche-responsable/collections.html"
         }
-       ]
+       ],
+       "segment": "Kids fashion"
       },
       {
        "type": "brand",
@@ -42,7 +43,8 @@
          "text": "Says its Instinct range covers 70% of the whole Bonobo collection.",
          "source": "https://www.groupe-beaumanoir.com/wp-content/uploads/2025/09/Communique-de-presse-Bonobo-Instinct-et-sans-teinture-ajoutee.pdf"
         }
-       ]
+       ],
+       "segment": "General fashion"
       },
       {
        "type": "level",
@@ -74,7 +76,8 @@
          "text": "Trunk 5-pack listed in France as 95% cotton, 5% elastane, 95% organic.",
          "source": "https://www.zalando.fr/paul-smith-trunk-5-pack-shorty-multi-ps982t008-t11.html"
         }
-       ]
+       ],
+       "segment": "General fashion"
       },
       {
        "type": "brand",
@@ -96,7 +99,8 @@
          "text": "Reports 21.8% of its cotton was organic in 2025.",
          "source": "https://www.celio.com/fr-fr/rse-chap1.html"
         }
-       ]
+       ],
+       "segment": "General fashion"
       },
       {
        "type": "brand",
@@ -114,7 +118,8 @@
          "text": "Uses organic and regenerative cotton, and recycled cotton, polyester, polyamide and wool.",
          "source": "https://development.jules.com/on/demandware.static/-/Sites-Jules-SFRA-Library/fr_FR/dw80cd2491/PDF/DPEF-2024.pdf"
         }
-       ]
+       ],
+       "segment": "General fashion"
       }
      ]
     },
@@ -153,7 +158,8 @@
          "text": "Says independent lab tests found no PFAS in any textile layer.",
          "source": "https://smoon-lingerie.com/en/pages/our-certifications-and-commitments"
         }
-       ]
+       ],
+       "segment": "Underwear, lingerie & socks"
       },
       {
        "type": "brand",
@@ -175,7 +181,8 @@
          "text": "Says products are made in its own OEKO-TEX STeP-certified European factories.",
          "source": "https://fusionworld.com/pages/about-us"
         }
-       ]
+       ],
+       "segment": "Sportswear & outdoor"
       }
      ]
     }
@@ -236,7 +243,8 @@
          "text": "Instinct pieces contain at least 25% recycled or 50% natural or organic fibres.",
          "source": "https://www.groupe-beaumanoir.com/wp-content/uploads/2025/09/Communique-de-presse-Bonobo-Instinct-et-sans-teinture-ajoutee.pdf"
         }
-       ]
+       ],
+       "segment": "General fashion"
       },
       {
        "type": "brand",
@@ -258,7 +266,8 @@
          "text": "Another sock style uses 75% organic cotton and 23% recycled polyamide.",
          "source": "https://armedangels.com/ch-en/sale/produkte/slaavi-raw-72837"
         }
-       ]
+       ],
+       "segment": "General fashion"
       },
       {
        "type": "brand",
@@ -280,7 +289,8 @@
          "text": "Says organic and BCI cotton make up over half of its latest collection.",
          "source": "https://bobochoses.com/pages/sustainability-children"
         }
-       ]
+       ],
+       "segment": "Kids fashion"
       }
      ]
     },
@@ -323,7 +333,8 @@
          "text": "Parent group reports partial recovery of dyeing rinse water.",
          "source": "https://www.oroblu.com/media/content/pdf/CSP-report-EN-02-web.pdf"
         }
-       ]
+       ],
+       "segment": "Underwear, lingerie & socks"
       },
       {
        "type": "brand",
@@ -345,7 +356,8 @@
          "text": "Says products are made in its own OEKO-TEX STeP-certified European factories.",
          "source": "https://fusionworld.com/pages/about-us"
         }
-       ]
+       ],
+       "segment": "Sportswear & outdoor"
       }
      ]
     }
@@ -410,7 +422,8 @@
          "text": "Jane B jeans: 100% cotton, made from organic cotton fibres.",
          "source": "https://zadig-et-voltaire.com/eu/en/p/SKCA3004F_MBLU/jeans-women-jane-b-jeans-skca3004f"
         }
-       ]
+       ],
+       "segment": "General fashion"
       },
       {
        "type": "brand",
@@ -436,7 +449,8 @@
          "text": "Holds GRS and RCS certification for recycled cotton, certificate 303196.",
          "source": "https://www.nobodyschild.com/en-sn/pages/materials"
         }
-       ]
+       ],
+       "segment": "General fashion"
       },
       {
        "type": "brand",
@@ -462,7 +476,8 @@
          "text": "Holds GOTS, OCS, GRS and RCS certification via Control Union 1009799.",
          "source": "https://www.samsoe.com/our-space/how-we-care/certifications-and-memberships"
         }
-       ]
+       ],
+       "segment": "General fashion"
       },
       {
        "type": "brand",
@@ -488,7 +503,8 @@
          "text": "Jeans listed as 100% organic cotton, no elastane, on retailer product page.",
          "source": "https://www.marques-de-france.fr/produit/jeans-droit-101n-100/"
         }
-       ]
+       ],
+       "segment": "Denim"
       },
       {
        "type": "brand",
@@ -514,7 +530,8 @@
          "text": "Brand fibre mix 2025: 59.57% organic cotton, 19.74% recycled cotton.",
          "source": "https://impactreport25.armedangels.com/products-of-tomorrow/"
         }
-       ]
+       ],
+       "segment": "General fashion"
       }
      ]
     },
@@ -557,7 +574,8 @@
          "text": "States an ESAT 20 km from its workshop does washing and ironing.",
          "source": "https://a.storyblok.com/f/229667/x/df3b414a29/atelier-tuffery-bilan-rse-en.pdf"
         }
-       ]
+       ],
+       "segment": "Denim"
       },
       {
        "type": "brand",
@@ -579,7 +597,8 @@
          "text": "Uses laser washing, reported to save 95% water and 75% energy.",
          "source": "https://www.france.fr/en/article/reinventing-french-jeans/"
         }
-       ]
+       ],
+       "segment": "Denim"
       }
      ]
     }
@@ -644,7 +663,8 @@
          "text": "Its most technical line, Protech, used 100% recycled materials for FW 2023-24.",
          "source": "https://www.textileworld.com/textile-world/2022/11/protech-fall-winter-2023-ternuas-most-technical-line-is-now-made-with-100-recycled-materials/"
         }
-       ]
+       ],
+       "segment": "Sportswear & outdoor"
       },
       {
        "type": "brand",
@@ -670,7 +690,8 @@
          "text": "Requires down to be a food-industry by-product; live-plucked down is prohibited.",
          "source": "https://www.rossignol.com/on/demandware.static/-/Library-Sites-ross-shared-library/%5b%E2%80%A6%5d64c3166285a1bf0ba21/documents/COP_23-24-EN%20V2.pdf"
         }
-       ]
+       ],
+       "segment": "Sportswear & outdoor"
       },
       {
        "type": "brand",
@@ -696,7 +717,8 @@
          "text": "Gerald jacket shell is listed as 100% recycled polyester.",
          "source": "https://www.picture-organic-clothing.com/en_MT/product/MVT0548-gerald-jkt"
         }
-       ]
+       ],
+       "segment": "Sportswear & outdoor"
       },
       {
        "type": "brand",
@@ -718,7 +740,8 @@
          "text": "Down and feathers used are by-products of the poultry industry.",
          "source": "https://luhta.com/en/content/sustainability-faq"
         }
-       ]
+       ],
+       "segment": "Sportswear & outdoor"
       }
      ]
     },
@@ -761,7 +784,8 @@
          "text": "States it manufactures its garments in Italy and Portugal.",
          "source": "https://anothertomorrow.co/pages/where-we-produce"
         }
-       ]
+       ],
+       "segment": "General fashion"
       },
       {
        "type": "brand",
@@ -783,7 +807,8 @@
          "text": "Says products are made in its own OEKO-TEX STeP-certified European factories.",
          "source": "https://fusionworld.com/pages/about-us"
         }
-       ]
+       ],
+       "segment": "Sportswear & outdoor"
       }
      ]
     }
@@ -844,7 +869,8 @@
          "text": "Sandbar knit jumper is listed as 70% wool and 30% recycled nylon.",
          "source": "https://www.tiso.com/products/passenger-sandbar-recycled-knit-jumper-brown-men"
         }
-       ]
+       ],
+       "segment": "Sportswear & outdoor"
       },
       {
        "type": "brand",
@@ -866,7 +892,8 @@
          "text": "Uses European linen and Lenzing low-impact cellulosic fibres in parts of its range.",
          "source": "https://www.skfk-ethical-fashion.com/en/content/how-are-our-organic-clothes-produced.html"
         }
-       ]
+       ],
+       "segment": "General fashion"
       },
       {
        "type": "brand",
@@ -888,7 +915,8 @@
          "text": "Uses GRS certified yarn; Rifò holds GRS certification via ICEA (ICEA-TX-2410).",
          "source": "https://rifo-lab.com/en/pages/about"
         }
-       ]
+       ],
+       "segment": "General fashion"
       }
      ]
     },
@@ -931,7 +959,8 @@
          "text": "Garments are pressed and hand-finished, including hand linking, in the workshop.",
          "source": "https://www.lafrancaise-mailles.fr/pages/engagement"
         }
-       ]
+       ],
+       "segment": "General fashion"
       },
       {
        "type": "brand",
@@ -957,7 +986,8 @@
          "text": "States its mechanical process uses less water and chemicals than virgin yarn.",
          "source": "https://rifo-lab.com/en/pages/materiale/cashmere-rigenerato"
         }
-       ]
+       ],
+       "segment": "General fashion"
       },
       {
        "type": "brand",
@@ -979,7 +1009,8 @@
          "text": "Runs its own factory in Romania; Romania is about 52% of production volume.",
          "source": "https://api.fairwear.org/wp-content/uploads/2025/04/Odlo-Performance-Check-2024-1.pdf"
         }
-       ]
+       ],
+       "segment": "Sportswear & outdoor"
       }
      ]
     }
@@ -1040,7 +1071,8 @@
          "text": "Reported 48% of its 2022 range met its responsibly sourced criteria.",
          "source": "https://cosh.eco/en/brand/element"
         }
-       ]
+       ],
+       "segment": "Sportswear & outdoor"
       },
       {
        "type": "brand",
@@ -1054,7 +1086,8 @@
          "text": "Tex Bio range uses GOTS certified organic cotton, traced via blockchain.",
          "source": "https://www.lemondeinformatique.fr/actualites/lire-carrefour-recourt-a-la-blockchain-pour-tracer-son-textile-bio-82305.html"
         }
-       ]
+       ],
+       "segment": "General fashion"
       },
       {
        "type": "brand",
@@ -1080,7 +1113,8 @@
          "text": "States 100% of its T-shirts are made with natural materials (2021).",
          "source": "https://groupe-rocher.com/sites/default/files/2021-06/PB%20Plateforme%202021_DossierPresse%20FR.pdf"
         }
-       ]
+       ],
+       "segment": "Kids fashion"
       },
       {
        "type": "brand",
@@ -1106,7 +1140,8 @@
          "text": "Sources organic cotton via India's Chetna cooperative; Fairtrade certified since 2017.",
          "source": "https://www.skfk-ethical-fashion.com/en/content/our-sustainable-journey.html"
         }
-       ]
+       ],
+       "segment": "General fashion"
       },
       {
        "type": "brand",
@@ -1132,7 +1167,8 @@
          "text": "Blends shredded recycled cotton with virgin cotton for some jersey T-shirts.",
          "source": "https://dk.passenger-clothing.com/pages/recycled-cotton"
         }
-       ]
+       ],
+       "segment": "Sportswear & outdoor"
       },
       {
        "type": "brand",
@@ -1158,7 +1194,8 @@
          "text": "Retailer Greenweez lists all PangoLin products as GOTS certified and made in France.",
          "source": "https://www.greenweez.com/marque/pangolin"
         }
-       ]
+       ],
+       "segment": "General fashion"
       }
      ]
     },
@@ -1197,7 +1234,8 @@
          "text": "Says products are made in its own OEKO-TEX STeP-certified European factories.",
          "source": "https://fusionworld.com/pages/about-us"
         }
-       ]
+       ],
+       "segment": "Sportswear & outdoor"
       },
       {
        "type": "brand",
@@ -1215,7 +1253,8 @@
          "text": "States all its technical textiles are produced in France.",
          "source": "https://wiseultrarunning.com/en/pages/transparence"
         }
-       ]
+       ],
+       "segment": "Sportswear & outdoor"
       }
      ]
     }

@@ -1,4 +1,4 @@
 - [x] Use recorded simulator checkpoint values and verify the Boxers −29% example.
 - [x] Prepare muted brand segment pills for supplied segment data.
-- [x] Verify segment pill renders when a checkpoint carries a segment (temporary test value, reverted).
-- [ ] Display brand segments: waiting on the user's choice — brand_group join from analytics.json (18 of 30 brands), a simulator export with segments on every brand, or skip the pills.
+- [x] Replace simulator data exclusively with the corrected simulator_new_v1.json upload, including all 39 brand checkpoint segments.
+- [x] Verify supplied segment pills and recorded stop values in both simulator views; all 12 simulator tests pass.

@@ -2,10 +2,18 @@ import { describe, it, expect } from "vitest";
 import data from "../data/simulator.json";
 import { buildStops, depthKind, brandBand, stopValue } from "../components/RawMaterialSimulator";
 
-const t = (l: string) => data.types.find((x) => x.label_en === l)!;
+const t = (l: string) => {
+  const type = data.types.find((x) => x.label_en === l);
+  if (!type) throw new Error(`Missing product type: ${l}`);
+  return type;
+};
 const tsh = t("T-shirts & polos").stages.raw_materials.checkpoints;
 const tStops = buildStops(tsh);
-const labels = (pct: number) => tStops.find((s) => s.pct === pct)!.items.map((c) => c.label);
+const labels = (pct: number) => {
+  const stop = tStops.find((s) => s.pct === pct);
+  if (!stop) throw new Error(`Missing stop: ${pct}`);
+  return stop.items.map((c) => c.label);
+};
 
 describe("simulator stops", () => {
   it("-40 lists Element then TEX, highest value first", () => expect(labels(40)).toEqual(["Element", "TEX"]));
@@ -29,17 +37,43 @@ describe("exact checkpoint values", () => {
       }
     }
   });
+  it("prefers the recorded level when −32% groups distinct brand values", () => {
+    const stop = buildStops(checkpoints).find((s) => s.pct === 32);
+    if (!stop) throw new Error("Missing −32% checkpoint");
+    expect(stopValue(stop)).toBe(112.0);
+    expect(stop.items.find((c) => c.label === "Bonobo")?.value_per_100g).toBe(112.1);
+    expect(stop.items.find((c) => c.label === "Paul Smith")?.value_per_100g).toBe(111.7);
+  });
+});
+
+describe("supplied brand segments", () => {
+  it("keeps the corrected export's brand classifications", () => {
+    const box = t("Boxers & briefs (knitted)");
+    expect(box.stages.raw_materials.checkpoints.find((c) => c.label === "Tape à l'œil")?.segment).toBe("Kids fashion");
+    expect(box.stages.finishing.checkpoints.find((c) => c.label === "FUSION")?.segment).toBe("Sportswear & outdoor");
+    expect(box.stages.finishing.checkpoints.find((c) => c.label === "Smoon")?.segment).toBe("Underwear, lingerie & socks");
+    expect(t("Jeans").stages.raw_materials.checkpoints.find((c) => c.label === "1083")?.segment).toBe("Denim");
+    expect(box.stages.raw_materials.checkpoints.find((c) => c.label === "Bonobo")?.segment).toBe("General fashion");
+  });
 });
 
 describe("bands use exact per-100 g values", () => {
   const box = t("Boxers & briefs (knitted)").stages.raw_materials.checkpoints;
-  const find = (n: string) => box.find((c) => c.label === n)!;
+  const find = (n: string) => {
+    const checkpoint = box.find((c) => c.label === n);
+    if (!checkpoint) throw new Error(`Missing brand: ${n}`);
+    return checkpoint;
+  };
   it("Paul Smith is within top 10%", () => expect(brandBand(box, find("Paul Smith"))).toBe(10));
   it("Bonobo is within top 25% only", () => expect(brandBand(box, find("Bonobo"))).toBe(25));
 });
 
 describe("clay image per stop", () => {
-  const kind = (pct: number) => depthKind(tsh, tStops.find((s) => s.pct === pct)!);
+  const kind = (pct: number) => {
+    const stop = tStops.find((s) => s.pct === pct);
+    if (!stop) throw new Error(`Missing stop: ${pct}`);
+    return depthKind(tsh, stop);
+  };
   it("Top 25% stop gets the leaf", () => expect(kind(23)).toBe("leaf"));
   it("Top 10% stop gets the medal", () => expect(kind(34)).toBe("medal"));
   it("deepest stop gets the star", () => expect(kind(62)).toBe("star"));
