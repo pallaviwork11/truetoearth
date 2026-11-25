@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from "react";
 import data from "../data/simulator.json";
-import { DataSourceNote } from "./DataSourceNote";
 import spool from "../assets/clay-cut-spool.png";
 import medal from "../assets/clay-cut-medal.png";
 import medalStar from "../assets/clay-cut-medal-star.png";
@@ -8,12 +7,14 @@ import leaf from "../assets/clay-cut-leaf.png";
 
 type Checkpoint = {
   type: string; label: string; value_per_100g: number; reduction_pct: number;
-  products?: number; website?: string; what_they_do?: string[];
+  products?: number; website?: string; what_they_do?: (string | { text: string; source?: string })[];
 };
 type StageData = { median_per_100g: number; checkpoints: Checkpoint[] };
 type SimType = {
   label_en: string; brands_ranked: number;
   stage_totals: Record<string, number>;
+  stage_shares_pct?: Record<string, number>;
+  bars_basis?: { brands: number; products: number };
   stages: Record<string, StageData>;
 };
 type Stop = { pct: number; items: Checkpoint[] };
@@ -36,7 +37,7 @@ const ORDER = ["Boxers & briefs (knitted)", "Socks", "Jeans", "Coats & jackets",
 const TYPES: SimType[] = ORDER.map((l) => (data.types as SimType[]).find((t) => t.label_en === l)!).filter(Boolean);
 
 export function buildStops(checkpoints: Checkpoint[]): Stop[] {
-  const sorted = [...checkpoints].sort((a, b) => a.reduction_pct - b.reduction_pct);
+  const sorted = [...checkpoints].sort((a, b) => a.reduction_pct - b.reduction_pct || b.value_per_100g - a.value_per_100g);
   const stops: Stop[] = [{ pct: 0, items: [] }];
   for (const c of sorted) {
     const last = stops[stops.length - 1]!;
@@ -96,7 +97,7 @@ export function RawMaterialSimulator() {
           </div>
           <h2 className="mt-2 font-serif text-[20px] leading-snug text-foreground">What if you cut raw materials and finishing?</h2>
           <p className="mt-1 text-[13px] text-muted-foreground">
-            Drag the grey handles inside the blue and green bands. Each stop is a real level reached by brands in the official data.
+            Bars show how each product type's footprint splits across the 9 life-cycle stages, across all products of that type in the data. Drag the grey handles inside the blue and green bands. Each stop is a real level reached by brands in the official data.
           </p>
         </div>
         <img src={spool} alt="Handmade clay spool of terracotta thread beside a folded clay fabric swatch and clay buttons" width={200} height={150} loading="lazy" className="h-[120px] w-auto shrink-0 object-contain max-sm:self-start" />
@@ -115,12 +116,13 @@ export function RawMaterialSimulator() {
 
           <div className="grid grid-cols-[max-content_1fr] gap-x-3">
             {TYPES.map((t, i) => {
-              const total = Object.values(t.stage_totals).reduce((a, b) => a + b, 0);
+              const src = t.stage_shares_pct ?? t.stage_totals;
+              const total = STAGES.reduce((a, [k]) => a + (src[k] ?? 0), 0);
               let left = 0;
               return (
                 <div key={t.label_en} className="contents">
                   <div className="flex h-[38px] items-center justify-end whitespace-nowrap text-right text-[13px] font-semibold leading-tight text-foreground max-sm:whitespace-normal">
-                    <button type="button" onClick={() => setActive(i)} className={i === active ? "underline underline-offset-4" : ""}>
+                    <button type="button" onClick={() => setActive(i)} title={t.bars_basis ? `${t.bars_basis.brands} brands · ${t.bars_basis.products} products in the data` : undefined} className={i === active ? "underline underline-offset-4" : ""}>
                       {t.label_en}
                     </button>
                   </div>
@@ -128,13 +130,14 @@ export function RawMaterialSimulator() {
                     <Grid ticks={ticks} />
                     <div data-bar className="relative h-[26px] w-full">
                       {STAGES.map(([k, l, color]) => {
-                        const share = (t.stage_totals[k]! / total) * 100;
+                        const share = ((src[k] ?? 0) / total) * 100;
+                        const shown = t.stage_shares_pct?.[k] ?? share;
                         const l0 = left;
                         left += share;
                         const c = isSliderKey(k) ? cuts[t.label_en]![k] : 0;
                         const tipText = c > 0
-                          ? `${t.label_en} · ${l}: ${(share * (1 - c / 100)).toFixed(1)}% (was ${share.toFixed(1)}%, −${c}%)`
-                          : `${t.label_en} · ${l}: ${share.toFixed(1)}%`;
+                          ? `${t.label_en} · ${l}: ${(shown * (1 - c / 100)).toFixed(1)}% (was ${shown.toFixed(1)}%, −${c}%)`
+                          : `${t.label_en} · ${l}: ${shown.toFixed(1)}%`;
                         const isSlider = (SLIDER_STAGES as readonly string[]).includes(k);
                         return (
                           <div
@@ -196,10 +199,6 @@ export function RawMaterialSimulator() {
         </div>
       </div>
 
-      <p className="mt-[14px] text-xs leading-relaxed text-muted-foreground">
-        Per 100 g = each brand's stage total ÷ total weight × 100. Brands with at least 30 products of that type. The bars show each type's stage shares; the cards compare with the typical (median) brand.{" "}
-        <DataSourceNote />
-      </p>
     </section>
   );
 }
@@ -327,7 +326,7 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
       <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{title}</div>
       <div className="mt-1 text-[28px] font-medium leading-none text-foreground">{cut === 0 ? "0%" : `−${cut}%`}</div>
       <p className="mt-3 text-[13px] text-foreground">
-        Typical {type.label_en} brand: {Math.round(median)} per 100 g.{cut > 0 && ` At −${cut}%: ${Math.round(median * (1 - cut / 100))} per 100 g.`}
+        Typical {type.label_en} brand (median of {type.brands_ranked} brands): {median} per 100 g.{cut > 0 && ` At −${cut}%: ${(median * (1 - cut / 100)).toFixed(1)} per 100 g.`}
       </p>
       {cut > 0 && level && (
         <div className="mt-2 flex items-center gap-3">
@@ -358,9 +357,22 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
                 </div>
                 <div className="text-xs text-muted-foreground">{b.value_per_100g} per 100 g · {b.products} products</div>
                 {b.what_they_do && b.what_they_do.length > 0 ? (
-                  <ul className="mt-1 list-disc pl-4 text-xs text-foreground">
-                    {b.what_they_do.map((w) => <li key={w}>{w}</li>)}
+                  <>
+                  <div className="mt-1 text-xs font-medium text-foreground">How they do it</div>
+                  <ul className="mt-0.5 list-disc pl-4 text-xs text-foreground">
+                    {b.what_they_do.map((w, wi) => {
+                      const it = typeof w === "string" ? { text: w } : w;
+                      return (
+                        <li key={wi}>
+                          {it.text}
+                          {it.source && (
+                            <>{" "}<a href={it.source} target="_blank" rel="noopener noreferrer" className="text-[11px] text-muted-foreground underline underline-offset-2">source</a></>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
+                  </>
                 ) : (
                   <div className="mt-1 text-xs text-muted-foreground">How they do it: research in progress.</div>
                 )}

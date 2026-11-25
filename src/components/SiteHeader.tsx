@@ -80,7 +80,8 @@ export function SiteHeader() {
               {open === "brand" && (
                 <div role="menu" className="shadow-soft absolute right-0 mt-3 w-56 overflow-hidden rounded-2xl border border-border/60 bg-card p-2 animate-fade-in">
                   <Link to="/analytics" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">1. Fashion analytics</Link>
-                  <Link to="/guide" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">2. Sustainability guide</Link>
+                  <Link to="/simulator" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">2. Footprint simulator</Link>
+                  <Link to="/guide" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">3. Sustainability guide</Link>
                 </div>
               )}
             </div>
@@ -145,7 +146,8 @@ export function SiteHeader() {
               For brands
             </div>
             <Link to="/analytics" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">1. Fashion analytics</Link>
-            <Link to="/guide" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">2. Sustainability guide</Link>
+            <Link to="/simulator" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">2. Footprint simulator</Link>
+            <Link to="/guide" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">3. Sustainability guide</Link>
           </nav>
         </div>
       )}
