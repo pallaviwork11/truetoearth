@@ -8,4 +8,4 @@
 - [x] Keep step-1 answers in local state and scroll only on step changes; verified at 375px.
 - [x] Prepare supplied deadline sentence lookup and remove the guide-only credit line.
 - [x] Replace guide rules with guide-rules_v1.ts unchanged and verify deadline sentences plus all Digital Product Passport content and sources.
-- [ ] Replace summary pots with the exact supplied plant-stage potSvg function; blocked because the brief ends partway through that function.
+- [x] Replace summary pots with the exact supplied plant-stage potSvg function; verified all five stages and click-to-scroll at desktop and 375px.
