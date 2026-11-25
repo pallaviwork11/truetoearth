@@ -1,4 +1,3 @@
-import { CreditLine } from "./DataSourceNote";
 import { CHECKED_ON } from "@/data/guide-rules";
 import scales from "@/assets/guide/scales.png.asset.json";
 
@@ -20,6 +19,5 @@ export function GuideHeader({ step, title, subtitle }: { step: number; title: st
 export function GuideFooter() {
   return <footer className="mt-10 border-t border-border pt-4">
     <p className="text-xs leading-relaxed text-muted-foreground">This is a guide, not legal advice. Statuses checked on official sources (EUR-Lex, European Commission, Légifrance, French ministry, national official journals) on {CHECKED_ON}. Laws change; always check the linked text before acting.</p>
-    <div className="mt-4"><CreditLine /></div>
   </footer>;
 }

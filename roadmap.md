@@ -5,3 +5,7 @@
 
 - [x] Build the two-step Sustainability guide from the supplied rules.
 - [x] Verify answer persistence, applicable laws, deadlines and mobile layout.
+- [x] Keep step-1 answers in local state and scroll only on step changes; verified at 375px.
+- [x] Prepare supplied deadline sentence lookup and remove the guide-only credit line.
+- [ ] Replace guide rules with the updated file and render its Digital Product Passport content; blocked because only the previous rules file is available.
+- [ ] Replace summary pots with the exact supplied plant-stage potSvg function; blocked because the brief ends partway through that function.
