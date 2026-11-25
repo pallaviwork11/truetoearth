@@ -237,21 +237,6 @@ function ForBrands() {
           <p className="mt-3 text-xs text-muted-foreground">
             Official French government data · No sponsors · Independent analysis
           </p>
-          <div className="mt-8 grid gap-5 lg:grid-cols-3">
-            {cards.map(({ label, d, to, Icon }) => (
-              <Link
-                key={label}
-                to={to}
-                className="shadow-soft group flex min-w-0 flex-col justify-start gap-4 rounded-2xl bg-card p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift"
-              >
-                <Icon className="h-7 w-7 text-primary transition-transform group-hover:scale-110" strokeWidth={1.5} />
-                <div>
-                  <div className="font-serif text-[22px] leading-tight text-foreground">{label}</div>
-                  <p className="mt-1 line-clamp-2 text-[15px] text-foreground/70">{d}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
         </div>
         <div className="shadow-soft overflow-hidden rounded-2xl bg-muted">
           <img
@@ -264,6 +249,21 @@ function ForBrands() {
           />
         </div>
       </div>
+      <div className="mt-10 grid gap-6 lg:grid-cols-3">
+      {cards.map(({ label, d, to, Icon }) => (
+        <Link
+          key={label}
+          to={to}
+          className="shadow-soft group flex min-w-0 flex-col justify-start gap-4 rounded-2xl bg-card p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift"
+        >
+          <Icon className="h-7 w-7 text-primary transition-transform group-hover:scale-110" strokeWidth={1.5} />
+          <div>
+            <div className="font-serif whitespace-nowrap text-[24px] leading-tight text-foreground">{label}</div>
+            <p className="mt-1 text-[16px] text-foreground/70">{d}</p>
+          </div>
+        </Link>
+      ))}
+    </div>
     </section>
   );
 }
