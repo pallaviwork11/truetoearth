@@ -146,15 +146,15 @@ function Page() {
 
       <RawMaterialSimulator />
 
-      <div className="border-t border-border/60 pt-3">
-        <CreditLine />
-      </div>
-      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+      <p className="border-t border-border/60 pt-3 text-xs leading-relaxed text-muted-foreground">
         <DataSourceNote /> ·{" "}
         <a href={REPORT_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>
           View the full report in Looker Studio (view only)
         </a>
       </p>
+      <div className="mt-4">
+        <CreditLine />
+      </div>
     </div>
   );
 }

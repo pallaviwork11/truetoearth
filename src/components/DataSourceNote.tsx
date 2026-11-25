@@ -8,9 +8,8 @@ export const linkCls = "underline decoration-border underline-offset-2 transitio
 
 export function CreditLine() {
   return (
-    <p className="text-center text-sm italic text-[#C86542]">
-      Love to every brand here. Thank you for choosing better, together.{" "}
-      <span className="text-[#869176]">♡</span>
+    <p className="text-center text-sm italic text-[#322C28]">
+      Love to every brand here. Each one is doing its best. {"<3"}
     </p>
   );
 }
