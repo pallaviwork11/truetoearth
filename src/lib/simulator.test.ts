@@ -1,15 +1,28 @@
 import { describe, it, expect } from "vitest";
 import data from "../data/simulator.json";
-import { buildStops, depthKind } from "../components/RawMaterialSimulator";
+import { buildStops, depthKind, brandBand } from "../components/RawMaterialSimulator";
 
-const tshirt = data.types.find((t) => t.label_en === "T-shirts & polos")!;
-const cps = tshirt.stages.raw_materials.checkpoints;
-const stops = buildStops(cps);
-const kind = (pct: number) => depthKind(cps, stops.find((s) => s.pct === pct)!);
+const t = (l: string) => data.types.find((x) => x.label_en === l)!;
+const tsh = t("T-shirts & polos").stages.raw_materials.checkpoints;
+const tStops = buildStops(tsh);
+const labels = (pct: number) => tStops.find((s) => s.pct === pct)!.items.map((c) => c.label);
 
-describe("simulator image by depth", () => {
-  it("Top 25% gets the leaf", () => expect(kind(23)).toBe("leaf"));
-  it("Top 10% gets the plain medal", () => expect(kind(34)).toBe("medal"));
-  it("brands past Top 10% get the plain medal", () => expect(kind(40)).toBe("medal"));
-  it("only the deepest stop gets the star", () => expect(kind(62)).toBe("star"));
+describe("simulator stops", () => {
+  it("one stop per exact cut: -40 TEX only", () => expect(labels(40)).toEqual(["TEX"]));
+  it("-41 has SKFK and Petit Bateau", () => expect(labels(41).sort()).toEqual(["Petit Bateau", "SKFK"]));
+  it("-43 has Passenger only", () => expect(labels(43)).toEqual(["Passenger"]));
+});
+
+describe("bands use exact per-100 g values", () => {
+  const box = t("Boxers & briefs (knitted)").stages.raw_materials.checkpoints;
+  const find = (n: string) => box.find((c) => c.label === n)!;
+  it("Paul Smith is within top 10%", () => expect(brandBand(box, find("Paul Smith"))).toBe(10));
+  it("Bonobo is within top 25% only", () => expect(brandBand(box, find("Bonobo"))).toBe(25));
+});
+
+describe("clay image per stop", () => {
+  const kind = (pct: number) => depthKind(tsh, tStops.find((s) => s.pct === pct)!);
+  it("Top 25% stop gets the leaf", () => expect(kind(23)).toBe("leaf"));
+  it("Top 10% stop gets the medal", () => expect(kind(34)).toBe("medal"));
+  it("deepest stop gets the star", () => expect(kind(62)).toBe("star"));
 });

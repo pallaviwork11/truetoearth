@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import data from "../data/simulator.json";
-import spool from "../assets/clay-sim-spool.jpg";
+import spool from "../assets/clay-cut-spool.png";
 import medal from "../assets/clay-cut-medal.png";
 import medalStar from "../assets/clay-cut-medal-star.png";
 import leaf from "../assets/clay-cut-leaf.png";
@@ -39,7 +39,7 @@ export function buildStops(checkpoints: Checkpoint[]): Stop[] {
   const stops: Stop[] = [{ pct: 0, items: [] }];
   for (const c of sorted) {
     const last = stops[stops.length - 1]!;
-    if (last.pct > 0 && c.reduction_pct - last.pct <= 3) last.items.push(c);
+    if (last.pct === c.reduction_pct) last.items.push(c);
     else stops.push({ pct: c.reduction_pct, items: [c] });
   }
   return stops;
@@ -94,7 +94,7 @@ export function RawMaterialSimulator() {
             Drag the grey handles inside the blue and green bands. Each stop is a real level reached by brands in the official data.
           </p>
         </div>
-        <img src={spool} alt="Handmade clay spool of terracotta thread beside a folded clay fabric swatch and clay buttons" width={160} height={120} loading="lazy" className="shadow-soft h-[120px] w-[160px] shrink-0 rounded-2xl object-cover" />
+        <img src={spool} alt="Handmade clay spool of terracotta thread beside a folded clay fabric swatch and clay buttons" width={200} height={150} loading="lazy" className="h-[150px] w-[200px] shrink-0 object-contain" />
       </div>
 
       {/* Chart */}
@@ -279,14 +279,22 @@ function Slider(props: {
   );
 }
 
-// Image by depth: below Top 10% -> leaf; Top 10% onward -> medal; deepest checkpoint -> star medal.
+// Bands compare exact value_per_100g against the slider's level checkpoints.
+const levelValue = (all: Checkpoint[], re: RegExp) =>
+  all.find((c) => c.type === "level" && re.test(c.label))?.value_per_100g;
+export function brandBand(all: Checkpoint[], c: Checkpoint): 10 | 25 | null {
+  const v10 = levelValue(all, /10%/), v25 = levelValue(all, /25%/);
+  if (v10 !== undefined && c.value_per_100g <= v10) return 10;
+  if (v25 !== undefined && c.value_per_100g <= v25) return 25;
+  return null;
+}
+// Deepest stop -> star; stop with Top 10% level or a top-10% brand -> medal; else leaf.
 export function depthKind(all: Checkpoint[], stop: Stop): "leaf" | "medal" | "star" {
   const deepest = Math.max(...all.map((c) => c.reduction_pct));
-  const t10 = all.find((c) => c.type === "level" && /10%/.test(c.label))?.reduction_pct ?? deepest;
-  const d = Math.max(...stop.items.map((c) => c.reduction_pct));
-  if (d >= deepest) return "star";
-  if (d >= t10) return "medal";
-  return "leaf";
+  if (stop.pct >= deepest) return "star";
+  const has10 = stop.items.some((c) =>
+    c.type === "level" ? /10%/.test(c.label) : brandBand(all, c) === 10);
+  return has10 ? "medal" : "leaf";
 }
 const depthIcon = (all: Checkpoint[], stop: Stop) => ({ leaf, medal, star: medalStar })[depthKind(all, stop)];
 
@@ -301,6 +309,12 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
   const brands = stop.items.filter((c) => c.type === "brand");
   const median = sd.median_per_100g;
   const icon = depthIcon(sd.checkpoints, stop);
+  const bands = brands.map((b) => brandBand(sd.checkpoints, b));
+  const sameBand = bands.length > 0 && bands.every((x) => x === bands[0]) ? bands[0] : undefined;
+  const mixed = sameBand === undefined;
+  const brandSentence = !mixed && sameBand
+    ? `${brands.length === 1 ? "This brand is" : "These brands are"} within the top ${sameBand}% of brands for ${type.label_en} (${type.brands_ranked} brands compared).`
+    : null;
 
   return (
     <div className="rounded-xl border border-border/60 bg-card p-4" style={{ borderTop: `3px solid ${color}` }}>
@@ -319,17 +333,22 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
       )}
       {cut > 0 && brands.length > 0 && (
         <div className="mt-3">
-          <div className="flex items-center gap-2">
-            {!level && <img src={icon} alt="" aria-hidden="true" width={96} height={96} loading="lazy" className="h-24 w-24 shrink-0 object-contain" />}
-            <div className="text-xs font-medium text-foreground">Brands at this level</div>
-          </div>
+          {(!level || brandSentence) && (
+            <div className="flex items-center gap-3">
+              {!level && <img src={icon} alt="" aria-hidden="true" width={96} height={96} loading="lazy" className="h-24 w-24 shrink-0 object-contain" />}
+              {brandSentence && <p className="text-[13px] text-foreground">{brandSentence}</p>}
+            </div>
+          )}
           <div className="mt-2 space-y-2">
-            {brands.map((b) => (
+            {brands.map((b, bi) => (
               <div key={b.label} className="rounded-lg bg-muted px-3 py-2">
+                {mixed && bands[bi] && (
+                  <div className="text-[11px] font-medium text-primary">Within the top {bands[bi]}%</div>
+                )}
                 <div className="text-[13px] font-medium text-foreground">
                   {b.website ? (
                     <a href={b.website} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">{b.label}</a>
-                  ) : b.label}
+                  ) : b.label}{" "}· −{b.reduction_pct}%
                 </div>
                 <div className="text-xs text-muted-foreground">{b.value_per_100g} per 100 g · {b.products} products</div>
                 {b.what_they_do && b.what_they_do.length > 0 ? (
