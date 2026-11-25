@@ -1,9 +1,9 @@
 import { useMemo, useRef, useState } from "react";
 import data from "../data/simulator.json";
 import spool from "../assets/clay-sim-spool.jpg";
-import medal from "../assets/clay-sim-medal.jpg";
-import medalStar from "../assets/clay-sim-medal-star.jpg";
-import leaf from "../assets/clay-sim-leaf.jpg";
+import medal from "../assets/clay-cut-medal.png";
+import medalStar from "../assets/clay-cut-medal-star.png";
+import leaf from "../assets/clay-cut-leaf.png";
 
 type Checkpoint = {
   type: string; label: string; value_per_100g: number; reduction_pct: number;
@@ -279,6 +279,17 @@ function Slider(props: {
   );
 }
 
+// Image by depth: below Top 10% -> leaf; Top 10% onward -> medal; deepest checkpoint -> star medal.
+export function depthKind(all: Checkpoint[], stop: Stop): "leaf" | "medal" | "star" {
+  const deepest = Math.max(...all.map((c) => c.reduction_pct));
+  const t10 = all.find((c) => c.type === "level" && /10%/.test(c.label))?.reduction_pct ?? deepest;
+  const d = Math.max(...stop.items.map((c) => c.reduction_pct));
+  if (d >= deepest) return "star";
+  if (d >= t10) return "medal";
+  return "leaf";
+}
+const depthIcon = (all: Checkpoint[], stop: Stop) => ({ leaf, medal, star: medalStar })[depthKind(all, stop)];
+
 function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderStage; stops: Stop[]; cut: number }) {
   const sd = type.stages[stage]!;
   const color = stage === "raw_materials" ? "#5383EC" : "#B9C677";
@@ -289,7 +300,7 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
   const level = stop.items.find((c) => c.type === "level");
   const brands = stop.items.filter((c) => c.type === "brand");
   const median = sd.median_per_100g;
-  const icon = level ? (/10%/.test(level.label) ? medalStar : medal) : leaf;
+  const icon = depthIcon(sd.checkpoints, stop);
 
   return (
     <div className="rounded-xl border border-border/60 bg-card p-4" style={{ borderTop: `3px solid ${color}` }}>
@@ -300,7 +311,7 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
       </p>
       {cut > 0 && level && (
         <div className="mt-2 flex items-center gap-3">
-          <img src={icon} alt="" aria-hidden="true" width={72} height={72} loading="lazy" className="h-[72px] w-[72px] shrink-0 rounded-[14px] object-cover" />
+          <img src={icon} alt="" aria-hidden="true" width={96} height={96} loading="lazy" className="h-24 w-24 shrink-0 object-contain" />
           <p className="text-[13px] text-foreground">
             That is the level of the {level.label.toLowerCase()} for {type.label_en} ({type.brands_ranked} brands compared).
           </p>
@@ -309,7 +320,7 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
       {cut > 0 && brands.length > 0 && (
         <div className="mt-3">
           <div className="flex items-center gap-2">
-            {!level && <img src={leaf} alt="" aria-hidden="true" width={72} height={72} loading="lazy" className="h-[72px] w-[72px] shrink-0 rounded-[14px] object-cover" />}
+            {!level && <img src={icon} alt="" aria-hidden="true" width={96} height={96} loading="lazy" className="h-24 w-24 shrink-0 object-contain" />}
             <div className="text-xs font-medium text-foreground">Brands at this level</div>
           </div>
           <div className="mt-2 space-y-2">
