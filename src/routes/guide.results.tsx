@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { GROUPS, EMPLOYEE_BANDS, TURNOVER_BANDS, DEADLINE_TEXT, evaluate, type ResolvedLaw } from "@/data/guide-rules";
 import { choiceLabel, dateYears, nextDeadlines, toAnswers } from "@/lib/guide";
-import { potSvg } from "@/lib/potSvg";
 import { GuideFooter, GuideHeader, ClayIcon } from "@/components/GuideShared";
 import { GuideLawCard, groupStyles } from "@/components/GuideLawCard";
 import { Button } from "@/components/ui/button";
@@ -38,21 +37,15 @@ function Results() {
   const deadlines = today === null ? [] : nextDeadlines(laws, today);
   const groups = GROUPS as [ResolvedLaw["status"], string, string, string, string][];
   return <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 md:py-12">
-    <svg className="absolute h-0 w-0 overflow-hidden" aria-hidden="true">
-      <defs>
-        <filter id="soft" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.4" floodColor="#322C28" floodOpacity="0.16" /></filter>
-        <filter id="clay" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="noise" /><feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" /></filter>
-      </defs>
-    </svg>
     <GuideHeader step={2} title="Your rules at a glance" />
     <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border bg-card px-3 py-2 text-[13px]">
       <p className="min-w-0 text-muted-foreground">Viewing: {choiceLabel("role", answers.role)} · based in {choiceLabel("base", answers.base)} · sells in {[...answers.markets].map(v => choiceLabel("markets", v)).join(", ")} · {[...answers.products].map(v => choiceLabel("products", v)).join(", ")} · {EMPLOYEE_BANDS[answers.emp]} employees · turnover {TURNOVER_BANDS[answers.turn]}</p>
       <Button asChild variant="link" className="h-auto shrink-0 p-0 text-[13px]"><Link to="/guide" search={search} onClick={() => window.scrollTo({ top: 0, left: 0, behavior: "instant" })}>Change answers →</Link></Button>
     </div>
 
-    <section className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-5" aria-label="Rules by status">
-      {groups.map(([status, name, , color]) => <Button key={status} variant="ghost" onClick={() => document.getElementById(`rules-${status}`)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" })} className="h-auto min-w-0 flex-col gap-2 whitespace-normal rounded-2xl border border-border bg-card p-4 shadow-soft transition-transform hover:-translate-y-1 hover:bg-card hover:shadow-lift">
-        <span className="flex h-[82px] w-[70px] items-center justify-center [&_svg]:!h-[82px] [&_svg]:!w-[70px]" dangerouslySetInnerHTML={{ __html: potSvg(color, status) }} />
+    <section className="mt-8 grid auto-rows-fr grid-cols-2 gap-3 lg:grid-cols-5" aria-label="Rules by status">
+      {groups.map(([status, name]) => <Button key={status} variant="ghost" onClick={() => document.getElementById(`rules-${status}`)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" })} className="h-full min-w-0 flex-col gap-2 whitespace-normal rounded-2xl border border-border bg-card p-4 shadow-soft transition-transform hover:-translate-y-1 hover:bg-card hover:shadow-lift">
+        <img src={`/guide/pot-${status}.png`} alt="" aria-hidden="true" className="h-20 w-20 shrink-0 object-contain" />
         <span className="font-serif text-3xl">{applicable.filter(l => l.status === status).length}</span>
         <span className="min-h-10 text-center text-sm">{name}</span>
       </Button>)}
