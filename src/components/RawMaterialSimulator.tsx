@@ -118,7 +118,7 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
             <span aria-hidden="true" className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: "#869176" }} />
             <span className="text-[16px] font-semibold uppercase" style={{ color: "#C86542", letterSpacing: "0.12em" }}>Simulator</span>
           </div>
-          <h2 className="mt-2 font-serif text-[20px] leading-snug text-foreground">How far can you cut raw materials and finishing?{" "}<span className="text-[14px] font-normal text-muted-foreground">(benchmarked on real brands)</span></h2>
+          <h2 className="mt-2 font-serif text-[20px] leading-snug text-foreground">How far can you cut raw materials and finishing?</h2>
           <p className="mt-1 text-[13px] text-muted-foreground">
             Bars show how each product type's footprint splits across the 9 life-cycle stages, across all products of that type in the data. Drag the grey handles inside the blue and green bands. Each stop is a real level reached by brands in the official data.
           </p>
