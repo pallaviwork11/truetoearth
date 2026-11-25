@@ -22,7 +22,7 @@ const DRIVERS: Record<string, { icon: string; bg: string }> = {
 
 type Checkpoint = {
   type: string; label: string; value_per_100g: number; reduction_pct: number;
-  products?: number; website?: string; segment?: string; key_driver?: { type: string; label: string }; what_they_do?: (string | { text: string; source?: string })[];
+  products?: number; website?: string; segment?: string; key_driver?: { type: string; label: string }; what_they_do?: (string | { text: string; text_md?: string; source?: string })[];
 };
 type StageData = { median_per_100g: number; checkpoints: Checkpoint[] };
 type SimType = {
@@ -111,7 +111,7 @@ export function RawMaterialSimulator() {
   const ticks = Array.from({ length: 11 }, (_, i) => i * 10);
 
   return (
-    <section ref={cardRef} className="md:flex md:h-[calc(100vh-var(--sim-hdr,73px)-16px)] md:flex-col rounded-2xl border border-border/60 bg-card px-[18px] pb-[18px] pt-[25px]">
+    <section ref={cardRef} className="rounded-2xl border border-border/60 bg-card px-[18px] pb-[18px] pt-[25px]">
       <div className="flex items-center justify-between gap-6 max-sm:flex-col max-sm:items-start">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
@@ -202,9 +202,9 @@ export function RawMaterialSimulator() {
       </div>
 
       {/* Panel */}
-      <div className="mt-4 md:flex md:min-h-0 md:flex-1 md:flex-col">
+      <div className="mt-4">
         <div className="text-[13px] font-medium text-foreground">{TYPES[active]!.label_en}</div>
-        <div className="mt-2 grid grid-cols-1 gap-3 md:min-h-0 md:flex-1 md:grid-cols-2">
+        <div className="mt-2 grid grid-cols-1 gap-3 md:grid-cols-2">
           {SLIDER_STAGES.map((st) => (
             <StageCard key={st} type={TYPES[active]!} stage={st} stops={stopsByType[active]![st]} cut={cuts[TYPES[active]!.label_en]![st]} />
           ))}
@@ -361,7 +361,6 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
   const sd = type.stages[stage]!;
   const color = stage === "raw_materials" ? "#5383EC" : "#B9C677";
   const title = stage === "raw_materials" ? "Raw materials" : "Finishing";
-  const [open, setOpen] = useState<string | null>(null);
   const idx = Math.max(0, stops.findIndex((s) => s.pct === cut));
   const stop = stops[idx]!;
   const next = stops[idx + 1];
@@ -378,14 +377,14 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
     : null;
 
   return (
-    <div className="rounded-xl border border-border/60 bg-card p-4 md:min-h-0 md:overflow-y-auto" style={{ borderTop: `3px solid ${color}` }}>
+    <div className="rounded-xl border border-border/60 bg-card p-4" style={{ borderTop: `3px solid ${color}` }}>
       <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{title}</div>
       <div className="mt-1 text-[28px] font-medium leading-none text-foreground">{cut === 0 ? "0%" : `−${cut}%`}</div>
       <p className="mt-3 text-[13px] text-foreground">
         Typical {type.label_en} brand (median of {type.brands_ranked} brands): {median} per 100 g.{cut > 0 && exactValue !== undefined && ` At −${cut}%: ${exactValue.toFixed(1)} per 100 g.`}
       </p>
       {cut > 0 && level && (
-        <div className="mt-2 flex items-center gap-3">
+        <div className="mt-3 flex items-center gap-3">
           <img src={icon} alt="" aria-hidden="true" width={64} height={64} loading="lazy" className="h-16 w-16 shrink-0 object-contain" />
           <p className="text-[13px] text-foreground">
             That is the level of the {level.label.toLowerCase()} for {type.label_en} ({type.brands_ranked} brands compared).
@@ -395,7 +394,7 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
       {cut > 0 && brands.length > 0 && (
         <div className="mt-3">
           {(!level || brandSentence) && (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 pt-3">
               {!level && <img src={icon} alt="" aria-hidden="true" width={64} height={64} loading="lazy" className="h-16 w-16 shrink-0 object-contain" />}
               {brandSentence && <p className="text-[13px] text-foreground">{brandSentence}</p>}
             </div>
@@ -418,20 +417,19 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
                       {b.key_driver.label}
                     </span>
                   )}
-                  <button type="button" aria-expanded={open === b.label} onClick={() => setOpen(open === b.label ? null : b.label)} className="ml-auto text-[11px] font-normal text-muted-foreground hover:text-foreground">
-                    How they do it {open === b.label ? "▴" : "▾"}
-                  </button>
                 </div>
-                {open === b.label && (
+                {(
                   <>
                     <div className="mt-1 text-xs text-muted-foreground">{b.value_per_100g} per 100 g · {b.products} products</div>
                     {b.what_they_do && b.what_they_do.length > 0 ? (
-                      <ul className="mt-1 list-disc pl-4 text-xs text-foreground">
-                        {b.what_they_do.map((w, wi) => {
-                          const it = typeof w === "string" ? { text: w } : w;
+                      <>
+                      <div className="mt-1 text-xs font-medium text-foreground">How they do it</div>
+                      <ul className="mt-0.5 list-disc pl-4 text-xs text-foreground">
+                        {b.what_they_do.slice(0, 3).map((w, wi) => {
+                          const it: { text: string; text_md?: string; source?: string } = typeof w === "string" ? { text: w } : w;
                           return (
                             <li key={wi}>
-                              {it.text}
+                              {(it.text_md ?? it.text).split(/\*\*(.+?)\*\*/g).map((part, pi) => (pi % 2 ? <strong key={pi} className="font-semibold">{part}</strong> : part))}
                               {it.source && (
                                 <>{" "}<a href={it.source} target="_blank" rel="noopener noreferrer" className="text-[11px] text-muted-foreground underline underline-offset-2">source</a></>
                               )}
@@ -439,6 +437,7 @@ function StageCard({ type, stage, stops, cut }: { type: SimType; stage: SliderSt
                           );
                         })}
                       </ul>
+                      </>
                     ) : (
                       <div className="mt-1 text-xs text-muted-foreground">Research in progress.</div>
                     )}
