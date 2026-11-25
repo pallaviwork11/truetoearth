@@ -46,6 +46,22 @@ export const THEME_OF={empco:'claims',crd:'claims',tlr:'claims',fr_claims:'claim
 
 export const CHECKED_ON = '25 November 2026';
 
+/** Plain-language sentence for each deadline, keyed by `${lawId}|${dateLabel}`. Show it bold; show the law name muted below. */
+export const DEADLINE_TEXT: Record<string,string> ={
+ 'reach|PFHxA, other textiles':'PFHxA limits extend to home and other consumer textiles, leather and furs.',
+ 'flr|Applies from':'Selling or exporting products made with forced labour becomes illegal in the EU.',
+ 'eu_epr|Schemes running':'Textile EPR schemes must run in every EU country: register and pay fees where you sell.',
+ 'eu_epr|Micro-enterprises':'EU textile EPR reaches micro-enterprises: register and pay fees where you sell.',
+ 'espr|Yearly disclosure format':'The official format for publishing how many unsold products you discard starts applying.',
+ 'espr|Medium companies':'The ban on destroying unsold clothes and shoes reaches medium-sized companies.',
+ 'ppwr|Labels':'Harmonised sorting labels on packaging (or 24 months after the implementing acts, if later).',
+ 'ppwr|Empty-space limit':'E-commerce parcels: no more than 50% empty space, and packaging must be minimised.',
+ 'csddd|Applies from':'Supply chain due diligence duties start.',
+ 'fr_uff|Ad and influencer ban':'No advertising or influencer promotion for brands classed as ultra fast fashion.',
+ 'eudr|Large and medium operators':'Deforestation due diligence starts for in-scope products (natural-rubber apparel).',
+ 'eudr|Micro and small':'Deforestation due diligence starts for micro and small operators.'
+};
+
 export type ResolvedLaw = { id:string; name:string; ref:string; status:'now'|'voluntary'|'coming'|'expected'|'notlaw'; theme:string; icon:string; narrow:boolean;
   why:string; what:string; todo:string[]; dates:[string,string][]; extra:string; flag:string; src:[string,string][]; applies:boolean };
 
@@ -249,12 +265,12 @@ const LAWS=[
  src:[['EUR-Lex (consolidated)','https://eur-lex.europa.eu/eli/dir/2024/1760/2026-03-18/eng'],['Commission page','https://commission.europa.eu/business-economy-euro/doing-business-eu/sustainability-due-diligence-responsible-business/corporate-sustainability-due-diligence_en']]},
 
 /* ===== expected · not confirmed ===== */
-{id:'dpp',ic:'qr',name:'Digital Product Passport for textiles',ref:'ESPR delegated act (not adopted)',status:'expected',
+{id:'dpp',ic:'qr',name:'Digital Product Passport for textiles',ref:'ESPR, Regulation (EU) 2024/1781 · textile delegated act not yet adopted',status:'expected',
  when:()=>sellsEU()&&P('clothing','home','accessories'),why:()=>'You sell textiles in the EU. Footwear is not in the first plan.',
  what:'A digital record per product with materials, repair and recycling data.',
- todo:['No legal obligation yet.','Start collecting fibre composition, origin, repair and recycling data.'],
- dates:[['Act planned (Commission)','Q4 2027'],['Obligations, estimate only','around 2029']],
- src:[['Working plan COM(2025)187','https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025DC0187'],['Commission DPP page','https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/textile-apparel_en']]},
+ todo:['Confirmed in principle: ESPR (in force since 18 Jul 2024) creates the Digital Product Passport.','Not yet required for textiles: it applies only once the Commission adopts the textile delegated act, which sets the data and the date.','Start collecting fibre composition, origin, repair and recycling data.'],
+ dates:[['ESPR in force','18 Jul 2024'],['Textile act planned (Commission)','Q4 2027'],['Obligations, estimate only','around 2029']],
+ src:[['ESPR on EUR-Lex','https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1781'],['Working plan COM(2025)187','https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025DC0187'],['Commission DPP page','https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/textile-apparel_en']]},
 {id:'pfas',ic:'drop',name:'Universal PFAS restriction',ref:'REACH restriction proposal',status:'expected',
  when:()=>sellsEU(),why:()=>'Would cover water-, oil- and stain-repellent finishes.',
  what:'A proposed EU-wide restriction on PFAS "forever chemicals".',

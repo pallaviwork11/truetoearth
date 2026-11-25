@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { evaluate } from "@/data/guide-rules";
+import { DEADLINE_TEXT, evaluate } from "@/data/guide-rules";
 import { changeChoice, defaultSearch, nextDeadlines, questions, toAnswers } from "./guide";
 
 describe("Sustainability guide answers", () => {
@@ -25,6 +25,22 @@ describe("Sustainability guide answers", () => {
   it("uses the supplied environmental score condition", () => {
     expect(evaluate(toAnswers(defaultSearch)).find(l => l.id === "fr_score")?.status).toBe("voluntary");
     expect(evaluate(toAnswers({ ...defaultSearch, score: true })).find(l => l.id === "fr_score")?.status).toBe("now");
+  });
+  it("renders the expanded Digital Product Passport content and all three sources", () => {
+    const passport = evaluate(toAnswers(defaultSearch)).find(l => l.id === "dpp");
+    expect(passport?.todo).toHaveLength(3);
+    expect(passport?.dates).toHaveLength(3);
+    expect(passport?.src.map(([label]) => label)).toEqual([
+      "ESPR on EUR-Lex", "Working plan COM(2025)187", "Commission DPP page",
+    ]);
+  });
+  it("provides the supplied sentence for each upcoming default deadline", () => {
+    const laws = evaluate(toAnswers(defaultSearch));
+    const deadlines = nextDeadlines(laws, Date.UTC(2026, 10, 25));
+    for (const deadline of deadlines) {
+      expect(DEADLINE_TEXT[`${deadline.law.id}|${deadline.label}`]).toBeTruthy();
+    }
+    expect(DEADLINE_TEXT["reach|PFHxA, other textiles"]).toBe("PFHxA limits extend to home and other consumer textiles, leather and furs.");
   });
 });
 

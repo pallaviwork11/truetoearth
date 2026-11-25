@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import * as guideRules from "@/data/guide-rules";
-import { GROUPS, EMPLOYEE_BANDS, TURNOVER_BANDS, evaluate, type ResolvedLaw } from "@/data/guide-rules";
+import { GROUPS, EMPLOYEE_BANDS, TURNOVER_BANDS, DEADLINE_TEXT, evaluate, type ResolvedLaw } from "@/data/guide-rules";
 import { choiceLabel, dateYears, nextDeadlines, toAnswers } from "@/lib/guide";
 import { GuideFooter, GuideHeader, ClayIcon } from "@/components/GuideShared";
 import { GuideLawCard, groupStyles } from "@/components/GuideLawCard";
@@ -37,7 +36,6 @@ function Results() {
   useEffect(() => { setToday(Date.now()); }, []);
   const deadlines = today === null ? [] : nextDeadlines(laws, today);
   const groups = GROUPS as [ResolvedLaw["status"], string, string, string, string][];
-  const deadlineText = (guideRules as typeof guideRules & { DEADLINE_TEXT?: Record<string, string> }).DEADLINE_TEXT;
   return <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 md:py-12">
     <GuideHeader step={2} title="Your rules at a glance" />
     <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border bg-card px-3 py-2 text-[13px]">
@@ -53,7 +51,7 @@ function Results() {
       </Button>)}
     </section>
 
-    {deadlines.length > 0 && <section className="mt-9"><h2 className="font-serif text-[22px]">Your next deadlines</h2><div className="mt-4 grid gap-4 md:grid-cols-3">{deadlines.map(d => <article key={`${d.law.id}-${d.label}`} className="rounded-2xl border border-border bg-card p-5 shadow-soft"><div className="flex items-center gap-3"><ClayIcon name="pebble" className="h-10 w-10" /><h3 className="font-serif text-xl">{d.value}</h3></div><p className="mt-3 text-[13px] font-bold leading-relaxed">{deadlineText?.[`${d.law.id}|${d.label}`] ?? d.label}</p><p className="mt-1 text-xs text-muted-foreground">{d.law.name.replace(/^France: /, "")}</p><p className="mt-2 text-xs font-medium text-secondary">in {d.days} days</p></article>)}</div></section>}
+    {deadlines.length > 0 && <section className="mt-9"><h2 className="font-serif text-[22px]">Your next deadlines</h2><div className="mt-4 grid gap-4 md:grid-cols-3">{deadlines.map(d => <article key={`${d.law.id}-${d.label}`} className="rounded-2xl border border-border bg-card p-5 shadow-soft"><div className="flex items-center gap-3"><ClayIcon name="pebble" className="h-10 w-10" /><h3 className="font-serif text-xl">{d.value}</h3></div><p className="mt-3 text-[13px] font-bold leading-relaxed">{DEADLINE_TEXT[`${d.law.id}|${d.label}`] ?? d.label}</p><p className="mt-1 text-xs text-muted-foreground">{d.law.name.replace(/^France: /, "")}</p><p className="mt-2 text-xs font-medium text-secondary">in {d.days} days</p></article>)}</div></section>}
 
     {groups.map(([status, name, detail]) => {
       const list = applicable.filter(l => l.status === status);
