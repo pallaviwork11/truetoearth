@@ -12,11 +12,13 @@
 - [x] Replace the five code-drawn summary pots with matched real-clay PNG images; verified 80px artwork, equal 206px cards, aligned content and click-to-scroll at desktop and 375px.
 - [x] Rework Discussion into Common Ground with compact composer, profile links, threaded replies and clay reactions.
 - [x] Enforce admin-only deletion, safe profile handles, browser-scoped reactions and a 20-second posting limit; verified real visitor and admin flows, desktop/mobile, seven tests and successful builds.
-- [ ] Activate reserved admin access for pallaviwork11@gmail.com after they confirm their sign-in email.
+- [x] Activate reserved admin access for pallaviwork11@gmail.com after confirmed email ownership; verified the existing account and role.
 - [x] Replace separate likes with named browser-owned reactions; verified hover, mobile long-press, private IDs, ownership, and toggling across two browsers; 13 tests pass.
 - [x] Keep reaction names public through a safe RPC, hash browser keys, track “You” locally, and verify private-window ownership; 17 tests and two signed-out browser flows passed.
 - [x] Move Community to /community, preserve old query-string links, update navigation and discovery, and verify admin email return destination; 20 tests and desktop/mobile checks passed.
 - [x] Permanently delete comments with replies/reactions, add inline confirmation, update counts immediately, and remove existing deleted placeholders; sender and temporary-admin flows verified, 19 tests passed.
-- [ ] Restrict sign-in to the existing admin account and show a shared admin pill with sign-out.
-- [ ] Add comment anchors and private server-side comment notification delivery, with deduplication and burst summaries.
-- [ ] Verify admin/visitor states, denied-email sign-in, and notification delivery.
+- [x] Restrict sign-in to the existing admin account and show a shared admin pill with sign-out; only the owner account exists, new sign-ups disabled.
+- [x] Add comment anchors and open linked reply threads.
+- [ ] Add private server-side comment notification delivery, deduplication and burst summaries — blocked by missing verified sender domain.
+- [x] Verify admin/visitor states, denied-email sign-in, and sign-out using the actual owner session; 21 tests passed.
+- [ ] Verify notification delivery within a minute and emailed comment links — blocked by sender-domain setup and notification implementation.
