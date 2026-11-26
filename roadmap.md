@@ -10,3 +10,6 @@
 - [x] Replace guide rules with guide-rules_v1.ts unchanged and verify deadline sentences plus all Digital Product Passport content and sources.
 - [x] Replace summary pots with the exact supplied plant-stage potSvg function; verified all five stages and click-to-scroll at desktop and 375px.
 - [x] Replace the five code-drawn summary pots with matched real-clay PNG images; verified 80px artwork, equal 206px cards, aligned content and click-to-scroll at desktop and 375px.
+- [ ] Rework Discussion into Common Ground with compact composer, profile links, threaded replies and clay reactions.
+- [ ] Enforce admin-only deletion, safe profile handles, browser-scoped reactions and a 20-second posting limit; verify the visitor flow.
+- [ ] Activate reserved admin access for pallaviwork11@gmail.com after they confirm their sign-in email.

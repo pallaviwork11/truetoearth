@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      community_admin_reservations: {
+        Row: {
+          email: string
+        }
+        Insert: {
+          email: string
+        }
+        Update: {
+          email?: string
+        }
+        Relationships: []
+      }
+      discussion_browser_activity: {
+        Row: {
+          last_post: string | null
+          token_hash: string
+        }
+        Insert: {
+          last_post?: string | null
+          token_hash: string
+        }
+        Update: {
+          last_post?: string | null
+          token_hash?: string
+        }
+        Relationships: []
+      }
       discussion_comments: {
         Row: {
           author_name: string | null
@@ -21,7 +48,12 @@ export type Database = {
           created_at: string
           delete_token_hash: string | null
           id: string
+          is_creator: boolean
+          like_count: number
           parent_id: string | null
+          pinned: boolean
+          profile_handle: string | null
+          profile_type: string | null
         }
         Insert: {
           author_name?: string | null
@@ -29,7 +61,12 @@ export type Database = {
           created_at?: string
           delete_token_hash?: string | null
           id?: string
+          is_creator?: boolean
+          like_count?: number
           parent_id?: string | null
+          pinned?: boolean
+          profile_handle?: string | null
+          profile_type?: string | null
         }
         Update: {
           author_name?: string | null
@@ -37,7 +74,12 @@ export type Database = {
           created_at?: string
           delete_token_hash?: string | null
           id?: string
+          is_creator?: boolean
+          like_count?: number
           parent_id?: string | null
+          pinned?: boolean
+          profile_handle?: string | null
+          profile_type?: string | null
         }
         Relationships: [
           {
@@ -49,6 +91,76 @@ export type Database = {
           },
         ]
       }
+      discussion_reactions: {
+        Row: {
+          comment_id: string
+          count: number
+          reaction: string
+        }
+        Insert: {
+          comment_id: string
+          count?: number
+          reaction: string
+        }
+        Update: {
+          comment_id?: string
+          count?: number
+          reaction?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "discussion_reactions_comment_id_fkey"
+            columns: ["comment_id"]
+            isOneToOne: false
+            referencedRelation: "discussion_comments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      discussion_votes: {
+        Row: {
+          comment_id: string
+          reaction: string
+          token_hash: string
+        }
+        Insert: {
+          comment_id: string
+          reaction: string
+          token_hash: string
+        }
+        Update: {
+          comment_id?: string
+          reaction?: string
+          token_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "discussion_votes_comment_id_fkey"
+            columns: ["comment_id"]
+            isOneToOne: false
+            referencedRelation: "discussion_comments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -58,9 +170,31 @@ export type Database = {
         Args: { _id: string; _token: string }
         Returns: boolean
       }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      post_community_comment: {
+        Args: {
+          _body: string
+          _name?: string
+          _parent?: string
+          _profile_handle?: string
+          _profile_type?: string
+          _token: string
+        }
+        Returns: string
+      }
+      toggle_community_reaction: {
+        Args: { _id: string; _reaction: string; _token: string }
+        Returns: string
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -187,6 +321,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const

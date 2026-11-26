@@ -13,4 +13,5 @@
 - Simulator brand segment pills render only supplied checkpoint segment data; this avoids inventing brand classifications.
 - The Sustainability guide uses an immutable supplied rules module and a shared URL search contract under a guide layout; separate question and result leaves preserve shareable answers without duplicating law logic.
 - Guide deadline cards only interpret complete day-month-year dates, while timelines preserve all supplied year-bearing text; this avoids inventing exact deadlines for fiscal years, plans or estimates.
-- Discussion comments are public, sign-in-free rows (optional name, one reply level) read and written from the browser under insert/select-only RLS; no edits or deletes keep anonymous posting safe.
+- Community comments are public with one reply level; browser-token RPCs validate posts and serialize cooldown/reaction changes, while protected roles and RLS restrict deletion and creator/pinned markings to admins.
+- Community social profiles store validated handles, never arbitrary URLs; links are constructed from approved platform origins to prevent unsafe destinations.

@@ -15,6 +15,20 @@
       "when": 1795692323140,
       "tag": "0001_comment_owner_delete",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795693834502,
+      "tag": "0002_community_profiles_reactions_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795693986327,
+      "tag": "0003_community_admin_confirmation",
+      "breakpoints": true
     }
   ]
 }
