@@ -22,10 +22,10 @@ function Page() {
     <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 md:py-12">
       <GuideHeader step={1} title="Which rules apply to your fashion business?" subtitle="Answer a few questions. We show what you must do now, what you can do voluntarily, and what is coming, with official sources." />
       <section className="mt-8 space-y-7 rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-8">
-        {questions.map(q => <div key={q.k}>
+        {questions.filter(q => q.k !== "units" || answers.markets.includes("FR")).map(q => <div key={q.k}>
           <h2 className="font-sans text-sm font-bold">{q.t}</h2>
           {q.s && <p className="mt-1 text-xs text-muted-foreground">{q.s}</p>}
-          <div className="mt-3 flex flex-wrap gap-2">{q.o.map(([value, label]) => <Button key={value} variant="ghost" aria-pressed={isSelected(answers, q, value)} onClick={() => setAnswers(changeChoice(answers, q, value))} className={`h-auto min-h-11 max-w-full whitespace-normal rounded-full px-4 py-2 text-left text-sm ${isSelected(answers, q, value) ? "bg-foreground text-card hover:bg-foreground/90 hover:text-card" : "bg-muted hover:bg-muted/70"}`}>{label}</Button>)}</div>
+          <div className="mt-3 flex flex-wrap gap-2">{q.o.filter(([value]) => q.k !== "flags" || value === "ship" || answers.markets.includes("FR")).map(([value, label]) => <Button key={value} variant="ghost" aria-pressed={isSelected(answers, q, value)} onClick={() => setAnswers(changeChoice(answers, q, value))} className={`h-auto min-h-11 max-w-full whitespace-normal rounded-full px-4 py-2 text-left text-sm ${isSelected(answers, q, value) ? "bg-foreground text-card hover:bg-foreground/90 hover:text-card" : "bg-muted hover:bg-muted/70"}`}>{label}</Button>)}</div>
         </div>)}
         <div className="flex flex-wrap items-center gap-3 pt-2">
           {answers.markets.length && answers.products.length ? <Button asChild className="min-h-12 rounded-full bg-foreground px-6 text-card hover:bg-foreground/90"><Link to="/guide/results" search={answers} onClick={scrollToTop}>View my rules →</Link></Button> : <Button disabled className="min-h-12 rounded-full bg-foreground px-6 text-card">View my rules →</Button>}

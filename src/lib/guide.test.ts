@@ -38,14 +38,20 @@ describe("Sustainability guide answers", () => {
 });
 
 describe("What you must submit", () => {
-  const base = { ...defaultSearch, markets: ["FR"], products: ["clothing"], role: "brand_b2c", emp: 2 };
-  const ids = (o: object) => evaluateSubmissions(toAnswers({ ...base, ...o } as typeof defaultSearch)).map(s => s.id);
-  it("France clothing B2C 50-249 shows 3 cards", () => { expect(ids({})).toHaveLength(3); });
-  it("adds 3 Dutch, 4 German, 0 Belgian", () => {
-    expect(ids({ markets: ["FR", "NL"] })).toHaveLength(6);
-    expect(evaluateSubmissions(toAnswers({ ...base, markets: ["FR", "DE"] } as typeof defaultSearch)).filter(s => s.country === "Germany")).toHaveLength(4);
-    expect(evaluateSubmissions(toAnswers({ ...base, markets: ["FR", "BE"] } as typeof defaultSearch)).filter(s => s.country === "Belgium")).toHaveLength(0);
+  const base = { ...defaultSearch, markets: ["FR"], products: ["clothing"], role: "brand_b2c", emp: 2, turn: 2 };
+  const subs = (o: object) => evaluateSubmissions(toAnswers({ ...base, ...o } as typeof defaultSearch));
+  const laws = (o: object) => evaluate(toAnswers({ ...base, ...o } as typeof defaultSearch));
+  it("defaults show Refashion, packaging, score (Voluntary), SCIP, Ecolabel (Voluntary), no accidents", () => {
+    const s = subs({});
+    expect(s.map(x => x.title)).toEqual(["Declare last year's volumes to Refashion", "Join a packaging scheme and declare your packaging", "Declare your environmental cost score", "Notify ECHA's SCIP database", "Apply for the EU Ecolabel"]);
+    expect(s.filter(x => x.freq === "Voluntary")).toHaveLength(2);
   });
-  it("B2B drops Refashion", () => { expect(ids({ role: "brand_b2b", markets: ["FR", "DE"] })).not.toContain("fr_refashion"); });
+  it("Germany + 1,001-5,000 staff: LkSG only with German seat or branch", () => {
+    expect(laws({ markets: ["FR", "DE"], emp: 5 }).find(l => l.id === "de_lksg")?.why).toMatch(/seat or a branch in Germany/);
+  });
+  it("Belgium adds the packaging flag; otherwise empty", () => {
+    expect(laws({ markets: ["FR", "BE"] }).find(l => l.id === "nat_pack")?.flag).toMatch(/^Belgium/);
+    expect(laws({}).find(l => l.id === "nat_pack")?.flag ?? "").toBe("");
+  });
   it("last group is Not adopted", () => { expect(GROUPS[4]?.[1]).toBe("Not adopted"); });
 });

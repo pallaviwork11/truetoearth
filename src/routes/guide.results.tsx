@@ -37,6 +37,7 @@ function Results() {
   const groups = GROUPS as [ResolvedLaw["status"], string, string, string, string][];
   return <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 md:py-12">
     <GuideHeader step={2} title="Your rules at a glance" />
+    <p className="mt-1.5 mb-2 text-[12px] text-muted-foreground">We keep checking these rules to keep them accurate and up to date. Spotted a mistake? <Link to="/community" className="text-primary underline underline-offset-2">Tell us in the Community</Link>.</p>
     <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border bg-card px-3 py-2 text-[13px]">
       <p className="min-w-0 text-muted-foreground">Viewing: {choiceLabel("role", answers.role)} · based in {choiceLabel("base", answers.base)} · sells in {[...answers.markets].map(v => choiceLabel("markets", v)).join(", ")} · {[...answers.products].map(v => choiceLabel("products", v)).join(", ")} · {EMPLOYEE_BANDS[answers.emp]} employees · turnover {TURNOVER_BANDS[answers.turn]}</p>
       <Button asChild variant="link" className="h-auto shrink-0 p-0 text-[13px]"><Link to="/guide" search={search} onClick={() => window.scrollTo({ top: 0, left: 0, behavior: "instant" })}>Change answers →</Link></Button>
@@ -50,8 +51,8 @@ function Results() {
       </Button>)}
     </section>
 
-    {submissions.length > 0 && <section className="mt-9"><h2 className="font-serif text-[22px]">What you must submit</h2><p className="mt-1 text-[13px] text-muted-foreground">Filings, registrations and reports you have to make yourself. Rule start dates are on each card below.</p><div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">{submissions.map(s => <article key={s.id} className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-3.5 text-[13.5px] leading-relaxed">
-      <div className="flex flex-wrap gap-1.5"><span className="rounded-full bg-[#DB9B43] px-2 py-0.5 text-[10.5px] font-bold uppercase text-primary-foreground">{s.freq}</span><span className="rounded-full bg-muted px-2 py-0.5 text-[10.5px] text-muted-foreground">{s.country}</span></div>
+    {submissions.length > 0 && <section className="mt-9"><h2 className="font-serif text-[22px]">What you must submit</h2><p className="mt-1 text-[13px] text-muted-foreground">Filings, registrations and reports you have to make yourself, plus voluntary ones (marked Voluntary). Rule start dates are on each card below.</p><div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">{submissions.map(s => <article key={s.id} className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-3.5 text-[13.5px] leading-relaxed">
+      <div className="flex flex-wrap gap-1.5"><span className={`rounded-full ${s.freq === "Voluntary" ? "bg-[#869176]" : "bg-[#DB9B43]"} px-2 py-0.5 text-[10.5px] font-bold uppercase text-primary-foreground`}>{s.freq}</span><span className="rounded-full bg-muted px-2 py-0.5 text-[10.5px] text-muted-foreground">{s.country}</span></div>
       <h3 className="font-serif text-base leading-snug">{s.title}</h3>
       <p>{s.action}</p>
       <p className="rounded-lg bg-muted px-[9px] py-1.5"><strong>When:</strong> {s.when}</p>
