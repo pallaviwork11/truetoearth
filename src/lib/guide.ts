@@ -1,7 +1,10 @@
 import { DEFAULT_ANSWERS, QUESTIONS, type Answers, type ResolvedLaw } from "@/data/guide-rules";
 
-export interface GuideQuestion { k: keyof Answers | "flags"; t: string; s?: string; single?: boolean; o: [string | number, string][] }
+export interface GuideQuestion { k: keyof Answers | "flags"; t: string; s?: string; single?: boolean; showIf?: "FR"; notes?: string[]; o: [string | number, string][] }
 export const questions = QUESTIONS as GuideQuestion[];
+export function visibleQuestions(s: GuideSearch) {
+  return questions.filter(q => q.showIf !== "FR" || s.markets.includes("FR"));
+}
 export interface GuideSearch {
   role: string; base: string; markets: string[]; products: string[]; emp: number; turn: number; units: string;
   online: boolean; ship: boolean; score: boolean; uff: boolean;

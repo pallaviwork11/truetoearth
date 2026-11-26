@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { GROUPS, evaluate } from "@/data/guide-rules";
 import { evaluateSubmissions } from "@/data/submissions";
-import { changeChoice, defaultSearch, questions, toAnswers } from "./guide";
+import { changeChoice, defaultSearch, questions, toAnswers, visibleQuestions } from "./guide";
 
 describe("Sustainability guide answers", () => {
   it("allows several markets and toggles a selected market off", () => {
@@ -26,6 +26,28 @@ describe("Sustainability guide answers", () => {
   it("uses the supplied environmental score condition", () => {
     expect(evaluate(toAnswers(defaultSearch)).find(l => l.id === "fr_score")?.status).toBe("voluntary");
     expect(evaluate(toAnswers({ ...defaultSearch, score: true })).find(l => l.id === "fr_score")?.status).toBe("now");
+  });
+  it("hides both France-only questions without clearing their stored answers", () => {
+    const market = questions.find(q => q.k === "markets");
+    if (!market) throw new Error("Missing markets question");
+    const selected = { ...defaultSearch, score: true, uff: true, units: "lt" };
+    const hidden = changeChoice(selected, market, "FR");
+    expect(visibleQuestions(hidden).some(q => q.k === "units")).toBe(false);
+    expect(visibleQuestions(hidden).some(q => q.showIf === "FR")).toBe(false);
+    expect(hidden.score).toBe(true);
+    expect(hidden.uff).toBe(true);
+    expect(hidden.units).toBe("lt");
+    expect(visibleQuestions(changeChoice(hidden, market, "FR")).filter(q => q.showIf === "FR")).toHaveLength(2);
+  });
+  it("toggles the two French flags from their shared flags question", () => {
+    const frenchFlags = questions.find(q => q.k === "flags" && q.showIf === "FR");
+    if (!frenchFlags) throw new Error("Missing France flags question");
+    const result = changeChoice(changeChoice(defaultSearch, frenchFlags, "uff"), frenchFlags, "score");
+    expect(result.uff).toBe(true);
+    expect(result.score).toBe(true);
+    expect(evaluate(toAnswers(result)).find(l => l.id === "fr_uff")?.applies).toBe(true);
+    expect(evaluate(toAnswers(result)).find(l => l.id === "fr_score")?.status).toBe("now");
+    expect(evaluate(toAnswers({ ...result, markets: ["DE"] })).find(l => l.id === "fr_uff")?.applies).toBe(false);
   });
   it("renders the expanded Digital Product Passport content and all three sources", () => {
     const passport = evaluate(toAnswers(defaultSearch)).find(l => l.id === "dpp");

@@ -12,6 +12,7 @@
 - Simulator stop summaries use recorded checkpoint values, preferring a level checkpoint when percentages group multiple values; this avoids rounding-derived estimates while brand cards retain individual values.
 - Simulator brand segment pills render only supplied checkpoint segment data; this avoids inventing brand classifications.
 - The Sustainability guide uses an immutable supplied rules module and a shared URL search contract under a guide layout; separate question and result leaves preserve shareable answers without duplicating law logic.
+- Guide question visibility uses typed optional fields from the supplied questions and preserves hidden answers; this keeps France-only display rules separate from stored choices.
 - Guide deadline cards only interpret complete day-month-year dates, while timelines preserve all supplied year-bearing text; this avoids inventing exact deadlines for fiscal years, plans or estimates.
 - Community comments are public with one reply level; browser-token RPCs validate posts and serialize cooldown/reaction changes, while protected roles and RLS restrict deletion and creator/pinned markings to admins.
 - Community social profiles store validated handles, never arbitrary URLs; links are constructed from approved platform origins to prevent unsafe destinations.
