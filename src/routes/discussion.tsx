@@ -43,11 +43,11 @@ function timeAgo(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
-function Composer({ parentId, onDone, compact }: { parentId?: string; onDone?: () => void; compact?: boolean }) {
+function Composer({ parentId, onDone, compact, initialBody = "" }: { parentId?: string; onDone?: () => void; compact?: boolean; initialBody?: string }) {
   const qc = useQueryClient();
   const [name, setName] = useState("");
   const [anon, setAnon] = useState(false);
-  const [body, setBody] = useState("");
+  const [body, setBody] = useState(initialBody);
   const m = useMutation({
     mutationFn: async () => {
       const parsed = schema.safeParse({ author_name: anon ? "" : name, body });
@@ -105,24 +105,38 @@ function Composer({ parentId, onDone, compact }: { parentId?: string; onDone?: (
 
 function CommentItem({ c, replies }: { c: Comment; replies: Comment[] }) {
   const [replying, setReplying] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [mention, setMention] = useState("");
+  const startReply = (to?: Comment) => {
+    setMention(to && to.id !== c.id ? `@${to.author_name || "Anonymous"} ` : "");
+    setReplying(true);
+    setOpen(true);
+  };
   return (
     <article className="border-b border-border/60 py-6 last:border-0">
       <Meta c={c} />
       <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-foreground/90">{c.body}</p>
-      <button type="button" onClick={() => setReplying((v) => !v)} className="mt-2 min-h-9 text-sm font-medium text-primary hover:underline">
-        {replying ? "Cancel" : "Reply"}{replies.length > 0 && !replying ? ` · ${replies.length} ${replies.length === 1 ? "reply" : "replies"}` : ""}
+      <button type="button" onClick={() => (replying ? setReplying(false) : startReply())} className="mt-2 min-h-9 text-sm font-medium text-primary hover:underline">
+        {replying ? "Cancel" : "Reply"}
       </button>
-      {replying && <Composer parentId={c.id} compact onDone={() => setReplying(false)} />}
       {replies.length > 0 && (
-        <div className="mt-4 space-y-4 border-l-2 border-secondary/50 pl-4 sm:pl-6">
+        <button type="button" onClick={() => setOpen((v) => !v)} className="mt-1 flex min-h-9 items-center gap-3 text-sm font-medium text-muted-foreground hover:text-foreground">
+          <span aria-hidden className="h-px w-8 bg-border" />
+          {open ? "Hide replies" : `View ${replies.length === 1 ? "1 reply" : `all ${replies.length} replies`}`}
+        </button>
+      )}
+      {open && replies.length > 0 && (
+        <div className="mt-3 space-y-4 border-l-2 border-secondary/50 pl-4 sm:pl-6">
           {replies.map((r) => (
             <div key={r.id}>
               <Meta c={r} />
               <p className="mt-1.5 whitespace-pre-line text-[15px] leading-relaxed text-foreground/90">{r.body}</p>
+              <button type="button" onClick={() => startReply(r)} className="mt-1 min-h-9 text-sm font-medium text-primary hover:underline">Reply</button>
             </div>
           ))}
         </div>
       )}
+      {replying && <Composer key={mention} parentId={c.id} initialBody={mention} compact onDone={() => setReplying(false)} />}
     </article>
   );
 }
