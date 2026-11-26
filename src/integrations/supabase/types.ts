@@ -21,6 +21,7 @@ export type Database = {
           id: string
           reaction: string
           reactor_id: string
+          reactor_key_hash: string | null
           reactor_name: string
         }
         Insert: {
@@ -29,6 +30,7 @@ export type Database = {
           id?: string
           reaction: string
           reactor_id: string
+          reactor_key_hash?: string | null
           reactor_name?: string
         }
         Update: {
@@ -37,6 +39,7 @@ export type Database = {
           id?: string
           reaction?: string
           reactor_id?: string
+          reactor_key_hash?: string | null
           reactor_name?: string
         }
         Relationships: [
@@ -210,6 +213,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_hashed_reaction: {
+        Args: {
+          _comment_id: string
+          _reaction: string
+          _reactor_id: string
+          _reactor_name?: string
+        }
+        Returns: string
+      }
       add_reaction: {
         Args: {
           _comment_id: string
@@ -271,10 +283,33 @@ export type Database = {
         }
         Returns: string
       }
-      remove_reaction: {
-        Args: { _comment_id: string; _reaction: string; _reactor_id: string }
-        Returns: boolean
+      public_comment_reactions: {
+        Args: { _comment_ids: string[] }
+        Returns: {
+          comment_id: string
+          created_at: string
+          reaction: string
+          reactor_name: string
+        }[]
       }
+      remove_reaction:
+        | {
+            Args: {
+              _comment_id: string
+              _reaction: string
+              _reactor_id: string
+            }
+            Returns: boolean
+          }
+        | {
+            Args: {
+              _comment_id: string
+              _reaction: string
+              _reactor_id: string
+              _reactor_name: string
+            }
+            Returns: boolean
+          }
       toggle_community_reaction: {
         Args: { _id: string; _reaction: string; _token: string }
         Returns: string

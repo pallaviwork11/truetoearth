@@ -10,7 +10,7 @@ import { anonymousLeaf, communityIcons } from "@/components/community-icons";
 import { BrandGlyph } from "@/components/BrandGlyphs";
 import { canonical } from "@/lib/seo";
 import { browserToken, canPost, commentSchema, extractHandle, forgetEditKey, profileUrl, reactionLabels, reactionTypes, readEditKeys, readLastPost, saveEditKey, saveLastPost, validHandle, type ProfileType, type Reaction as Vote } from "@/lib/community";
-import { reactorId, reactorName, saveReactorName } from "@/lib/named-reactions";
+import { markOwnReactions, readOwnReactions, reactorId, reactorName, saveOwnReaction, saveReactorName, type OwnReaction } from "@/lib/named-reactions";
 import { ReactionChip } from "@/components/ReactionChip";
 import clay from "@/assets/discussion-clay.png";
 
@@ -38,9 +38,9 @@ const communityQuery = {
   queryFn: async () => {
     const comments = await supabase.from("discussion_comments").select(SELECT).order("pinned", { ascending: false }).order("created_at", { ascending: false }).limit(500);
     if (comments.error) throw comments.error;
-    const reactions = await supabase.rpc("list_comment_reactions", { _comment_ids: comments.data.map(c => c.id), _reactor_id: reactorId() });
+    const reactions = await supabase.rpc("public_comment_reactions", { _comment_ids: comments.data.map(c => c.id) });
     if (reactions.error) throw reactions.error;
-    return { comments: comments.data as Comment[], reactions: reactions.data as ReactionCount[] };
+    return { comments: comments.data as Comment[], reactions: reactions.data };
   },
   refetchInterval: 30_000,
 };
@@ -177,10 +177,13 @@ function DiscussionPage() {
   const [openThreads, setOpenThreads] = useState<Set<string>>(new Set());
   const [keys, setKeys] = useState<Record<string, string>>({});
   const [admin, setAdmin] = useState(false);
+  const [own, setOwn] = useState<OwnReaction[]>([]);
+  const reactions = useMemo(() => markOwnReactions(data?.reactions ?? [], own), [data?.reactions, own]);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const inFlight = useRef(new Set<string>());
   useEffect(() => {
     setKeys(readEditKeys());
+    setOwn(readOwnReactions());
     const check = async () => {
       const { data: session } = await supabase.auth.getSession();
       if (!session.session) { setAdmin(false); return; }
@@ -205,10 +208,17 @@ function DiscussionPage() {
     if (inFlight.current.has(flight)) return;
     inFlight.current.add(flight);
     try {
-      const mine = data?.reactions.some(r => r.comment_id === id && r.reaction === vote && r.is_self);
-      const args = { _comment_id: id, _reactor_id: reactorId(), _reaction: vote };
-      const { error } = mine ? await supabase.rpc("remove_reaction", args) : await supabase.rpc("add_reaction", { ...args, _reactor_name: reactorName() });
-      if (error) throw error;
+      const mine = reactions.some(r => r.comment_id === id && r.reaction === vote && r.is_self);
+      const args = { _comment_id: id, _reactor_id: reactorId(), _reaction: vote, _reactor_name: reactorName() };
+      if (mine) {
+        const result = await supabase.rpc("remove_reaction", args);
+        if (result.error) throw result.error;
+        setOwn([...saveOwnReaction(id, vote, null)]);
+      } else {
+        const result = await supabase.rpc("add_hashed_reaction", args);
+        if (result.error) throw result.error;
+        setOwn([...saveOwnReaction(id, vote, result.data)]);
+      }
       await qc.invalidateQueries({ queryKey: KEY });
     } catch { toast.error("Could not react. Please try again."); } finally { inFlight.current.delete(flight); }
   };
@@ -219,7 +229,7 @@ function DiscussionPage() {
     inputRef.current?.focus({ preventScroll: true });
     inputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
-  const row = (c: Comment) => <CommentRow key={c.id} c={c} counts={(data?.reactions ?? []).filter(r => r.comment_id === c.id)} mine={reactionTypes.filter(kind => data?.reactions.some(r => r.comment_id === c.id && r.reaction === kind && r.is_self))} onToggle={(id, v) => { void toggle(id, v); }} onReply={reply} admin={admin} editKey={keys[c.id]} />;
+  const row = (c: Comment) => <CommentRow key={c.id} c={c} counts={reactions.filter(r => r.comment_id === c.id)} mine={reactionTypes.filter(kind => reactions.some(r => r.comment_id === c.id && r.reaction === kind && r.is_self))} onToggle={(id, v) => { void toggle(id, v); }} onReply={reply} admin={admin} editKey={keys[c.id]} />;
   return <div className="mx-auto max-w-3xl px-5 py-10 sm:px-6 md:py-16">
     <header className="flex flex-col-reverse items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0"><div className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">COMMUNITY</div><h1 className="mt-2 font-serif text-4xl leading-tight text-foreground sm:text-5xl">The Thread</h1><p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">An open, kind space to talk about sustainability in fashion, beauty, home and everyday life. Say hi, share a thought, a question or a brand you love.</p></div>

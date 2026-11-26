@@ -1,8 +1,12 @@
 export type Reactor = { reactor_name: string; is_self: boolean };
+export type PublicReaction = { comment_id: string; reaction: string; reactor_name: string; created_at: string };
+export type OwnReaction = { comment_id: string; reaction: string; created_at: string };
 const ID_KEY = "tte-community-reactor-id";
 const NAME_KEY = "tte-community-reactor-name";
+const OWN_KEY = "tte-community-own-reactions";
 let sessionId = "";
 let sessionName = "Anonymous";
+let sessionOwn: OwnReaction[] = [];
 
 /** A private browser capability; never returned by the public reaction read RPC. */
 export function reactorId() {
@@ -24,18 +28,34 @@ export function reactorName() {
   try { return localStorage.getItem(NAME_KEY)?.trim() || sessionName; } catch { return sessionName; }
 }
 
+export function readOwnReactions(): OwnReaction[] {
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(OWN_KEY) || "[]");
+    if (Array.isArray(value)) sessionOwn = value.filter((r): r is OwnReaction => typeof r === "object" && r !== null && typeof r.comment_id === "string" && typeof r.reaction === "string" && typeof r.created_at === "string");
+  } catch { /* Session fallback; ownership is still checked on the server. */ }
+  return sessionOwn;
+}
+
+export function saveOwnReaction(comment_id: string, reaction: string, created_at: string | null) {
+  sessionOwn = readOwnReactions().filter(r => r.comment_id !== comment_id || r.reaction !== reaction);
+  if (created_at) sessionOwn.push({ comment_id, reaction, created_at });
+  try { localStorage.setItem(OWN_KEY, JSON.stringify(sessionOwn)); } catch { /* Session fallback. */ }
+  return sessionOwn;
+}
+
+export function markOwnReactions(rows: PublicReaction[], own: OwnReaction[]) {
+  return rows.map(r => ({ ...r, is_self: own.some(o => o.comment_id === r.comment_id && o.reaction === r.reaction && o.created_at === r.created_at) }));
+}
+
 export function reactionPeople(reactors: Reactor[]) {
-  const ordered = [...reactors].sort((a, b) => Number(b.is_self) - Number(a.is_self));
-  const visible = ordered.slice(0, 10);
-  const names: string[] = [];
-  const anonymous = visible.filter(r => !r.is_self && r.reactor_name === "Anonymous").length;
-  for (const r of visible) {
-    if (r.is_self) names.push("You");
-    else if (r.reactor_name !== "Anonymous") names.push(r.reactor_name);
+  const names = reactors.filter(r => r.is_self || r.reactor_name.toLowerCase() !== "anonymous")
+    .sort((a, b) => Number(b.is_self) - Number(a.is_self)).map(r => r.is_self ? "You" : r.reactor_name);
+  const anonymous = reactors.filter(r => !r.is_self && r.reactor_name.toLowerCase() === "anonymous").length;
+  if (names.length > 10) return `${names.slice(0, 10).join(", ")} and ${names.length - 10 + anonymous} others`;
+  const named = names.join(", ");
+  if (anonymous) {
+    const group = anonymous === 1 ? (named ? "1 anonymous person" : "Someone") : `${anonymous} anonymous people`;
+    return named ? `${named} and ${group}` : group;
   }
-  if (anonymous) names.push(anonymous === 1 ? "Anonymous" : `${anonymous} Anonymous`);
-  const others = ordered.length - visible.length;
-  if (others) return `${names.join(", ")} and ${others} others`;
-  if (names.length < 2) return names[0] ?? "Anonymous";
-  return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+  return named || "Someone";
 }

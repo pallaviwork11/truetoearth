@@ -14,3 +14,4 @@
 - [x] Enforce admin-only deletion, safe profile handles, browser-scoped reactions and a 20-second posting limit; verified real visitor and admin flows, desktop/mobile, seven tests and successful builds.
 - [ ] Activate reserved admin access for pallaviwork11@gmail.com after they confirm their sign-in email.
 - [x] Replace separate likes with named browser-owned reactions; verified hover, mobile long-press, private IDs, ownership, and toggling across two browsers; 13 tests pass.
+- [x] Keep reaction names public through a safe RPC, hash browser keys, track “You” locally, and verify private-window ownership; 17 tests and two signed-out browser flows passed.
