@@ -121,8 +121,8 @@ function Page() {
             <>
               <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
               <li>In General fashion, raw materials (37%) and finishing (27%) make up nearly two-thirds of life-cycle impact. Spinning, weaving &amp; knitting and making together are about 12%. {chart1Link}</li>
-              <li>In General fashion, coats &amp; jackets and jeans make up 13% of products but 26% of the total footprint. On average, one coat or jacket carries about 3.5 times the footprint of one T-shirt or polo (2,979 vs 861 environmental cost points). {chart2Link}</li>
-              <li>The gap between coats and T-shirts comes from weight: coats &amp; jackets are 17.5% of the total weight of General fashion products, close to their 15.5% share of the total footprint. Gram for gram, a T-shirt carries a little more than a coat (504 vs 402 points per 100 g on average). {chart2Link}</li>
+              <li>In General fashion, finishing (dyeing and treatments) weighs more than raw materials for some product types: knitted boxers &amp; briefs (33% vs 25%), woven boxer shorts (26% vs 24%) and multipacks (38% vs 33%). {chart2Link}</li>
+              <li>For T-shirts &amp; polos and boxers &amp; briefs, washing and care at home (the use stage) is about a fifth of the footprint (22 to 23%), twice the share for jeans or trousers and 8 times that of coats &amp; jackets (2.6%). Sewing stays at 6% or less for every product type. {chart2Link}</li>
             </>
           ) : (
             <>
@@ -153,15 +153,15 @@ function Page() {
         </article>
         {isGeneral && (
           <article id="chart-2" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
-            <h3 className="font-serif text-[17px] text-foreground">Products vs footprint by product type</h3>
-            <p className="mt-1 text-xs text-muted-foreground">Share of products and of total footprint · General fashion, all sizes · hover for details</p>
+            <h3 className="font-serif text-[17px] text-foreground">Life-cycle stages by product type</h3>
+            <p className="mt-1 text-xs text-muted-foreground">Share of the 9 life-cycle stages · General fashion, all sizes · hover for details</p>
             <div
               className="mt-3 overflow-hidden rounded-xl"
               style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
             >
               <iframe
                 src="https://datastudio.google.com/embed/reporting/03bb50e6-041c-4ef2-a127-c05be566d8e5/page/p_g7bey4ei9d"
-                title="Products vs footprint by product type — Looker Studio chart"
+                title="Life-cycle stages by product type — Looker Studio chart"
                 style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, display: "block", margin: 0, background: "#fff" }}
                 allowFullScreen
                 scrolling="no"
