@@ -34,7 +34,7 @@ export const GROUPS=[
  ['voluntary','Voluntary','You can choose to do these.','#869176','VOLUNTARY'],
  ['coming','Coming: confirmed','Adopted in law, with a set date.','#DB9B43','CONFIRMED'],
  ['expected','Expected: not confirmed','Planned or proposed. No legal obligation yet.','#B9AFA5','PLANNED'],
- ['notlaw','Not law','Often mentioned, but no obligation.','#8C8A86','NOT LAW']
+ ['notlaw','Not adopted','Proposed but not adopted. Nothing to do.','#8C8A86','NOT ADOPTED']
 ];
 export const THEMES={
  claims:['Claims & labels','speech'],products:['Products & chemicals','drop'],waste:['Waste, packaging & EPR','recycle'],supply:['Supply chain & reporting','chain']};
@@ -46,21 +46,6 @@ export const THEME_OF={empco:'claims',crd:'claims',tlr:'claims',fr_claims:'claim
 
 export const CHECKED_ON = '25 November 2026';
 
-/** Plain-language sentence for each deadline, keyed by `${lawId}|${dateLabel}`. Show it bold; show the law name muted below. */
-export const DEADLINE_TEXT: Record<string,string> ={
- 'reach|PFHxA, other textiles':'PFHxA limits extend to home and other consumer textiles, leather and furs.',
- 'flr|Applies from':'Selling or exporting products made with forced labour becomes illegal in the EU.',
- 'eu_epr|Schemes running':'Textile EPR schemes must run in every EU country: register and pay fees where you sell.',
- 'eu_epr|Micro-enterprises':'EU textile EPR reaches micro-enterprises: register and pay fees where you sell.',
- 'espr|Yearly disclosure format':'The official format for publishing how many unsold products you discard starts applying.',
- 'espr|Medium companies':'The ban on destroying unsold clothes and shoes reaches medium-sized companies.',
- 'ppwr|Labels':'Harmonised sorting labels on packaging (or 24 months after the implementing acts, if later).',
- 'ppwr|Empty-space limit':'E-commerce parcels: no more than 50% empty space, and packaging must be minimised.',
- 'csddd|Applies from':'Supply chain due diligence duties start.',
- 'fr_uff|Ad and influencer ban':'No advertising or influencer promotion for brands classed as ultra fast fashion.',
- 'eudr|Large and medium operators':'Deforestation due diligence starts for in-scope products (natural-rubber apparel).',
- 'eudr|Micro and small':'Deforestation due diligence starts for micro and small operators.'
-};
 
 export type ResolvedLaw = { id:string; name:string; ref:string; status:'now'|'voluntary'|'coming'|'expected'|'notlaw'; theme:string; icon:string; narrow:boolean;
   why:string; what:string; todo:string[]; dates:[string,string][]; extra:string; flag:string; src:[string,string][]; applies:boolean };
@@ -110,8 +95,8 @@ const LAWS=[
 {id:'reach',ic:'drop',name:'Chemicals in textiles (REACH)',ref:'Regulation (EC) 1907/2006, Annex XVII entries 72 and 79',status:'now',
  when:()=>sellsEU(),why:()=>'Clothing, footwear and textiles placed on the EU market.',
  what:'Limits on harmful chemicals, including PFHxA (a PFAS used for water repellency).',
- todo:['Clothing, footwear and skin-contact textiles must meet entry 72 limits on CMR substances.','From 10 Oct 2026: no PFHxA above the limits in consumer clothing, accessories and footwear.','From 10 Oct 2027: the same PFHxA limits extend to other consumer textiles, leather and furs.','Ask suppliers for restricted-substance declarations and test reports.'],
- dates:[['Entry 72 since','1 Nov 2020'],['PFHxA, clothing and footwear','10 Oct 2026'],['PFHxA, other textiles','10 Oct 2027']],
+ todo:()=>['Clothing, footwear and skin-contact textiles must meet entry 72 limits on CMR substances.','From 10 Oct 2026: no PFHxA above the limits in consumer clothing, accessories and footwear.',...(P('home')?['From 10 Oct 2027: the same PFHxA limits extend to home and other consumer textiles.']:[]),'Ask suppliers for restricted-substance declarations and test reports.'],
+ dates:()=>[['Entry 72 since','1 Nov 2020'],['PFHxA, clothing and footwear','10 Oct 2026'],...(P('home')?[['PFHxA, other textiles','10 Oct 2027']]:[])],
  src:[['REACH consolidated text','https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006R1907-20260101'],['PFHxA regulation 2024/2462','https://eur-lex.europa.eu/eli/reg/2024/2462/oj'],['ECHA restricted list','https://echa.europa.eu/substances-restricted-under-reach']]},
 {id:'ppwr',ic:'hanger',name:'Packaging rules (PPWR)',ref:'Regulation (EU) 2025/40',status:'now',
  when:()=>sellsEU(),why:()=>'You place packaged products on the EU market, including hangers sold with clothes and parcels.',
@@ -124,7 +109,7 @@ const LAWS=[
  why:()=>large()?`Large company: ${EMP[F.emp]} employees, turnover ${TURN[F.turn]}.`:'Medium-sized company: the ban reaches you in 2030.',
  what:'Unsold apparel, clothing accessories and footwear may not be destroyed.',
  todo:['Do not destroy unsold clothes, accessories or shoes unless one of the 10 listed derogations applies.','Before destroying for "no takers", offer goods to 3 social economy organisations or publicly online for 8 weeks.','Keep evidence for any derogation for 5 years.','Large companies: publish yearly how many unsold products you discard, and why (format applies from 2 Mar 2027).'],
- dates:()=>large()?[['Large companies','19 Jul 2026'],['Yearly disclosure format','2 Mar 2027']]:[['Medium companies','19 Jul 2030']],
+ dates:()=>large()?[['Large companies','19 Jul 2026'],['Disclosure format applies','2 Mar 2027']]:[['Medium companies','19 Jul 2030']],
  extra:()=>F.emp<3&&F.turn>=3?'"Large" also means turnover over €50M AND balance sheet over €43M. Check your balance sheet.':'Micro and small companies are exempt.',
  src:[['EUR-Lex text','https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1781'],['Commission news','https://environment.ec.europa.eu/news/new-eu-rules-stop-destruction-unsold-clothes-and-shoes-2026-02-09_en']]},
 {id:'customs',ic:'parcel',name:'Duty and fee on low-value parcels',ref:'Council Reg. (EU) 2026/382 · Delegated Reg. (EU) 2026/2152',status:'now',
@@ -138,10 +123,10 @@ const LAWS=[
 {id:'fr_rep',ic:'recycle',name:'France: textile EPR (Refashion)',ref:'Code de l\'environnement L.541-10-1 11°',status:'now',
  when:()=>m('FR'),why:()=>'You sell clothing, shoes or home linen in France. There is no size threshold.',
  what:'Producers pay for the collection and recycling of the textiles they sell.',
- todo:['Join Refashion and pay eco-contributions, or run a state-approved individual system.','Get your unique identifier (IDU) and show it in your terms of sale and on your website.','Declare quantities placed on the market every year by 31 May.'],
+ todo:['Join Refashion and pay eco-contributions, or run a state-approved individual system.','Get your unique identifier (IDU) and show it in your terms of sale and on your website.','Declare last year\'s quantities to Refashion every year, before the date Refashion sets.'],
  dates:[['Refashion approval runs to','31 Dec 2028']],
  extra:()=>F.base!=='FR'?'Since loi 2026-602, producers not established in France must appoint an authorised representative in France (L.541-10-9-1).':'',
- src:[['Légifrance','https://www.legifrance.gouv.fr/codes/id/LEGISCTA000023268675'],['Ministry page','https://www.ecologie.gouv.fr/politiques-publiques/produits-textiles-tlc']]},
+ src:[['Légifrance','https://www.legifrance.gouv.fr/codes/id/LEGISCTA000023268675'],['Ministry page','https://www.ecologie.gouv.fr/politiques-publiques/produits-textiles-tlc'],['Service-public: yearly declaration','https://entreprendre.service-public.gouv.fr/vosdroits/F37937']]},
 {id:'fr_malus',ic:'coin',name:'France: durability penalty on eco-contributions',ref:'Arrêté du 24 août 2026 (REP TLC specifications)',status:'now',
  when:()=>m('FR')&&P('clothing'),why:()=>'It applies to every clothing producer through Refashion, not only ultra fast fashion.',
  what:'Garments with a low durability score pay a penalty per item.',
@@ -225,7 +210,7 @@ const LAWS=[
  what:'Due diligence on human rights and environment in your supply chain.',
  todo:['Run risk analysis and preventive measures in your own operations and direct suppliers.','Set up a complaints procedure.'],
  dates:[['Threshold 1,000 employees since','1 Jan 2024']],
- flag:'A bill to drop the reporting duty had its first reading on 16 Jan 2026; not yet adopted. BAFA stopped reviewing reports from 1 Oct 2025.',
+ flag:'A bill to drop the reporting duty had its first reading on 16 Jan 2026; not yet adopted. BAFA reportedly stopped reviewing reports from 1 Oct 2025 (reported by IHK, not confirmed on bafa.de). The report is still legally due.',
  src:[['BAFA page','https://www.bafa.de/DE/Lieferketten/Ueberblick/ueberblick_node.html'],['Bundestag bill','https://dserver.bundestag.de/btd/21/024/2102474.pdf']]},
 
 /* ===== coming · confirmed ===== */

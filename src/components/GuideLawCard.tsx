@@ -1,4 +1,4 @@
-import { THEMES, type ResolvedLaw } from "@/data/guide-rules";
+import { GROUPS, THEMES, type ResolvedLaw } from "@/data/guide-rules";
 import { dateYears } from "@/lib/guide";
 import { ClayIcon } from "./GuideShared";
 
@@ -13,7 +13,7 @@ export function GuideLawCard({ law }: { law: ResolvedLaw }) {
   const style = groupStyles[law.status];
   const theme = (THEMES as Record<string, string[]>)[law.theme];
   const firstYear = law.dates.flatMap(([, value]) => dateYears(value))[0];
-  const stamp = law.status === "coming" ? `FROM ${firstYear ?? "DATE TO COME"}` : { now: "REQUIRED NOW", voluntary: "VOLUNTARY", expected: "PLANNED", notlaw: "NOT LAW" }[law.status];
+  const stamp = law.status === "coming" ? `FROM ${firstYear ?? "DATE TO COME"}` : (GROUPS.find(g => g[0] === law.status)?.[4] ?? "");
   return <article className={`min-w-0 rounded-2xl border border-border border-t-4 bg-card p-5 shadow-soft ${style.border}`}>
     <div className="flex flex-wrap items-center gap-2">
       <span className={`rounded-full px-3 py-1.5 text-[10px] font-semibold text-card ${style.stamp}`}>{stamp}</span>

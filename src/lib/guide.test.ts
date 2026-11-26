@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { DEADLINE_TEXT, evaluate } from "@/data/guide-rules";
-import { changeChoice, defaultSearch, nextDeadlines, questions, toAnswers } from "./guide";
+import { GROUPS, evaluate } from "@/data/guide-rules";
+import { evaluateSubmissions } from "@/data/submissions";
+import { changeChoice, defaultSearch, questions, toAnswers } from "./guide";
 
 describe("Sustainability guide answers", () => {
   it("allows several markets and toggles a selected market off", () => {
@@ -34,25 +35,17 @@ describe("Sustainability guide answers", () => {
       "ESPR on EUR-Lex", "Working plan COM(2025)187", "Commission DPP page",
     ]);
   });
-  it("provides the supplied sentence for each upcoming default deadline", () => {
-    const laws = evaluate(toAnswers(defaultSearch));
-    const deadlines = nextDeadlines(laws, Date.UTC(2026, 10, 25));
-    for (const deadline of deadlines) {
-      expect(DEADLINE_TEXT[`${deadline.law.id}|${deadline.label}`]).toBeTruthy();
-    }
-    expect(DEADLINE_TEXT["reach|PFHxA, other textiles"]).toBe("PFHxA limits extend to home and other consumer textiles, leather and furs.");
-  });
 });
 
-describe("Guide future deadlines", () => {
-  const laws = evaluate(toAnswers(defaultSearch));
-  it("uses only the nearest three future now/coming dates, excluding narrow laws and national-law labels", () => {
-    const result = nextDeadlines(laws, Date.UTC(2026, 10, 25));
-    expect(result.map(d => [d.law.id, d.value, d.days])).toEqual([
-      ["reach", "10 Oct 2027", 319], ["flr", "14 Dec 2027", 384], ["eu_epr", "17 Apr 2028", 509],
-    ]);
+describe("What you must submit", () => {
+  const base = { ...defaultSearch, markets: ["FR"], products: ["clothing"], role: "brand_b2c", emp: 2 };
+  const ids = (o: object) => evaluateSubmissions(toAnswers({ ...base, ...o } as typeof defaultSearch)).map(s => s.id);
+  it("France clothing B2C 50-249 shows 3 cards", () => { expect(ids({})).toHaveLength(3); });
+  it("adds 3 Dutch, 4 German, 0 Belgian", () => {
+    expect(ids({ markets: ["FR", "NL"] })).toHaveLength(6);
+    expect(evaluateSubmissions(toAnswers({ ...base, markets: ["FR", "DE"] } as typeof defaultSearch)).filter(s => s.country === "Germany")).toHaveLength(4);
+    expect(evaluateSubmissions(toAnswers({ ...base, markets: ["FR", "BE"] } as typeof defaultSearch)).filter(s => s.country === "Belgium")).toHaveLength(0);
   });
-  it("changes deadlines as today changes", () => {
-    expect(nextDeadlines(laws, Date.UTC(2027, 9, 10))[0]?.law.id).toBe("flr");
-  });
+  it("B2B drops Refashion", () => { expect(ids({ role: "brand_b2b", markets: ["FR", "DE"] })).not.toContain("fr_refashion"); });
+  it("last group is Not adopted", () => { expect(GROUPS[4]?.[1]).toBe("Not adopted"); });
 });

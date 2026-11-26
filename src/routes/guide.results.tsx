@@ -1,15 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { GROUPS, EMPLOYEE_BANDS, TURNOVER_BANDS, DEADLINE_TEXT, evaluate, type ResolvedLaw } from "@/data/guide-rules";
-import { choiceLabel, dateYears, nextDeadlines, toAnswers } from "@/lib/guide";
-import { GuideFooter, GuideHeader, ClayIcon } from "@/components/GuideShared";
+import { GROUPS, EMPLOYEE_BANDS, TURNOVER_BANDS, evaluate, type ResolvedLaw } from "@/data/guide-rules";
+import { choiceLabel, dateYears, toAnswers } from "@/lib/guide";
+import { evaluateSubmissions } from "@/data/submissions";
+import { GuideFooter, GuideHeader } from "@/components/GuideShared";
 import { GuideLawCard, groupStyles } from "@/components/GuideLawCard";
 import { Button } from "@/components/ui/button";
 import { canonical } from "@/lib/seo";
 
 const title = "Your fashion sustainability rules | True to Earth";
-const description = "Your applicable sustainability laws, upcoming deadlines and voluntary actions, based on your business answers.";
+const description = "Your applicable sustainability laws, what you must submit and voluntary actions, based on your business answers.";
 export const Route = createFileRoute("/guide/results")({
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: canonical("/guide/results") }] }),
   component: Results,
@@ -31,10 +32,8 @@ function Timeline({ laws }: { laws: ResolvedLaw[] }) {
 function Results() {
   const search = Route.useSearch(), answers = toAnswers(search);
   const laws = evaluate(answers), applicable = laws.filter(l => l.applies), excluded = laws.filter(l => !l.applies);
-  const [today, setToday] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
-  useEffect(() => { setToday(Date.now()); }, []);
-  const deadlines = today === null ? [] : nextDeadlines(laws, today);
+  const submissions = evaluateSubmissions(answers);
   const groups = GROUPS as [ResolvedLaw["status"], string, string, string, string][];
   return <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 md:py-12">
     <GuideHeader step={2} title="Your rules at a glance" />
@@ -51,7 +50,14 @@ function Results() {
       </Button>)}
     </section>
 
-    {deadlines.length > 0 && <section className="mt-9"><h2 className="font-serif text-[22px]">Your next deadlines</h2><div className="mt-4 grid gap-4 md:grid-cols-3">{deadlines.map(d => <article key={`${d.law.id}-${d.label}`} className="rounded-2xl border border-border bg-card p-5 shadow-soft"><div className="flex items-center gap-3"><ClayIcon name="pebble" className="h-10 w-10" /><h3 className="font-serif text-xl">{d.value}</h3></div><p className="mt-3 text-[13px] font-bold leading-relaxed">{DEADLINE_TEXT[`${d.law.id}|${d.label}`] ?? d.label}</p><p className="mt-1 text-xs text-muted-foreground">{d.law.name.replace(/^France: /, "")}</p><p className="mt-2 text-xs font-medium text-secondary">in {d.days} days</p></article>)}</div></section>}
+    {submissions.length > 0 && <section className="mt-9"><h2 className="font-serif text-[22px]">What you must submit</h2><p className="mt-1 text-[13px] text-muted-foreground">Filings, registrations and reports you have to make yourself. Rule start dates are on each card below.</p><div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">{submissions.map(s => <article key={s.id} className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-3.5 text-[13.5px] leading-relaxed">
+      <div className="flex flex-wrap gap-1.5"><span className="rounded-full bg-[#DB9B43] px-2 py-0.5 text-[10.5px] font-bold uppercase text-primary-foreground">{s.freq}</span><span className="rounded-full bg-muted px-2 py-0.5 text-[10.5px] text-muted-foreground">{s.country}</span></div>
+      <h3 className="font-serif text-base leading-snug">{s.title}</h3>
+      <p>{s.action}</p>
+      <p className="rounded-lg bg-muted px-[9px] py-1.5"><strong>When:</strong> {s.when}</p>
+      {s.only && <p className="text-xs text-muted-foreground">{s.only}</p>}
+      <p className="text-xs">Official source: {s.src.map(([label, url], i) => <span key={url}>{i > 0 && " · "}<a href={url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">{label} ↗</a></span>)}</p>
+    </article>)}</div></section>}
 
     {groups.map(([status, name, detail]) => {
       const list = applicable.filter(l => l.status === status);
