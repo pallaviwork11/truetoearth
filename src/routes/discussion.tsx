@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Heart, SmilePlus, X } from "lucide-react";
+import { SmilePlus, X } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,9 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { anonymousLeaf, communityIcons } from "@/components/community-icons";
 import { BrandGlyph } from "@/components/BrandGlyphs";
 import { canonical } from "@/lib/seo";
-import { browserToken, canPost, commentSchema, extractHandle, forgetEditKey, profileUrl, reactionLabels, reactionTypes, readEditKeys, readLastPost, readVotes, saveEditKey, saveLastPost, saveVotes, toggleVote, validHandle, type ProfileType, type Vote } from "@/lib/community";
+import { browserToken, canPost, commentSchema, extractHandle, forgetEditKey, profileUrl, reactionLabels, reactionTypes, readEditKeys, readLastPost, saveEditKey, saveLastPost, validHandle, type ProfileType, type Reaction as Vote } from "@/lib/community";
+import { reactorId, reactorName, saveReactorName } from "@/lib/named-reactions";
+import { ReactionChip } from "@/components/ReactionChip";
 import clay from "@/assets/discussion-clay.png";
 
 const title = "The Thread: sustainability community | True to Earth";
@@ -25,20 +27,18 @@ export const Route = createFileRoute("/discussion")({
 
 type Comment = {
   id: string; parent_id: string | null; author_name: string | null; body: string; created_at: string;
-  profile_type: string | null; profile_handle: string | null; like_count: number; pinned: boolean; is_creator: boolean; edited_at: string | null; deleted: boolean;
+  profile_type: string | null; profile_handle: string | null; pinned: boolean; is_creator: boolean; edited_at: string | null; deleted: boolean;
 };
-type ReactionCount = { comment_id: string; reaction: string; count: number };
+type ReactionCount = { comment_id: string; reaction: string; reactor_name: string; is_self: boolean; created_at: string };
 type ReplyTarget = { parent: string; name: string; mention: string };
 const KEY = ["community-comments"];
-const SELECT = "id,parent_id,author_name,body,created_at,profile_type,profile_handle,like_count,pinned,is_creator,edited_at,deleted";
+const SELECT = "id,parent_id,author_name,body,created_at,profile_type,profile_handle,pinned,is_creator,edited_at,deleted";
 const communityQuery = {
   queryKey: KEY,
   queryFn: async () => {
-    const [comments, reactions] = await Promise.all([
-      supabase.from("discussion_comments").select(SELECT).order("pinned", { ascending: false }).order("created_at", { ascending: false }).limit(500),
-      supabase.from("discussion_reactions").select("comment_id,reaction,count").gt("count", 0),
-    ]);
+    const comments = await supabase.from("discussion_comments").select(SELECT).order("pinned", { ascending: false }).order("created_at", { ascending: false }).limit(500);
     if (comments.error) throw comments.error;
+    const reactions = await supabase.rpc("list_comment_reactions", { _comment_ids: comments.data.map(c => c.id), _reactor_id: reactorId() });
     if (reactions.error) throw reactions.error;
     return { comments: comments.data as Comment[], reactions: reactions.data as ReactionCount[] };
   },
@@ -51,15 +51,6 @@ function timeAgo(iso: string) {
   if (seconds < 3600) return `${Math.floor(seconds / 60)} min ago`;
   if (seconds < 86400) return `${Math.floor(seconds / 3600)} h ago`;
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-}
-
-function LikeControl({ comment, liked, onToggle }: { comment: Comment; liked: boolean; onToggle: (id: string, v: Vote) => void }) {
-  return <div className="flex flex-col items-center">
-    <Button variant="ghost" size="icon" className={`h-11 w-11 rounded-full ${liked ? "text-secondary" : "text-muted-foreground"}`} aria-label={`Like comment by ${comment.author_name || "Anonymous"}`} aria-pressed={liked} onClick={() => onToggle(comment.id, "like")}>
-      <Heart className={liked ? "fill-current" : ""} />
-    </Button>
-    {comment.like_count > 0 && <span className="-mt-2 text-[11px] text-muted-foreground">{comment.like_count}</span>}
-  </div>;
 }
 
 function ReactionPicker({ mine, onToggle, id }: { mine: Vote[]; onToggle: (id: string, v: Vote) => void; id: string }) {
@@ -128,11 +119,10 @@ function CommentRow({ c, counts, mine, onToggle, onReply, admin, editKey }: { c:
         {admin && <><Button variant="link" className={link} disabled={action.isPending} onClick={() => action.mutate("pin")}>{c.pinned ? "Unpin" : "Pin"}</Button><Button variant="link" className={link} disabled={action.isPending} onClick={() => action.mutate("creator")}>{c.is_creator ? "Remove Creator" : "Creator"}</Button></>}
       </div>
       {!c.deleted && <div className="flex flex-wrap items-center gap-1">
-        {reactionTypes.map(r => { const n = counts.find(x => x.reaction === r)?.count ?? 0; if (n <= 0) return null; const on = mine.includes(r); return <Button variant="ghost" key={r} className={`h-8 gap-1 rounded-full border px-2 text-xs ${on ? "border-primary bg-primary/10" : "border-transparent bg-muted/60"}`} aria-pressed={on} aria-label={`${reactionLabels[r]}: ${n}`} onClick={() => onToggle(c.id, r)}><img src={communityIcons[r]} alt="" className="h-5 w-5 object-contain" />{n}</Button>; })}
+        {reactionTypes.map(r => { const reactors = counts.filter(x => x.reaction === r); return reactors.length ? <ReactionChip key={r} reaction={r} reactors={reactors} onToggle={() => onToggle(c.id, r)} /> : null; })}
         <ReactionPicker id={c.id} mine={mine} onToggle={onToggle} />
       </div>}
     </div>
-    {!c.deleted && <LikeControl comment={c} liked={mine.includes("like")} onToggle={onToggle} />}
   </article>;
 }
 
@@ -155,6 +145,7 @@ function Composer({ target, onCancel, onPosted, inputRef }: { target: ReplyTarge
       const { data: created, error } = await supabase.rpc("create_community_comment", { _token: browserToken(), _body: parsed.data.body, ...(parsed.data.name ? { _name: parsed.data.name } : {}), ...(target ? { _parent: target.parent } : {}), ...(namePresent && type ? { _profile_type: type, _profile_handle: extracted } : {}) });
       if (error) throw new Error(error.message.includes("20 seconds") ? "Please wait 20 seconds between comments." : "Could not post. Please try again.");
       saveLastPost(Date.now());
+      saveReactorName(parsed.data.name);
       const result = created as { id?: string; edit_key?: string } | null;
       if (result?.id && result.edit_key) saveEditKey(result.id, result.edit_key);
     },
@@ -184,13 +175,11 @@ function DiscussionPage() {
   const { data, isLoading, isError } = useQuery(communityQuery);
   const [target, setTarget] = useState<ReplyTarget | null>(null);
   const [openThreads, setOpenThreads] = useState<Set<string>>(new Set());
-  const [votes, setVotes] = useState<Record<string, Vote[]>>({});
   const [keys, setKeys] = useState<Record<string, string>>({});
   const [admin, setAdmin] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const inFlight = useRef(new Set<string>());
   useEffect(() => {
-    setVotes(readVotes());
     setKeys(readEditKeys());
     const check = async () => {
       const { data: session } = await supabase.auth.getSession();
@@ -216,9 +205,10 @@ function DiscussionPage() {
     if (inFlight.current.has(flight)) return;
     inFlight.current.add(flight);
     try {
-      const { error } = await supabase.rpc("toggle_community_reaction", { _id: id, _token: browserToken(), _reaction: vote });
+      const mine = data?.reactions.some(r => r.comment_id === id && r.reaction === vote && r.is_self);
+      const args = { _comment_id: id, _reactor_id: reactorId(), _reaction: vote };
+      const { error } = mine ? await supabase.rpc("remove_reaction", args) : await supabase.rpc("add_reaction", { ...args, _reactor_name: reactorName() });
       if (error) throw error;
-      setVotes(current => { const next = toggleVote(current, id, vote); saveVotes(next); return next; });
       await qc.invalidateQueries({ queryKey: KEY });
     } catch { toast.error("Could not react. Please try again."); } finally { inFlight.current.delete(flight); }
   };
@@ -229,7 +219,7 @@ function DiscussionPage() {
     inputRef.current?.focus({ preventScroll: true });
     inputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
-  const row = (c: Comment) => <CommentRow key={c.id} c={c} counts={(data?.reactions ?? []).filter(r => r.comment_id === c.id)} mine={votes[c.id] ?? []} onToggle={(id, v) => { void toggle(id, v); }} onReply={reply} admin={admin} editKey={keys[c.id]} />;
+  const row = (c: Comment) => <CommentRow key={c.id} c={c} counts={(data?.reactions ?? []).filter(r => r.comment_id === c.id)} mine={reactionTypes.filter(kind => data?.reactions.some(r => r.comment_id === c.id && r.reaction === kind && r.is_self))} onToggle={(id, v) => { void toggle(id, v); }} onReply={reply} admin={admin} editKey={keys[c.id]} />;
   return <div className="mx-auto max-w-3xl px-5 py-10 sm:px-6 md:py-16">
     <header className="flex flex-col-reverse items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0"><div className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">COMMUNITY</div><h1 className="mt-2 font-serif text-4xl leading-tight text-foreground sm:text-5xl">The Thread</h1><p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">An open, kind space to talk about sustainability in fashion, beauty, home and everyday life. Say hi, share a thought, a question or a brand you love.</p></div>

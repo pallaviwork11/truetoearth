@@ -13,3 +13,4 @@
 - [x] Rework Discussion into Common Ground with compact composer, profile links, threaded replies and clay reactions.
 - [x] Enforce admin-only deletion, safe profile handles, browser-scoped reactions and a 20-second posting limit; verified real visitor and admin flows, desktop/mobile, seven tests and successful builds.
 - [ ] Activate reserved admin access for pallaviwork11@gmail.com after they confirm their sign-in email.
+- [x] Replace separate likes with named browser-owned reactions; verified hover, mobile long-press, private IDs, ownership, and toggling across two browsers; 13 tests pass.

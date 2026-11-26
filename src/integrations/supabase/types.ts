@@ -14,6 +14,41 @@ export type Database = {
   }
   public: {
     Tables: {
+      comment_reactions: {
+        Row: {
+          comment_id: string
+          created_at: string
+          id: string
+          reaction: string
+          reactor_id: string
+          reactor_name: string
+        }
+        Insert: {
+          comment_id: string
+          created_at?: string
+          id?: string
+          reaction: string
+          reactor_id: string
+          reactor_name?: string
+        }
+        Update: {
+          comment_id?: string
+          created_at?: string
+          id?: string
+          reaction?: string
+          reactor_id?: string
+          reactor_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comment_reactions_comment_id_fkey"
+            columns: ["comment_id"]
+            isOneToOne: false
+            referencedRelation: "discussion_comments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       community_admin_reservations: {
         Row: {
           email: string
@@ -175,6 +210,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_reaction: {
+        Args: {
+          _comment_id: string
+          _reaction: string
+          _reactor_id: string
+          _reactor_name?: string
+        }
+        Returns: boolean
+      }
       community_can_change: {
         Args: { _id: string; _key: string }
         Returns: boolean
@@ -206,6 +250,16 @@ export type Database = {
         }
         Returns: boolean
       }
+      list_comment_reactions: {
+        Args: { _comment_ids: string[]; _reactor_id: string }
+        Returns: {
+          comment_id: string
+          created_at: string
+          is_self: boolean
+          reaction: string
+          reactor_name: string
+        }[]
+      }
       post_community_comment: {
         Args: {
           _body: string
@@ -216,6 +270,10 @@ export type Database = {
           _token: string
         }
         Returns: string
+      }
+      remove_reaction: {
+        Args: { _comment_id: string; _reaction: string; _reactor_id: string }
+        Returns: boolean
       }
       toggle_community_reaction: {
         Args: { _id: string; _reaction: string; _token: string }

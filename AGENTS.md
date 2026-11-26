@@ -15,4 +15,5 @@
 - Guide deadline cards only interpret complete day-month-year dates, while timelines preserve all supplied year-bearing text; this avoids inventing exact deadlines for fiscal years, plans or estimates.
 - Community comments are public with one reply level; browser-token RPCs validate posts and serialize cooldown/reaction changes, while protected roles and RLS restrict deletion and creator/pinned markings to admins.
 - Community social profiles store validated handles, never arbitrary URLs; links are constructed from approved platform origins to prevent unsafe destinations.
+- Named reactions use a private browser UUID capability through RPCs; public reads return names and self flags, never reactor IDs, so visitors cannot copy another browser's removal capability. Compatibility triggers preserve older published count-based reactions until publication.
 - Community admin reservations activate only on confirmed email ownership through an Auth lifecycle trigger; role rows remain private and visitors cannot self-assign access.
