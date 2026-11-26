@@ -1,6 +1,9 @@
 import { z } from "zod";
 
-export const reactionTypes = ["heart", "seedling", "clap", "laugh", "bulb", "hug"] as const;
+export const reactionTypes = ["heart", "pinkheart", "seedling", "clap", "laugh", "bulb", "hug", "dog", "cat"] as const;
+export const reactionLabels: Record<Reaction, string> = { heart: "Heart", pinkheart: "Pink heart", seedling: "Seedling", clap: "Clapping hands", laugh: "Laugh", bulb: "Light bulb", hug: "Hug", dog: "Dog", cat: "Cat" };
+/** The separate like button, tracked alongside reactions. */
+export type Vote = Reaction | "like";
 export type Reaction = typeof reactionTypes[number];
 export type ProfileType = "instagram" | "linkedin";
 export const COMMENT_LIMIT = 1000;
@@ -52,19 +55,49 @@ export function browserToken() {
   return fallbackToken;
 }
 
-export function readVotes(): Record<string, Reaction> {
+const isVote = (v: unknown): v is Vote => v === "like" || reactionTypes.some(r => r === v);
+
+/** Each browser may add several different reactions to a comment, but only one of each kind. */
+export function toggleVote(votes: Record<string, Vote[]>, id: string, vote: Vote): Record<string, Vote[]> {
+  const current = votes[id] ?? [];
+  const next = current.includes(vote) ? current.filter(v => v !== vote) : [...current, vote];
+  const result = { ...votes };
+  if (next.length) result[id] = next; else delete result[id];
+  return result;
+}
+
+export function readVotes(): Record<string, Vote[]> {
   try {
-    const result: Record<string, Reaction> = {};
+    const result: Record<string, Vote[]> = {};
     const raw: unknown = JSON.parse(localStorage.getItem(VOTES_KEY) ?? "{}");
     if (raw && typeof raw === "object") {
-      for (const [key, value] of Object.entries(raw)) if (reactionTypes.some(r => r === value)) result[key] = value as Reaction;
+      for (const [key, value] of Object.entries(raw)) {
+        const list = (Array.isArray(value) ? value : [value]).map(v => v === "heart" && !Array.isArray(value) ? "like" : v).filter(isVote);
+        if (list.length) result[key] = [...new Set(list)];
+      }
     }
     return result;
   } catch { return {}; }
 }
 
-export function saveVotes(votes: Record<string, Reaction>) {
+export function saveVotes(votes: Record<string, Vote[]>) {
   try { localStorage.setItem(VOTES_KEY, JSON.stringify(votes)); } catch { /* Server deduplication still applies. */ }
+}
+
+const KEYS_KEY = "tte-community-edit-keys";
+export function readEditKeys(): Record<string, string> {
+  try {
+    const raw: unknown = JSON.parse(localStorage.getItem(KEYS_KEY) ?? "{}");
+    const result: Record<string, string> = {};
+    if (raw && typeof raw === "object") for (const [k, v] of Object.entries(raw)) if (typeof v === "string" && /^[a-f0-9]{64}$/.test(v)) result[k] = v;
+    return result;
+  } catch { return {}; }
+}
+export function saveEditKey(id: string, key: string) {
+  try { localStorage.setItem(KEYS_KEY, JSON.stringify({ ...readEditKeys(), [id]: key })); } catch { /* Without storage, editing is unavailable after reload. */ }
+}
+export function forgetEditKey(id: string) {
+  try { const keys = readEditKeys(); delete keys[id]; localStorage.setItem(KEYS_KEY, JSON.stringify(keys)); } catch { /* Optional storage. */ }
 }
 export function canPost(lastPost: number, now: number) { return now - lastPost >= POST_INTERVAL; }
 export function readLastPost() {

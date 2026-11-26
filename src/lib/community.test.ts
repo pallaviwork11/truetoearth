@@ -33,3 +33,14 @@ describe("Community rules", () => {
     expect(profileUrl("instagram","javascript:alert(1)")).toBeNull();
   });
 });
+describe("Community reactions", () => {
+  it("lets one browser add heart, dog and cat, and removes dog on a second click", async () => {
+    const { toggleVote } = await import("./community");
+    let v = toggleVote({}, "c1", "heart");
+    v = toggleVote(v, "c1", "dog");
+    v = toggleVote(v, "c1", "cat");
+    expect(v["c1"]).toEqual(["heart", "dog", "cat"]);
+    v = toggleVote(v, "c1", "dog");
+    expect(v["c1"]).toEqual(["heart", "cat"]);
+  });
+});

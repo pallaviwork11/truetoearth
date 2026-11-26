@@ -47,6 +47,9 @@ export type Database = {
           body: string
           created_at: string
           delete_token_hash: string | null
+          deleted: boolean
+          edit_key_hash: string | null
+          edited_at: string | null
           id: string
           is_creator: boolean
           like_count: number
@@ -60,6 +63,9 @@ export type Database = {
           body: string
           created_at?: string
           delete_token_hash?: string | null
+          deleted?: boolean
+          edit_key_hash?: string | null
+          edited_at?: string | null
           id?: string
           is_creator?: boolean
           like_count?: number
@@ -73,6 +79,9 @@ export type Database = {
           body?: string
           created_at?: string
           delete_token_hash?: string | null
+          deleted?: boolean
+          edit_key_hash?: string | null
+          edited_at?: string | null
           id?: string
           is_creator?: boolean
           like_count?: number
@@ -166,8 +175,28 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      community_can_change: {
+        Args: { _id: string; _key: string }
+        Returns: boolean
+      }
+      create_community_comment: {
+        Args: {
+          _body: string
+          _name?: string
+          _parent?: string
+          _profile_handle?: string
+          _profile_type?: string
+          _token: string
+        }
+        Returns: Json
+      }
+      delete_comment: { Args: { _id: string; _key: string }; Returns: boolean }
       delete_discussion_comment: {
         Args: { _id: string; _token: string }
+        Returns: boolean
+      }
+      edit_comment: {
+        Args: { _id: string; _key: string; _new_text: string }
         Returns: boolean
       }
       has_role: {
