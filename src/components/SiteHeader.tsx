@@ -87,6 +87,13 @@ export function SiteHeader() {
               )}
             </div>
           </div>
+          <Link
+            to="/discussion"
+            className="text-foreground/80 transition-colors hover:text-primary"
+            activeProps={{ className: "text-primary font-medium" }}
+          >
+            Discussion
+          </Link>
         </nav>
 
         {/* Mobile trigger */}
@@ -149,6 +156,7 @@ export function SiteHeader() {
             <Link to="/analytics" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">1. Fashion analytics</Link>
             <Link to="/simulator" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">2. Footprint simulator</Link>
             <Link to="/guide" search={guideDefaults} onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">3. Sustainability guide</Link>
+            <Link to="/discussion" onClick={() => setMobileOpen(false)} className="mt-3 min-h-[44px] border-t border-border/60 py-3 text-foreground/80">Discussion</Link>
           </nav>
         </div>
       )}
