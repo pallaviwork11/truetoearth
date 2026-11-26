@@ -20,7 +20,7 @@ function Timeline({ laws }: { laws: ResolvedLaw[] }) {
     <div className="relative grid grid-cols-2 gap-4 lg:grid-cols-4">
       <div className="absolute inset-x-8 top-6 hidden border-t-2 border-dotted border-border lg:block" aria-hidden="true" />
       {[2027, 2028, 2029, 2030].map(year => <div key={year} className="relative min-w-0">
-        <div className="relative mb-3 flex h-14 items-center justify-center"><ClayIcon name="pebble" className="absolute h-14 w-24 opacity-40" /><span className="relative font-serif text-xl">{year}</span></div>
+        <div className="relative mb-3 flex h-14 items-center justify-center"><img src="/guide/stone.png" alt="" aria-hidden="true" className="absolute h-14 w-[120px] max-w-full object-fill" /><span className="relative font-serif text-xl">{year}</span></div>
         <div className="space-y-2">{laws.filter(l => l.status === "now" || l.status === "coming" || l.status === "expected").flatMap(l => l.dates.filter(([, value]) => dateYears(value).includes(year)).map(([label, value], i) => <p key={`${l.id}-${i}`} className={`rounded-lg border bg-card p-3 text-xs leading-relaxed ${l.status === "expected" ? "border-dashed border-guide-expected text-muted-foreground" : "border-border"}`}>{l.name} / {label}: {value}</p>))}</div>
       </div>)}
     </div>
