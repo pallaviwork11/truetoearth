@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Footprints, BarChart3, BookOpen, SlidersHorizontal, Sparkles, Shirt, ShoppingBag, Apple } from "lucide-react";
 
 import heroImage from "../assets/hero-handmade-clay.webp.asset.json";
-import brandsImage from "../assets/clay-brands.jpg";
+import brandsImage from "../assets/clay-brands-refined.webp.asset.json";
 import { SITE_NAME, SITE_URL, canonical } from "../lib/seo";
 
 const HOME_TITLE = "True to Earth — Sustainable brands, matched to your values";
@@ -256,7 +256,7 @@ function ForBrands() {
         </div>
         <div className="shadow-soft overflow-hidden rounded-2xl bg-muted">
           <img
-            src={brandsImage}
+            src={brandsImage.url}
             alt="Handmade clay still life of a small bar chart, a folded garment and a leaf on a warm cream backdrop"
             width={1280}
             height={1024}
