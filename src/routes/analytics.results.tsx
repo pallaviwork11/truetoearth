@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { canonical } from "../lib/seo";
-import image from "../assets/clay-brands.jpg";
+import imageAsset from "../assets/clay-brands-refined.webp.asset.json";
+const image = imageAsset.url;
 import { RawMaterialSimulator } from "../components/RawMaterialSimulator";
 import { CreditLine, DataSourceNote } from "../components/DataSourceNote";
 import {

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import image from "../assets/clay-brands.jpg";
+import imageAsset from "../assets/clay-brands-refined.webp.asset.json";
+const image = imageAsset.url;
 
 import { REPORT_URL, linkCls } from "./DataSourceNote";
 
