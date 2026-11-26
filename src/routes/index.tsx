@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Footprints, BarChart3, BookOpen, SlidersHorizontal, Sparkles, Shirt, ShoppingBag, Apple } from "lucide-react";
 
-import heroImage from "../assets/hero-fashion-clay.webp.asset.json";
+import heroImage from "../assets/hero-handmade-clay.webp.asset.json";
 import brandsImage from "../assets/clay-brands.jpg";
 import { SITE_NAME, SITE_URL, canonical } from "../lib/seo";
 
@@ -92,7 +92,7 @@ function Hero() {
         <div className="shadow-soft overflow-hidden rounded-2xl bg-muted">
           <img
             src={heroImage.url}
-            alt="A smooth handmade clay still life of a folded terracotta t-shirt, blush and sage tote, brown hanger, cream sneaker and leafy potted plant"
+            alt="Handmade modelling clay still life of a cream and ochre bottle, colour-block tote, blush soap on an ochre dish, lidded jar, sage plant, folded terracotta towel and toothbrush"
             width={1280}
             height={1024}
             className="h-full w-full object-cover"
