@@ -13,6 +13,7 @@ import { browserToken, canPost, commentSchema, extractHandle, forgetEditKey, pro
 import { markOwnReactions, readOwnReactions, reactorId, reactorName, saveOwnReaction, saveReactorName, type OwnReaction } from "@/lib/named-reactions";
 import { ReactionChip } from "@/components/ReactionChip";
 import clay from "@/assets/discussion-clay.png";
+import { deletedThreadIds } from "@/lib/community-deletion";
 
 const title = "The Thread: Community | True to Earth";
 const description = "An open, kind space to talk about sustainability in fashion, beauty, home and everyday life. Say hi, share a thought, a question or a brand you love.";
@@ -67,10 +68,11 @@ function Avatar({ name }: { name: string | null }) {
   return <span aria-hidden className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-serif text-sm ${name ? "bg-accent text-foreground" : "bg-muted text-muted-foreground"}`}>{name ? name.charAt(0).toUpperCase() : <img src={anonymousLeaf} alt="" className="h-6 w-6 object-contain" />}</span>;
 }
 
-function CommentRow({ c, counts, mine, onToggle, onReply, admin, editKey }: { c: Comment; counts: ReactionCount[]; mine: Vote[]; onToggle: (id: string, v: Vote) => void; onReply: (c: Comment) => void; admin: boolean; editKey: string | undefined }) {
+function CommentRow({ c, counts, mine, onToggle, onReply, onDeleted, replyCount, admin, editKey }: { c: Comment; counts: ReactionCount[]; mine: Vote[]; onToggle: (id: string, v: Vote) => void; onReply: (c: Comment) => void; onDeleted: (id: string) => void; replyCount: number; admin: boolean; editKey: string | undefined }) {
   const qc = useQueryClient();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(c.body);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const name = c.author_name || "Anonymous";
   const type = c.profile_type === "instagram" || c.profile_type === "linkedin" ? c.profile_type : null;
   const href = type && c.profile_handle && c.author_name ? profileUrl(type, c.profile_handle) : null;
@@ -85,23 +87,24 @@ function CommentRow({ c, counts, mine, onToggle, onReply, admin, editKey }: { c:
         return;
       }
       if (kind === "delete") {
-        const { error } = await supabase.rpc("delete_comment", { _id: c.id, _key: editKey ?? "" });
-        if (error) throw new Error("Could not delete this comment.");
+        const { data: removed, error } = await supabase.rpc("delete_comment", { _id: c.id, _key: editKey ?? "" });
+        if (error || !removed) throw new Error("Could not delete this comment.");
         forgetEditKey(c.id);
         return;
       }
       const result = await supabase.from("discussion_comments").update(kind === "pin" ? { pinned: !c.pinned } : { is_creator: !c.is_creator }).eq("id", c.id).select("id");
       if (result.error || !result.data?.length) throw new Error("This action requires admin access.");
     },
-    onSuccess: (_d, kind) => { if (kind === "edit") setEditing(false); void qc.invalidateQueries({ queryKey: KEY }); },
+    onSuccess: (_d, kind) => { if (kind === "edit") setEditing(false); if (kind === "delete") onDeleted(c.id); void qc.invalidateQueries({ queryKey: KEY }); },
     onError: (e: Error) => toast.error(e.message),
   });
   const link = "h-9 px-0 text-xs text-muted-foreground";
+  if (c.deleted) return null;
   return <article className="flex min-w-0 items-start gap-3 py-3" aria-label={`Comment by ${name}`}>
     <span className="mt-1"><Avatar name={c.deleted ? null : c.author_name} /></span>
     <div className="min-w-0 flex-1">
       {c.pinned && <div className="mb-1 text-xs text-muted-foreground">Pinned</div>}
-      {c.deleted ? <p className="text-[15px] italic leading-relaxed text-muted-foreground">Comment deleted</p> : editing ? <form className="flex flex-col gap-2" onSubmit={e => { e.preventDefault(); action.mutate("edit"); }}>
+      {editing ? <form className="flex flex-col gap-2" onSubmit={e => { e.preventDefault(); action.mutate("edit"); }}>
         <input value={draft} onChange={e => setDraft(e.target.value)} maxLength={1000} autoFocus aria-label="Edit comment" className="min-h-11 w-full rounded-full border border-border bg-card px-4 text-base outline-none focus:ring-1 focus:ring-primary" />
         <div className="flex gap-2"><Button type="submit" size="sm" className="min-h-9 rounded-full" disabled={action.isPending}>Save</Button><Button type="button" variant="ghost" size="sm" className="min-h-9 rounded-full" onClick={() => { setEditing(false); setDraft(c.body); }}>Cancel</Button></div>
       </form> : <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed [overflow-wrap:anywhere]">
@@ -115,9 +118,14 @@ function CommentRow({ c, counts, mine, onToggle, onReply, admin, editKey }: { c:
         {c.edited_at && !c.deleted && <span>· edited</span>}
         {!c.deleted && <><span>·</span><Button variant="link" className={link} onClick={() => onReply(c)}>Reply</Button></>}
         {canChange && !editing && <Button variant="link" className={link} onClick={() => { setDraft(c.body); setEditing(true); }}>Edit</Button>}
-        {canChange && <Button variant="link" className="h-9 px-0 text-xs text-destructive" disabled={action.isPending} onClick={() => { if (confirm("Delete this comment?")) action.mutate("delete"); }}>Delete</Button>}
+        {canChange && !confirmDelete && <Button variant="link" className="h-9 px-0 text-xs text-destructive" disabled={action.isPending} onClick={() => setConfirmDelete(true)}>Delete</Button>}
         {admin && <><Button variant="link" className={link} disabled={action.isPending} onClick={() => action.mutate("pin")}>{c.pinned ? "Unpin" : "Pin"}</Button><Button variant="link" className={link} disabled={action.isPending} onClick={() => action.mutate("creator")}>{c.is_creator ? "Remove Creator" : "Creator"}</Button></>}
       </div>
+      {confirmDelete && <div className="my-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs" role="group" aria-label="Confirm deletion">
+        <span>Delete this comment?{replyCount > 0 && <span className="ml-1 text-muted-foreground">This also deletes {replyCount} {replyCount === 1 ? "reply" : "replies"}.</span>}</span>
+        <Button variant="link" className="min-h-11 px-0 text-xs text-destructive" disabled={action.isPending} onClick={() => action.mutate("delete")}>{action.isPending ? "Deleting…" : "Delete"}</Button>
+        <Button variant="link" className="min-h-11 px-0 text-xs text-muted-foreground" disabled={action.isPending} onClick={() => setConfirmDelete(false)}>Cancel</Button>
+      </div>}
       {!c.deleted && <div className="flex flex-wrap items-center gap-1">
         {reactionTypes.map(r => { const reactors = counts.filter(x => x.reaction === r); return reactors.length ? <ReactionChip key={r} reaction={r} reactors={reactors} onToggle={() => onToggle(c.id, r)} /> : null; })}
         <ReactionPicker id={c.id} mine={mine} onToggle={onToggle} />
@@ -198,6 +206,7 @@ function DiscussionPage() {
     const byParent = new Map<string, Comment[]>();
     const top: Comment[] = [];
     for (const c of data?.comments ?? []) {
+      if (c.deleted) continue;
       if (c.parent_id) byParent.set(c.parent_id, [c, ...(byParent.get(c.parent_id) ?? [])]);
       else top.push(c);
     }
@@ -229,7 +238,19 @@ function DiscussionPage() {
     inputRef.current?.focus({ preventScroll: true });
     inputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
-  const row = (c: Comment) => <CommentRow key={c.id} c={c} counts={reactions.filter(r => r.comment_id === c.id)} mine={reactionTypes.filter(kind => reactions.some(r => r.comment_id === c.id && r.reaction === kind && r.is_self))} onToggle={(id, v) => { void toggle(id, v); }} onReply={reply} admin={admin} editKey={keys[c.id]} />;
+  const onDeleted = (id: string) => {
+    const ids = deletedThreadIds(data?.comments ?? [], id);
+    for (const removed of ids) forgetEditKey(removed);
+    setKeys(readEditKeys());
+    setOpenThreads(current => new Set([...current].filter(key => !ids.has(key))));
+    setTarget(current => current && ids.has(current.parent) ? null : current);
+    void qc.cancelQueries({ queryKey: KEY });
+    qc.setQueryData<Awaited<ReturnType<typeof communityQuery.queryFn>>>(KEY, current => current ? {
+      comments: current.comments.filter(c => !ids.has(c.id)),
+      reactions: current.reactions.filter(r => !ids.has(r.comment_id)),
+    } : current);
+  };
+  const row = (c: Comment) => <CommentRow key={c.id} c={c} counts={reactions.filter(r => r.comment_id === c.id)} mine={reactionTypes.filter(kind => reactions.some(r => r.comment_id === c.id && r.reaction === kind && r.is_self))} onToggle={(id, v) => { void toggle(id, v); }} onReply={reply} onDeleted={onDeleted} replyCount={deletedThreadIds(data?.comments ?? [], c.id).size - 1} admin={admin} editKey={keys[c.id]} />;
   return <div className="mx-auto max-w-3xl px-5 py-10 sm:px-6 md:py-16">
     <header className="flex flex-col-reverse items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0"><div className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">COMMUNITY</div><h1 className="mt-2 font-serif text-4xl leading-tight text-foreground sm:text-5xl">The Thread</h1><p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">An open, kind space to talk about sustainability in fashion, beauty, home and everyday life. Say hi, share a thought, a question or a brand you love.</p></div>

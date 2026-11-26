@@ -16,3 +16,4 @@
 - [x] Replace separate likes with named browser-owned reactions; verified hover, mobile long-press, private IDs, ownership, and toggling across two browsers; 13 tests pass.
 - [x] Keep reaction names public through a safe RPC, hash browser keys, track “You” locally, and verify private-window ownership; 17 tests and two signed-out browser flows passed.
 - [x] Move Community to /community, preserve old query-string links, update navigation and discovery, and verify admin email return destination; 20 tests and desktop/mobile checks passed.
+- [ ] Permanently delete comments with replies/reactions, add inline confirmation, update counts immediately, and remove existing deleted placeholders.

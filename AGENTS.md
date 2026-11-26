@@ -18,3 +18,4 @@
 - Named reactions hash browser UUID capabilities server-side; public RPC reads expose only comment, reaction, name and timestamp, while local timestamp records mark “You”; deprecated count-based writes are disabled to prevent ownership bypass.
 - Community admin reservations activate only on confirmed email ownership through an Auth lifecycle trigger; role rows remain private and visitors cannot self-assign access.
 - Community has one public content route at /community; /discussion permanently redirects with its raw query string, and admin email callbacks use the canonical route to preserve old links without duplicate content.
+- Community deletion physically removes authorized comments through the existing cascade foreign keys; inline confirmation precedes deletion and local query-cache pruning updates thread counts without waiting for refetch.
