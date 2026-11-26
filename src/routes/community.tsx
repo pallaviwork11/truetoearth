@@ -14,6 +14,7 @@ import { markOwnReactions, readOwnReactions, reactorId, reactorName, saveOwnReac
 import { ReactionChip } from "@/components/ReactionChip";
 import clay from "@/assets/discussion-clay.png";
 import { deletedThreadIds } from "@/lib/community-deletion";
+import { useAdminSession } from "@/components/AdminSession";
 
 const title = "The Thread: Community | True to Earth";
 const description = "An open, kind space to talk about sustainability in fashion, beauty, home and everyday life. Say hi, share a thought, a question or a brand you love.";
@@ -100,7 +101,7 @@ function CommentRow({ c, counts, mine, onToggle, onReply, onDeleted, replyCount,
   });
   const link = "h-9 px-0 text-xs text-muted-foreground";
   if (c.deleted) return null;
-  return <article className="flex min-w-0 items-start gap-3 py-3" aria-label={`Comment by ${name}`}>
+  return <article id={`comment-${c.id}`} className="flex min-w-0 scroll-mt-24 items-start gap-3 py-3" aria-label={`Comment by ${name}`}>
     <span className="mt-1"><Avatar name={c.deleted ? null : c.author_name} /></span>
     <div className="min-w-0 flex-1">
       {c.pinned && <div className="mb-1 text-xs text-muted-foreground">Pinned</div>}
@@ -184,7 +185,7 @@ function DiscussionPage() {
   const [target, setTarget] = useState<ReplyTarget | null>(null);
   const [openThreads, setOpenThreads] = useState<Set<string>>(new Set());
   const [keys, setKeys] = useState<Record<string, string>>({});
-  const [admin, setAdmin] = useState(false);
+  const admin = useAdminSession();
   const [own, setOwn] = useState<OwnReaction[]>([]);
   const reactions = useMemo(() => markOwnReactions(data?.reactions ?? [], own), [data?.reactions, own]);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -192,16 +193,19 @@ function DiscussionPage() {
   useEffect(() => {
     setKeys(readEditKeys());
     setOwn(readOwnReactions());
-    const check = async () => {
-      const { data: session } = await supabase.auth.getSession();
-      if (!session.session) { setAdmin(false); return; }
-      const { data: allowed } = await supabase.rpc("has_role", { _user_id: session.session.user.id, _role: "admin" });
-      setAdmin(allowed === true);
-    };
-    void check();
-    const { data: subscription } = supabase.auth.onAuthStateChange(() => { setTimeout(() => { void check(); }, 0); });
-    return () => subscription.subscription.unsubscribe();
   }, []);
+  useEffect(() => {
+    const followAnchor = () => {
+      const id = window.location.hash.slice(1);
+      if (!id.startsWith("comment-")) return;
+      const comment = data?.comments.find(c => `comment-${c.id}` === id);
+      if (comment?.parent_id) setOpenThreads(current => new Set(current).add(comment.parent_id ?? ""));
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "center" }));
+    };
+    followAnchor();
+    window.addEventListener("hashchange", followAnchor);
+    return () => window.removeEventListener("hashchange", followAnchor);
+  }, [data?.comments]);
   const { top, byParent } = useMemo(() => {
     const byParent = new Map<string, Comment[]>();
     const top: Comment[] = [];

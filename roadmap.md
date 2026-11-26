@@ -17,3 +17,6 @@
 - [x] Keep reaction names public through a safe RPC, hash browser keys, track “You” locally, and verify private-window ownership; 17 tests and two signed-out browser flows passed.
 - [x] Move Community to /community, preserve old query-string links, update navigation and discovery, and verify admin email return destination; 20 tests and desktop/mobile checks passed.
 - [x] Permanently delete comments with replies/reactions, add inline confirmation, update counts immediately, and remove existing deleted placeholders; sender and temporary-admin flows verified, 19 tests passed.
+- [ ] Restrict sign-in to the existing admin account and show a shared admin pill with sign-out.
+- [ ] Add comment anchors and private server-side comment notification delivery, with deduplication and burst summaries.
+- [ ] Verify admin/visitor states, denied-email sign-in, and notification delivery.

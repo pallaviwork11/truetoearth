@@ -14,6 +14,21 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_users: {
+        Row: {
+          email: string
+          user_id: string
+        }
+        Insert: {
+          email: string
+          user_id: string
+        }
+        Update: {
+          email?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       comment_reactions: {
         Row: {
           comment_id: string
