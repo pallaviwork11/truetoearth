@@ -1,0 +1,1 @@
+GRANT EXECUTE ON FUNCTION public.post_community_comment(text,text,text,uuid,text,text) TO anon,authenticated;
