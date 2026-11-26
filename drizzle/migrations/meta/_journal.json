@@ -50,6 +50,13 @@
       "when": 1795696497379,
       "tag": "0006_named_comment_reactions",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795696815868,
+      "tag": "0007_restrict_public_reaction_totals",
+      "breakpoints": true
     }
   ]
 }
