@@ -15,3 +15,4 @@
 - Guide deadline cards only interpret complete day-month-year dates, while timelines preserve all supplied year-bearing text; this avoids inventing exact deadlines for fiscal years, plans or estimates.
 - Community comments are public with one reply level; browser-token RPCs validate posts and serialize cooldown/reaction changes, while protected roles and RLS restrict deletion and creator/pinned markings to admins.
 - Community social profiles store validated handles, never arbitrary URLs; links are constructed from approved platform origins to prevent unsafe destinations.
+- Community admin reservations activate only on confirmed email ownership through an Auth lifecycle trigger; role rows remain private and visitors cannot self-assign access.
