@@ -45,7 +45,7 @@ function Results() {
 
     <section className="mt-8 grid auto-rows-fr grid-cols-2 gap-3 lg:grid-cols-5" aria-label="Rules by status">
       {groups.map(([status, name]) => <Button key={status} variant="ghost" onClick={() => document.getElementById(`rules-${status}`)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" })} className="h-full min-w-0 flex-col gap-2 whitespace-normal rounded-2xl border border-border bg-card p-4 shadow-soft transition-transform hover:-translate-y-1 hover:bg-card hover:shadow-lift">
-        <img src={`/guide/pot-${status}.png`} alt="" aria-hidden="true" className="h-20 w-20 shrink-0 object-contain" />
+        <img src={`/guide/pot-${status}.png`} alt="" aria-hidden="true" className="h-22 w-22 shrink-0 object-contain" />
         <span className="font-serif text-3xl">{applicable.filter(l => l.status === status).length}</span>
         <span className="min-h-10 text-center text-sm">{name}</span>
       </Button>)}
