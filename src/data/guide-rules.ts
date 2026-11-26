@@ -25,8 +25,9 @@ export const QUESTIONS=[
  {k:'products',t:'What do you sell?',s:'Pick all that apply',o:[['clothing','Clothing'],['footwear','Footwear'],['home','Home textiles'],['accessories','Accessories (bags, belts, hats)']]},
  {k:'emp',t:'Employees (whole group)',single:true,o:[[0,'Under 10'],[1,'10 to 49'],[2,'50 to 249'],[3,'250 to 499'],[4,'500 to 1,000'],[5,'1,001 to 5,000'],[6,'Over 5,000']]},
  {k:'turn',t:'Annual net turnover',single:true,o:[[0,'Up to €2M'],[1,'€2M to €10M'],[2,'€10M to €50M'],[3,'€50M to €450M'],[4,'€450M to €1.5bn'],[5,'Over €1.5bn']]},
- {k:'units',t:'Items sold in France per year',s:'Only matters if you sell in France',single:true,o:[['lt','Under 10,000'],['ge','10,000 or more']]},
- {k:'flags',t:'How you work',s:'Pick all that apply',o:[['online','I sell online'],['ship','I ship parcels from outside the EU to EU shoppers'],['score','I display an environmental score'],['uff','Many new styles a year, little repair offer']]}
+ {k:'units',t:'Items you sell in France per year',showIf:'FR',single:true,o:[['lt','Under 10,000'],['ge','10,000 or more']]},
+ {k:'flags',t:'How you sell',s:'Pick all that apply',o:[['online','I sell online'],['ship','I ship parcels from outside the EU to EU shoppers']]},
+ {k:'flags',t:'In France, does any of this apply?',s:'Pick any that apply, or leave empty.',showIf:'FR',o:[['score','I show an environmental score on my products'],['uff','My brand may count as ultra fast fashion']],notes:['Environmental score: for example France\'s official "coût environnemental", or any other eco score you show to shoppers.','Ultra fast fashion: launching very many new styles with little or no repair offer. The official definition is not published yet.']}
 ];
 
 export const GROUPS=[
