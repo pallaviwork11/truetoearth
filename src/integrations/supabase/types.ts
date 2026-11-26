@@ -19,6 +19,7 @@ export type Database = {
           author_name: string | null
           body: string
           created_at: string
+          delete_token_hash: string | null
           id: string
           parent_id: string | null
         }
@@ -26,6 +27,7 @@ export type Database = {
           author_name?: string | null
           body: string
           created_at?: string
+          delete_token_hash?: string | null
           id?: string
           parent_id?: string | null
         }
@@ -33,6 +35,7 @@ export type Database = {
           author_name?: string | null
           body?: string
           created_at?: string
+          delete_token_hash?: string | null
           id?: string
           parent_id?: string | null
         }
@@ -51,7 +54,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      delete_discussion_comment: {
+        Args: { _id: string; _token: string }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never

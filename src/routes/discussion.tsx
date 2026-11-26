@@ -34,6 +34,36 @@ const schema = z.object({
 });
 
 const KEY = ["discussion"];
+const TOKENS = "tte-discussion-tokens";
+function getTokens(): Record<string, string> {
+  try { return JSON.parse(localStorage.getItem(TOKENS) || "{}"); } catch { return {}; }
+}
+async function sha256Hex(t: string) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+function DeleteButton({ id }: { id: string }) {
+  const qc = useQueryClient();
+  const token = typeof window === "undefined" ? undefined : getTokens()[id];
+  const m = useMutation({
+    mutationFn: async () => {
+      const { data, error } = await supabase.rpc("delete_discussion_comment", { _id: id, _token: token! });
+      if (error || !data) throw new Error("Could not delete. Please try again.");
+      const t = getTokens(); delete t[id]; localStorage.setItem(TOKENS, JSON.stringify(t));
+    },
+    onSuccess: () => { toast.success("Deleted"); qc.invalidateQueries({ queryKey: KEY }); },
+    onError: (e: Error) => toast.error(e.message),
+  });
+  if (!token) return null;
+  return (
+    <button type="button" disabled={m.isPending}
+      onClick={() => { if (confirm("Delete this message? Replies under it will be removed too.")) m.mutate(); }}
+      className="ml-4 min-h-9 text-sm font-medium text-muted-foreground hover:text-destructive">
+      {m.isPending ? "Deleting…" : "Delete"}
+    </button>
+  );
+}
 
 function timeAgo(iso: string) {
   const s = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -52,12 +82,15 @@ function Composer({ parentId, onDone, compact, initialBody = "" }: { parentId?: 
     mutationFn: async () => {
       const parsed = schema.safeParse({ author_name: anon ? "" : name, body });
       if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Check your comment");
-      const { error } = await supabase.from("discussion_comments").insert({
+      const token = Array.from(crypto.getRandomValues(new Uint8Array(32))).map((x) => x.toString(16).padStart(2, "0")).join("");
+      const { data, error } = await supabase.from("discussion_comments").insert({
         body: parsed.data.body,
         author_name: parsed.data.author_name || null,
         parent_id: parentId ?? null,
-      });
-      if (error) throw new Error("Could not post. Please try again.");
+        delete_token_hash: await sha256Hex(token),
+      }).select("id").single();
+      if (error || !data) throw new Error("Could not post. Please try again.");
+      const t = getTokens(); t[data.id] = token; localStorage.setItem(TOKENS, JSON.stringify(t));
     },
     onSuccess: () => {
       setBody("");
@@ -119,6 +152,7 @@ function CommentItem({ c, replies }: { c: Comment; replies: Comment[] }) {
       <button type="button" onClick={() => (replying ? setReplying(false) : startReply())} className="mt-2 min-h-9 text-sm font-medium text-primary hover:underline">
         {replying ? "Cancel" : "Reply"}
       </button>
+      <DeleteButton id={c.id} />
       {replies.length > 0 && (
         <button type="button" onClick={() => setOpen((v) => !v)} className="mt-1 flex min-h-9 items-center gap-3 text-sm font-medium text-muted-foreground hover:text-foreground">
           <span aria-hidden className="h-px w-8 bg-border" />
@@ -132,6 +166,7 @@ function CommentItem({ c, replies }: { c: Comment; replies: Comment[] }) {
               <Meta c={r} />
               <p className="mt-1.5 whitespace-pre-line text-[15px] leading-relaxed text-foreground/90">{r.body}</p>
               <button type="button" onClick={() => startReply(r)} className="mt-1 min-h-9 text-sm font-medium text-primary hover:underline">Reply</button>
+              <DeleteButton id={r.id} />
             </div>
           ))}
         </div>
