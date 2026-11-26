@@ -54,6 +54,7 @@ export function SiteFooter() {
             <div className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">
               Get in touch
             </div>
+            <Link to="/community" className="mb-2 block hover:text-primary">Community</Link>
             <a
               href="mailto:pallaviwork11@gmail.com"
               className="hover:text-primary"
