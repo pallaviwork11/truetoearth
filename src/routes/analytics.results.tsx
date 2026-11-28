@@ -96,6 +96,8 @@ function Page() {
     : `Top ${isKids ? "5" : isSport ? "10" : "15"} by median footprint per 100 g · brands with at least 20 products · ${chart2Segment}`;
   const chart4Src = isDenim
     ? "https://datastudio.google.com/embed/reporting/966eebb0-b839-4dfa-a61a-a30edb3c60ec/page/p_g7bey4ei9d"
+    : isUnderwear
+    ? "https://datastudio.google.com/embed/reporting/04d2e624-91aa-47fe-80ef-ad7099a54380/page/p_g7bey4ei9d"
     : isKids
     ? "https://datastudio.google.com/embed/reporting/a599b36f-b618-4268-885a-a3c36d357481/page/p_g7bey4ei9d"
     : isSport
@@ -104,6 +106,8 @@ function Page() {
   const chart4Title = isDenim ? "What makes up a jean's footprint" : "What makes up the footprint";
   const chart4Subtitle = isDenim
     ? "Share of official impact points by type of impact · jeans only, compared across segments · hover for details"
+    : isUnderwear
+    ? "Share of official impact points by type of impact · core products of Underwear, lingerie & socks · hover for details"
     : `Share of official impact points by type of impact · ${chart2Segment}, all sizes · hover for details`;
   const tiles: [string, string, string | null][] = [
     ["Brands", st.brands, null],
@@ -111,8 +115,8 @@ function Page() {
     ["Footprint per 100 g (median)", st.footprint, "Lower means lower impact"],
     ["Durability (median)", st.durability, "Official scale 0.67 to 1.45, higher is more durable"],
   ];
-  const showChart4 = isGeneral || isSport || isKids || isDenim;
-  const showChart3 = showChart4 || isUnderwear;
+  const showChart4 = isGeneral || isSport || isKids || isDenim || isUnderwear;
+  const showChart3 = showChart4;
   const showChart2 = showChart3;
   const placeholders = [2, 3, 4].filter((n) => (
     n === 2 ? !showChart2 : n === 3 ? !showChart3 : !showChart4
@@ -230,6 +234,9 @@ function Page() {
               <li>Across all 37 brands with at least 20 knitted boxers &amp; briefs, FUSION and Smoon have the lowest footprint per 100 g, both at the maximum durability score (1.45). {chart3Link}</li>
               <li>A low-footprint brief is achievable at scale: Le Slip Français ranks in the top five with nearly 300 boxers &amp; briefs declared. {chart3Link}</li>
               <li>Four of the five leading brands reach the maximum durability score (1.45). In the official method, durability reflects two brand practices: a narrower product range and an incentive to repair. <a href="https://technical-regulation-information-system.ec.europa.eu/pl/notification/26667/text/F/FR" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary underline underline-offset-2">(source)</a> {chart3Link}</li>
+              <li>In this segment, water toxicity (harm to freshwater life) is the largest single impact for boxers, briefs and socks, at around 36% of the footprint, more than twice the share of climate (13 to 14%). {chart4Link}</li>
+              <li>Socks carry nearly double the microfibre and waste-export burden of boxers &amp; briefs: together these account for about a fifth of a sock&apos;s footprint (21%), against about 12% for boxers &amp; briefs. {chart4Link}</li>
+              <li>Swimwear stands apart: microfibres and waste exported outside the EU make up about 30% of its footprint, and microfibres alone almost match water toxicity. {chart4Link}</li>
             </>
           ) : (
             <>
@@ -342,6 +349,8 @@ function Page() {
             </div>
             {isDenim ? (
               <p className="mt-2 text-xs text-muted-foreground">Jeans from every brand in the official data. Impacts converted to official points with the national method, so they can be compared. Underwear, lingerie &amp; socks not shown (jeans from only 3 brands).</p>
+            ) : isUnderwear ? (
+              <p className="mt-2 text-xs text-muted-foreground">Impacts converted to official points with the national method, so they can be compared. Shows the segment&apos;s core products: boxers &amp; briefs, socks and swimwear.</p>
             ) : (
               <p className="mt-2 text-xs text-muted-foreground">Impacts converted to official points with the national method, so they can be compared. {isSport || isKids ? "Product types with fewer than 3 brands and multipacks are not shown." : "Multipacks excluded."}</p>
             )}

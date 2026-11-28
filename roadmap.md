@@ -28,3 +28,4 @@
 - [x] Add Denim Chart 2 embed, supplied note and three takeaways; verified links scroll to the right card, Chart 3/4 still placeholders and other segments unchanged.
 - [x] Add the Denim Chart 4 embed, its jeans-only note and two Chart 4 takeaways; verified 8 takeaways, all four chart links and unchanged other segments.
 - [x] Add the Underwear, lingerie & socks Chart 3 embed, note and three takeaways; verified six takeaways, all chart links, source opening in a new tab, Chart 4 placeholder and unchanged other segments.
+- [x] Add the Underwear, lingerie & socks Chart 4 embed, core-products note and three takeaways; verified nine takeaways, all chart links, visible chart content and unchanged other segments.
