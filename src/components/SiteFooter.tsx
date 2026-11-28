@@ -18,7 +18,34 @@ export function SiteFooter() {
           </div>
           <div className="text-sm">
             <div className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">
-              Explore
+              For brands
+            </div>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/for-brands" className="hover:text-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
+                  Overview
+                </Link>
+              </li>
+              <li>
+                <Link to="/analytics" className="hover:text-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
+                  Fashion analytics
+                </Link>
+              </li>
+              <li>
+                <Link to="/simulator" className="hover:text-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
+                  Footprint simulator
+                </Link>
+              </li>
+              <li>
+                <Link to="/guide" search={guideDefaults} className="hover:text-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
+                  Sustainability guide
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div className="text-sm">
+            <div className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">
+              For shoppers
             </div>
             <ul className="space-y-2">
               <li>
@@ -29,23 +56,6 @@ export function SiteFooter() {
               <li>
                 <Link to="/skincare" className="hover:text-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Skincare
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div className="text-sm">
-            <div className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">
-              For brands
-            </div>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/analytics" className="hover:text-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
-                  Fashion analytics
-                </Link>
-              </li>
-              <li>
-                <Link to="/guide" search={guideDefaults} className="hover:text-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
-                  Sustainability guide
                 </Link>
               </li>
             </ul>
