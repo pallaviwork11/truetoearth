@@ -35,15 +35,15 @@ type SimType = {
 type Stop = { pct: number; items: Checkpoint[] };
 
 const STAGES: [string, string, string][] = [
-  ["raw_materials", "Raw materials", "#6285DC"],
-  ["spinning", "Spinning", "#E6A161"],
-  ["weaving_knitting", "Weaving_Knitting", "#AB85D1"],
-  ["finishing", "Finishing", "#BAC076"],
-  ["making", "Making", "#68B0BB"],
-  ["accessories", "Accessories", "#E1BE56"],
-  ["transport", "Transport", "#D680AD"],
-  ["use", "Use", "#736CAE"],
-  ["end_of_life", "End of life", "#D4B688"],
+  ["raw_materials", "Raw materials", "#5D75BC"],
+  ["spinning", "Spinning", "#CD8D53"],
+  ["weaving_knitting", "Weaving_Knitting", "#9B74B3"],
+  ["finishing", "Finishing", "#A8A765"],
+  ["making", "Making", "#6299A0"],
+  ["accessories", "Accessories", "#C9A54A"],
+  ["transport", "Transport", "#C07194"],
+  ["use", "Use", "#6B6094"],
+  ["end_of_life", "End of life", "#BE9F75"],
 ];
 const SLIDER_STAGES = ["raw_materials", "finishing"] as const;
 type SliderStage = (typeof SLIDER_STAGES)[number];
@@ -133,7 +133,7 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
           <div ref={legendRef} className={`${compact ? "mb-3" : "mb-[20px]"} flex flex-wrap justify-center gap-x-4 gap-y-1`}>
             {STAGES.map(([k, l, c]) => (
               <span key={k} className="flex items-center gap-1.5 text-[12px] text-foreground">
-                <span className="sim-dot clay-tex inline-block h-3 w-3 rounded-full" style={{ backgroundColor: c }} />{l}
+                <span className="sim-dot clay-tex relative overflow-hidden inline-block h-3 w-3 rounded-full" style={{ backgroundColor: c }} />{l}
               </span>
             ))}
           </div>
@@ -160,7 +160,19 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
                   </div>
                   <div className="relative flex h-[38px] items-center">
                     <Grid ticks={ticks} />
-                    <div data-bar className="sim-bar clay-bar relative h-[28px] w-full" style={{ filter: `url(#clay-edge-${i % CLAY_SEEDS.length})` }}>
+                    <div data-bar className="sim-bar relative h-[28px] w-full">
+                      <div aria-hidden="true" className="clay-segments pointer-events-none absolute inset-0" style={{ filter: `url(#clay-edge-${i % CLAY_SEEDS.length})` }}>
+                        {(() => {
+                          let vl = 0;
+                          return STAGES.map(([k, , color], si) => {
+                            const share = ((src[k] ?? 0) / total) * 100;
+                            const l0 = vl;
+                            vl += share;
+                            return <div key={k} className={`sim-seg absolute inset-y-0${si > 0 ? " sim-seg-joined" : ""}`} style={{ left: `${l0}%`, width: `${share}%`, backgroundColor: color }} />;
+                          });
+                        })()}
+                        <div className="clay-overlay" />
+                      </div>
                       {STAGES.map(([k, l, color], si) => {
                         const share = ((src[k] ?? 0) / total) * 100;
                         const shown = t.stage_shares_pct?.[k] ?? share;
@@ -171,9 +183,9 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
                         return (
                           <div
                             key={k}
-                            className={`sim-seg clay-tex group absolute inset-y-0${si > 0 ? " sim-seg-joined" : ""}`}
+                            className="group absolute inset-y-0"
                             data-pressed={drag === `${i}-${k}` ? "true" : undefined}
-                            style={{ left: `${l0}%`, width: `${share}%`, backgroundColor: color, borderTopLeftRadius: si === 0 ? 13 : 0, borderBottomLeftRadius: si === 0 ? 13 : 0, borderTopRightRadius: si === STAGES.length - 1 ? 13 : 0, borderBottomRightRadius: si === STAGES.length - 1 ? 13 : 0 }}
+                            style={{ left: `${l0}%`, width: `${share}%`, borderTopLeftRadius: si === 0 ? 13 : 0, borderBottomLeftRadius: si === 0 ? 13 : 0, borderTopRightRadius: si === STAGES.length - 1 ? 13 : 0, borderBottomRightRadius: si === STAGES.length - 1 ? 13 : 0 }}
                             onMouseMove={(e) => {
                               if (!(e.target as HTMLElement).dataset["dot"]) showTip(e, tipText);
                             }}
