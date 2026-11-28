@@ -69,7 +69,9 @@ function Page() {
       ? "https://datastudio.google.com/embed/reporting/db6d0878-27ef-4937-8aca-6665ed3dab58/page/p_g7bey4ei9d"
       : "https://datastudio.google.com/embed/reporting/03bb50e6-041c-4ef2-a127-c05be566d8e5/page/p_g7bey4ei9d";
   const chart2Segment = isSport ? "Sportswear & outdoor" : isKids ? "Kids fashion" : "General fashion";
-  const chart3Src = isSport
+  const chart3Src = isKids
+    ? "https://datastudio.google.com/embed/reporting/42379a47-5744-48bd-a99f-d633a34f2f54/page/p_g7bey4ei9d"
+    : isSport
     ? "https://datastudio.google.com/embed/reporting/df04a4db-6f60-4e88-9da5-955894370259/page/p_g7bey4ei9d"
     : "https://datastudio.google.com/embed/reporting/f0a1a593-b67a-4bb4-9e5b-77fe71a0b7d7/page/p_g7bey4ei9d";
   const tiles: [string, string, string | null][] = [
@@ -78,7 +80,7 @@ function Page() {
     ["Footprint per 100 g (median)", st.footprint, "Lower means lower impact"],
     ["Durability (median)", st.durability, "Official scale 0.67 to 1.45, higher is more durable"],
   ];
-  const placeholders = isGeneral || isSport ? [] : isKids ? [3, 4] : [2, 3, 4];
+  const placeholders = isGeneral || isSport ? [] : isKids ? [4] : [2, 3, 4];
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-6 md:py-8">
@@ -167,6 +169,8 @@ function Page() {
               <li>In this segment, the Use stage (washing and care at home) weighs most on everyday basics: about a quarter of the footprint for T-shirts &amp; polos and knitted boxers &amp; briefs, against barely 2% for coats &amp; jackets. {chart2Link}</li>
               <li>Sewing carries more weight in children&apos;s clothing: making accounts for about 8 to 9% of the footprint of kids&apos; shirts and jeans, above any adult product type in General fashion (6% or less). {chart2Link}</li>
               <li>Coats &amp; jackets stand out for accessories such as zips and buttons, about 16% of their footprint, the highest of any kids&apos; product type. {chart2Link}</li>
+              <li>In this segment, a low footprint is achievable at scale: Petit Bateau, Tape à l&apos;œil and Okaïdi, all large companies offering 10 or more product types, rank among the five kids&apos; brands with the lowest footprint per 100 g. {chart3Link}</li>
+              <li>Durability remains the clearest opportunity: none of these five leaders scores above 1.30 on durability, against a maximum of 1.45. In the official method, durability reflects two brand practices: a narrower product range and an incentive to repair. <a href="https://technical-regulation-information-system.ec.europa.eu/pl/notification/26667/text/F/FR" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary underline underline-offset-2">(source)</a> {chart3Link}</li>
             </>
           ) : (
             <>
@@ -220,10 +224,10 @@ function Page() {
             )}
           </article>
         )}
-        {(isGeneral || isSport) && (
+        {(isGeneral || isSport || isKids) && (
           <article id="chart-3" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
             <h3 className="font-serif text-[17px] text-foreground">Brands with the lowest footprint</h3>
-            <p className="mt-1 text-xs text-muted-foreground">Top {isSport ? "10" : "15"} by median footprint per 100 g · brands with at least 20 products · {chart2Segment}</p>
+            <p className="mt-1 text-xs text-muted-foreground">Top {isKids ? "5" : isSport ? "10" : "15"} by median footprint per 100 g · brands with at least 20 products · {chart2Segment}</p>
             <div
               className="mt-3 overflow-hidden rounded-xl"
               style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
@@ -237,8 +241,8 @@ function Page() {
                 sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
               />
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">Price tiers: entry-level up to €22, mid-range €22 to €55, high-end above €55, for a typical adult T-shirt.</p>
-            <p className="mt-1 text-xs text-muted-foreground">Product mix differs between brands, so compare with care.</p>
+            {!isKids && <p className="mt-2 text-xs text-muted-foreground">Price tiers: entry-level up to €22, mid-range €22 to €55, high-end above €55, for a typical adult T-shirt.</p>}
+            <p className={isKids ? "mt-2 text-xs text-muted-foreground" : "mt-1 text-xs text-muted-foreground"}>Product mix differs between brands, so compare with care.</p>
           </article>
         )}
         {(isGeneral || isSport) && (
