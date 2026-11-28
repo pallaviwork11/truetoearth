@@ -50,6 +50,10 @@ const chart3Link = (
   <a href="#chart-3" className="text-[11px] text-primary underline underline-offset-2">(Chart 3)</a>
 );
 
+const chart4Link = (
+  <a href="#chart-4" className="text-[11px] text-primary underline underline-offset-2">(Chart 4)</a>
+);
+
 function Page() {
   const search = Route.useSearch();
   const sel = resolveSelection(search);
@@ -63,7 +67,7 @@ function Page() {
     ["Footprint per 100 g (median)", st.footprint, "Lower means lower impact"],
     ["Durability (median)", st.durability, "Official scale 0.67 to 1.45, higher is more durable"],
   ];
-  const placeholders = isGeneral ? [4] : [2, 3, 4];
+  const placeholders = isGeneral ? [] : [2, 3, 4];
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-6 md:py-8">
@@ -129,6 +133,9 @@ function Page() {
               <li>In this segment, for T-shirts &amp; polos and boxers &amp; briefs, washing and care at home (the use stage) is about a fifth of the footprint (22 to 23%), twice the share for jeans or trousers and 8 times that of coats &amp; jackets (2.6%). Sewing stays at 6% or less for every product type. {chart2Link}</li>
               <li>The 10 brands with the lowest footprint per 100 g in this segment all sit well below the segment median (454). Eight of the ten are small companies (1 to 50 employees), and none is in the entry-level price tier (T-shirts at €22 or less). {chart3Link}</li>
               <li>Of the 10 brands with the lowest footprint per 100 g in this segment, seven have the maximum durability score (1.45), well above the segment median (1.19). In the official method, durability is scored on two brand practices: a smaller product range and an incentive to repair. <a href="https://technical-regulation-information-system.ec.europa.eu/pl/notification/26667/text/F/FR" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary underline underline-offset-2">(source)</a> {chart3Link}</li>
+              <li>In this segment, water toxicity (harm to freshwater life) is the largest single part of the footprint for almost every product type, ahead of climate. It weighs most for jeans (about 42%) and shirts (38%). {chart4Link}</li>
+              <li>Climate is a steady share everywhere, about one sixth of the footprint (14 to 18%), so looking at carbon alone leaves out most of a product&apos;s footprint. {chart4Link}</li>
+              <li>Swimwear is the exception: microfibres and waste exported outside the EU make up about 30% of its footprint, more than for any other product type, and microfibres alone outweigh water toxicity. {chart4Link}</li>
             </>
           ) : (
             <>
@@ -195,6 +202,26 @@ function Page() {
             </div>
             <p className="mt-2 text-xs text-muted-foreground">Price tiers: entry-level up to €22, mid-range €22 to €55, high-end above €55, for a typical adult T-shirt.</p>
             <p className="mt-1 text-xs text-muted-foreground">Product mix differs between brands, so compare with care.</p>
+          </article>
+        )}
+        {isGeneral && (
+          <article id="chart-4" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
+            <h3 className="font-serif text-[17px] text-foreground">What makes up the footprint</h3>
+            <p className="mt-1 text-xs text-muted-foreground">Share of official impact points by type of impact · General fashion, all sizes · hover for details</p>
+            <div
+              className="mt-3 overflow-hidden rounded-xl"
+              style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
+            >
+              <iframe
+                src="https://datastudio.google.com/embed/reporting/892207fe-adad-4a97-9085-485a4aabcaaf/page/p_g7bey4ei9d"
+                title="What makes up the footprint — Looker Studio chart"
+                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, display: "block", margin: 0, background: "#fff" }}
+                allowFullScreen
+                scrolling="no"
+                sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+              />
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">Impacts converted to official points with the national method, so they can be compared. Multipacks excluded.</p>
           </article>
         )}
         {placeholders.map((n) => (
