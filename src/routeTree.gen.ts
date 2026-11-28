@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminLoginRouteImport } from './routes/admin-login'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DiscussionRouteImport } from './routes/discussion'
+import { Route as ForBrandsRouteImport } from './routes/for-brands'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as SimulatorRouteImport } from './routes/simulator'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -54,6 +55,11 @@ const CommunityRoute = CommunityRouteImport.update({
 const DiscussionRoute = DiscussionRouteImport.update({
   id: '/discussion',
   path: '/discussion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForBrandsRoute = ForBrandsRouteImport.update({
+  id: '/for-brands',
+  path: '/for-brands',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuideRoute = GuideRouteImport.update({
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/admin-login': typeof AdminLoginRoute
   '/community': typeof CommunityRoute
   '/discussion': typeof DiscussionRoute
+  '/for-brands': typeof ForBrandsRoute
   '/guide': typeof GuideRouteWithChildren
   '/simulator': typeof SimulatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -168,6 +175,7 @@ export interface FileRoutesByTo {
   '/admin-login': typeof AdminLoginRoute
   '/community': typeof CommunityRoute
   '/discussion': typeof DiscussionRoute
+  '/for-brands': typeof ForBrandsRoute
   '/simulator': typeof SimulatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/analytics/results': typeof AnalyticsResultsRoute
@@ -191,6 +199,7 @@ export interface FileRoutesById {
   '/admin-login': typeof AdminLoginRoute
   '/community': typeof CommunityRoute
   '/discussion': typeof DiscussionRoute
+  '/for-brands': typeof ForBrandsRoute
   '/guide': typeof GuideRouteWithChildren
   '/simulator': typeof SimulatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -216,6 +225,7 @@ export interface FileRouteTypes {
     | '/admin-login'
     | '/community'
     | '/discussion'
+    | '/for-brands'
     | '/guide'
     | '/simulator'
     | '/sitemap.xml'
@@ -239,6 +249,7 @@ export interface FileRouteTypes {
     | '/admin-login'
     | '/community'
     | '/discussion'
+    | '/for-brands'
     | '/simulator'
     | '/sitemap.xml'
     | '/analytics/results'
@@ -261,6 +272,7 @@ export interface FileRouteTypes {
     | '/admin-login'
     | '/community'
     | '/discussion'
+    | '/for-brands'
     | '/guide'
     | '/simulator'
     | '/sitemap.xml'
@@ -285,6 +297,7 @@ export interface RootRouteChildren {
   AdminLoginRoute: typeof AdminLoginRoute
   CommunityRoute: typeof CommunityRoute
   DiscussionRoute: typeof DiscussionRoute
+  ForBrandsRoute: typeof ForBrandsRoute
   GuideRoute: typeof GuideRouteWithChildren
   SimulatorRoute: typeof SimulatorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -336,6 +349,13 @@ declare module '@tanstack/react-router' {
       path: '/discussion'
       fullPath: '/discussion'
       preLoaderRoute: typeof DiscussionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-brands': {
+      id: '/for-brands'
+      path: '/for-brands'
+      fullPath: '/for-brands'
+      preLoaderRoute: typeof ForBrandsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guide': {
@@ -471,6 +491,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminLoginRoute: AdminLoginRoute,
   CommunityRoute: CommunityRoute,
   DiscussionRoute: DiscussionRoute,
+  ForBrandsRoute: ForBrandsRoute,
   GuideRoute: GuideRouteWithChildren,
   SimulatorRoute: SimulatorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

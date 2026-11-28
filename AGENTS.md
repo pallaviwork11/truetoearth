@@ -21,3 +21,4 @@
 - Community has one public content route at /community; /discussion permanently redirects with its raw query string, and admin email callbacks use the canonical route to preserve old links without duplicate content.
 - Community deletion physically removes authorized comments through the existing cascade foreign keys; inline confirmation precedes deletion and local query-cache pruning updates thread counts without waiting for refetch.
 - Admin access uses a private admin_users allowlist in addition to roles; one root session provider drives both the global indicator and Community moderation, and a server function checks the allowlist before sending non-signup magic links.
+- The home and /for-brands pages share one ForBrandsSection component; keeps both brand overviews in sync.
