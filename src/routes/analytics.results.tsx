@@ -46,6 +46,10 @@ const chart2Link = (
   <a href="#chart-2" className="text-[11px] text-primary underline underline-offset-2">(Chart 2)</a>
 );
 
+const chart3Link = (
+  <a href="#chart-3" className="text-[11px] text-primary underline underline-offset-2">(Chart 3)</a>
+);
+
 function Page() {
   const search = Route.useSearch();
   const sel = resolveSelection(search);
@@ -59,7 +63,7 @@ function Page() {
     ["Footprint per 100 g (median)", st.footprint, "Lower means lower impact"],
     ["Durability (median)", st.durability, "Official scale 0.67 to 1.45, higher is more durable"],
   ];
-  const placeholders = isGeneral ? [3, 4] : [2, 3, 4];
+  const placeholders = isGeneral ? [4] : [2, 3, 4];
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-6 md:py-8">
@@ -120,9 +124,11 @@ function Page() {
           {isGeneral ? (
             <>
               <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
-              <li>In General fashion, raw materials (37%) and finishing (27%) make up nearly two-thirds of life-cycle impact. Spinning, weaving &amp; knitting and making together are about 12%. {chart1Link}</li>
-              <li>In General fashion, finishing (dyeing and treatments) weighs more than raw materials for some product types: knitted boxers &amp; briefs (33% vs 25%), woven boxer shorts (26% vs 24%) and multipacks (38% vs 33%). {chart2Link}</li>
-              <li>For T-shirts &amp; polos and boxers &amp; briefs, washing and care at home (the use stage) is about a fifth of the footprint (22 to 23%), twice the share for jeans or trousers and 8 times that of coats &amp; jackets (2.6%). Sewing stays at 6% or less for every product type. {chart2Link}</li>
+              <li>In this segment, raw materials (37%) and finishing (27%) make up nearly two-thirds of life-cycle impact. Spinning, weaving &amp; knitting and making together are about 12%. {chart1Link}</li>
+              <li>In this segment, finishing (dyeing and treatments) weighs more than raw materials for some product types: knitted boxers &amp; briefs (33% vs 25%), woven boxer shorts (26% vs 24%) and multipacks (38% vs 33%). {chart2Link}</li>
+              <li>In this segment, for T-shirts &amp; polos and boxers &amp; briefs, washing and care at home (the use stage) is about a fifth of the footprint (22 to 23%), twice the share for jeans or trousers and 8 times that of coats &amp; jackets (2.6%). Sewing stays at 6% or less for every product type. {chart2Link}</li>
+              <li>The 10 brands with the lowest footprint per 100 g in this segment sit between 168 and 281, well below the segment median of 454. Eight of the ten are small companies (1 to 50 employees), and none is entry-level. {chart3Link}</li>
+              <li>Low footprint and high durability tend to go together here: 9 of these 10 brands score 1.43 or more on durability, 7 of them at the 1.45 maximum. The exceptions are two larger companies, Balenciaga (1.32) and ARMEDANGELS (1.31). {chart3Link}</li>
             </>
           ) : (
             <>
@@ -168,6 +174,26 @@ function Page() {
                 sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
               />
             </div>
+          </article>
+        )}
+        {isGeneral && (
+          <article id="chart-3" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
+            <h3 className="font-serif text-[17px] text-foreground">Brands with the lowest footprint</h3>
+            <p className="mt-1 text-xs text-muted-foreground">Top 15 by median footprint per 100 g · brands with at least 20 products · General fashion</p>
+            <div
+              className="mt-3 overflow-hidden rounded-xl"
+              style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
+            >
+              <iframe
+                src="https://datastudio.google.com/embed/reporting/f0a1a593-b67a-4bb4-9e5b-77fe71a0b7d7/page/p_g7bey4ei9d"
+                title="Brands with the lowest footprint — Looker Studio chart"
+                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, display: "block", margin: 0, background: "#fff" }}
+                allowFullScreen
+                scrolling="no"
+                sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+              />
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">Product mix differs between brands, so compare with care.</p>
           </article>
         )}
         {placeholders.map((n) => (
