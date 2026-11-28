@@ -80,7 +80,7 @@ function Page() {
     ["Footprint per 100 g (median)", st.footprint, "Lower means lower impact"],
     ["Durability (median)", st.durability, "Official scale 0.67 to 1.45, higher is more durable"],
   ];
-  const placeholders = isGeneral || isSport ? [] : isKids ? [4] : [2, 3, 4];
+  const placeholders = isGeneral || isSport ? [] : isKids ? [] : [2, 3, 4];
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-6 md:py-8">
@@ -171,6 +171,9 @@ function Page() {
               <li>Coats &amp; jackets stand out for accessories such as zips and buttons, about 16% of their footprint, the highest of any kids&apos; product type. {chart2Link}</li>
               <li>In this segment, a low footprint is achievable at scale: Petit Bateau, Tape à l&apos;œil and Okaïdi, all large companies offering 10 or more product types, rank among the five kids&apos; brands with the lowest footprint per 100 g. {chart3Link}</li>
               <li>Durability remains the clearest opportunity: none of these five leaders scores above 1.30 on durability, against a maximum of 1.45. In the official method, durability reflects two brand practices: a narrower product range and an incentive to repair. <a href="https://technical-regulation-information-system.ec.europa.eu/pl/notification/26667/text/F/FR" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary underline underline-offset-2">(source)</a> {chart3Link}</li>
+              <li>In this segment, water toxicity (harm to freshwater life) is the largest single impact for nearly every product type, reaching close to half of the footprint for jeans (48%). {chart4Link}</li>
+              <li>Coats &amp; jackets carry a distinct burden: microfibres and waste exported outside the EU together account for about a fifth of their footprint, more than double the share for shirts. {chart4Link}</li>
+              <li>Climate remains a stable share across all kids&apos; product types, about one sixth of the footprint (15 to 18%): carbon alone captures only a fraction of the picture. {chart4Link}</li>
             </>
           ) : (
             <>
@@ -245,7 +248,7 @@ function Page() {
             <p className={isKids ? "mt-2 text-xs text-muted-foreground" : "mt-1 text-xs text-muted-foreground"}>Product mix differs between brands, so compare with care.</p>
           </article>
         )}
-        {(isGeneral || isSport) && (
+        {(isGeneral || isSport || isKids) && (
           <article id="chart-4" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
             <h3 className="font-serif text-[17px] text-foreground">What makes up the footprint</h3>
             <p className="mt-1 text-xs text-muted-foreground">Share of official impact points by type of impact · {chart2Segment}, all sizes · hover for details</p>
@@ -254,7 +257,7 @@ function Page() {
               style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
             >
               <iframe
-                src={isSport ? "https://datastudio.google.com/embed/reporting/26d38e10-91f3-4ebd-8d8e-4511de96f752/page/p_g7bey4ei9d" : "https://datastudio.google.com/embed/reporting/892207fe-adad-4a97-9085-485a4aabcaaf/page/p_g7bey4ei9d"}
+                src={isKids ? "https://datastudio.google.com/embed/reporting/a599b36f-b618-4268-885a-a3c36d357481/page/p_g7bey4ei9d" : isSport ? "https://datastudio.google.com/embed/reporting/26d38e10-91f3-4ebd-8d8e-4511de96f752/page/p_g7bey4ei9d" : "https://datastudio.google.com/embed/reporting/892207fe-adad-4a97-9085-485a4aabcaaf/page/p_g7bey4ei9d"}
                 title="What makes up the footprint — Looker Studio chart"
                 style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, display: "block", margin: 0, background: "#fff" }}
                 allowFullScreen
@@ -262,7 +265,7 @@ function Page() {
                 sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
               />
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">Impacts converted to official points with the national method, so they can be compared. {isSport ? "Product types with fewer than 3 brands and multipacks are not shown." : "Multipacks excluded."}</p>
+            <p className="mt-2 text-xs text-muted-foreground">Impacts converted to official points with the national method, so they can be compared. {isSport || isKids ? "Product types with fewer than 3 brands and multipacks are not shown." : "Multipacks excluded."}</p>
           </article>
         )}
         {placeholders.map((n) => (
