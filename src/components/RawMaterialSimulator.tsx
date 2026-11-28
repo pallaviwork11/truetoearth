@@ -141,8 +141,9 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
           <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
             {CLAY_SEEDS.map((seed, n) => (
               <filter key={seed} id={`clay-edge-${n}`}>
-                <feTurbulence type="fractalNoise" baseFrequency="0.02 0.25" numOctaves={2} seed={seed} result="n" />
-                <feDisplacementMap in="SourceGraphic" in2="n" scale={2.5} xChannelSelector="R" yChannelSelector="G" />
+                <feTurbulence type="fractalNoise" baseFrequency="0.015 0.2" numOctaves={2} seed={seed} result="n" />
+                <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.5  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="m" />
+                <feDisplacementMap in="SourceGraphic" in2="m" scale={2.5} xChannelSelector="R" yChannelSelector="G" />
               </filter>
             ))}
           </svg>
@@ -295,13 +296,15 @@ function Slider(props: {
   return (
     <>
       <div
-        className="pointer-events-none absolute inset-y-0 right-0"
+        className="clay-cut pointer-events-none absolute inset-y-0 right-0"
         style={{
           left: pos(v),
-          backgroundImage:
-            "repeating-linear-gradient(135deg, rgba(255,255,255,0.9) 0 1px, transparent 1px 6px), linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7))",
+          backgroundColor: "#EFE6DA",
+          backgroundImage: `linear-gradient(${props.color}4D, ${props.color}4D)`,
         }}
-      />
+      >
+        <div className="clay-overlay" />
+      </div>
       {stops.map((s, j) =>
         j === idx ? null : (
           <button
