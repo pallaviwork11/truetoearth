@@ -46,6 +46,27 @@ export function SiteHeader() {
             <div className="relative">
               <button
                 type="button"
+                onClick={() => setOpen((v) => (v === "brand" ? null : "brand"))}
+                className={`flex items-center gap-1 transition-colors hover:text-primary ${onBrands ? "text-primary font-medium" : "text-foreground/80"}`}
+                aria-haspopup="menu"
+                aria-expanded={open === "brand"}
+              >
+                For brands
+                <ChevronDown className="h-3.5 w-3.5" />
+              </button>
+              {open === "brand" && (
+                <div role="menu" className="shadow-soft absolute right-0 mt-3 w-56 overflow-hidden rounded-2xl border border-border/60 bg-card p-2 animate-fade-in">
+                  <Link to="/for-brands" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">Overview</Link>
+                  <div className="my-1 border-t border-border/60" />
+                  <Link to="/analytics" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">1. Fashion analytics</Link>
+                  <Link to="/simulator" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">2. Footprint simulator</Link>
+                  <Link to="/guide" search={guideDefaults} onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">3. Sustainability guide</Link>
+                </div>
+              )}
+            </div>
+            <div className="relative">
+              <button
+                type="button"
                 onClick={() => setOpen((v) => (v === "shop" ? null : "shop"))}
                 className="flex items-center gap-1 text-foreground/80 transition-colors hover:text-primary"
                 aria-haspopup="menu"
@@ -65,27 +86,6 @@ export function SiteHeader() {
                       <span className="text-[10px] uppercase tracking-widest text-muted-foreground">Soon</span>
                     </div>
                   ))}
-                </div>
-              )}
-            </div>
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setOpen((v) => (v === "brand" ? null : "brand"))}
-                className={`flex items-center gap-1 transition-colors hover:text-primary ${onBrands ? "text-primary font-medium" : "text-foreground/80"}`}
-                aria-haspopup="menu"
-                aria-expanded={open === "brand"}
-              >
-                For brands
-                <ChevronDown className="h-3.5 w-3.5" />
-              </button>
-              {open === "brand" && (
-                <div role="menu" className="shadow-soft absolute right-0 mt-3 w-56 overflow-hidden rounded-2xl border border-border/60 bg-card p-2 animate-fade-in">
-                  <Link to="/for-brands" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">Overview</Link>
-                  <div className="my-1 border-t border-border/60" />
-                  <Link to="/analytics" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">1. Fashion analytics</Link>
-                  <Link to="/simulator" onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">2. Footprint simulator</Link>
-                  <Link to="/guide" search={guideDefaults} onClick={() => setOpen(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent">3. Sustainability guide</Link>
                 </div>
               )}
             </div>
@@ -122,6 +122,14 @@ export function SiteHeader() {
             >
               Home
             </Link>
+            <div className={`pt-5 pb-1 text-xs uppercase tracking-widest ${onBrands ? "text-primary font-medium" : "text-muted-foreground"}`}>
+              For brands
+            </div>
+            <Link to="/for-brands" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80" activeProps={{ className: "text-primary font-medium" }}>Overview</Link>
+            <div className="border-t border-border/60" />
+            <Link to="/analytics" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">1. Fashion analytics</Link>
+            <Link to="/simulator" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">2. Footprint simulator</Link>
+            <Link to="/guide" search={guideDefaults} onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">3. Sustainability guide</Link>
             <div className="pt-3 text-xs uppercase tracking-widest text-muted-foreground">
               For shoppers
             </div>
@@ -153,14 +161,6 @@ export function SiteHeader() {
                 </span>
               </div>
             ))}
-            <div className={`pt-5 pb-1 text-xs uppercase tracking-widest ${onBrands ? "text-primary font-medium" : "text-muted-foreground"}`}>
-              For brands
-            </div>
-            <Link to="/for-brands" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80" activeProps={{ className: "text-primary font-medium" }}>Overview</Link>
-            <div className="border-t border-border/60" />
-            <Link to="/analytics" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">1. Fashion analytics</Link>
-            <Link to="/simulator" onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">2. Footprint simulator</Link>
-            <Link to="/guide" search={guideDefaults} onClick={() => setMobileOpen(false)} className="min-h-[44px] py-3 text-foreground/80">3. Sustainability guide</Link>
             <Link to="/community" onClick={() => setMobileOpen(false)} className="mt-3 min-h-[44px] border-t border-border/60 py-3 text-foreground/80">Community</Link>
           </nav>
         </div>

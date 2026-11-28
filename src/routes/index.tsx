@@ -54,8 +54,8 @@ function Landing() {
     <>
       <Hero />
       <HowItWorks />
-      <Categories />
       <ForBrands />
+      <Categories />
     </>
   );
 }
@@ -74,17 +74,17 @@ function Hero() {
           True to the earth, and to you.
         </p>
         <div className="mt-5 flex flex-col items-stretch gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-          <a
-            href="#categories"
+          <Link
+            to="/for-brands"
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 hover:bg-primary/90"
           >
-            I'm a shopper
-          </a>
+            I'm a brand
+          </Link>
           <a
-            href="#for-brands"
+            href="#categories"
             className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-border bg-transparent px-6 py-3 text-sm font-medium text-foreground/80 transition-colors hover:bg-accent/40 hover:text-foreground"
           >
-            I'm a brand
+            I'm a shopper
           </a>
         </div>
       </div>
@@ -105,7 +105,7 @@ function Hero() {
 
 function HowItWorks() {
 
-  const [aud, setAud] = useState<"shop" | "brand">("shop");
+  const [aud, setAud] = useState<"brand" | "shop">("brand");
   const shopSteps = [
     { n: "1", t: "Pick a category", d: "Clothing and skincare now. Footwear, bags and food, in time." },
     { n: "2", t: "Tell us what matters", d: "Refillable, fair labour, materials, price. You set the priorities." },
@@ -124,7 +124,7 @@ function HowItWorks() {
           How it works
         </h2>
         <div role="tablist" className="mt-5 inline-flex rounded-full border border-border bg-card p-1">
-          {([["shop", "For shoppers"], ["brand", "For brands"]] as const).map(([k, l]) => (
+          {([["brand", "For brands"], ["shop", "For shoppers"]] as const).map(([k, l]) => (
             <button
               key={k}
               type="button"
