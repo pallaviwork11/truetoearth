@@ -74,12 +74,12 @@ function Hero() {
           True to the earth, and to you.
         </p>
         <div className="mt-5 flex flex-col items-stretch gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-          <Link
-            to="/for-brands"
+          <a
+            href="#brands"
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 hover:bg-primary/90"
           >
             I'm a brand
-          </Link>
+          </a>
           <a
             href="#categories"
             className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-border bg-transparent px-6 py-3 text-sm font-medium text-foreground/80 transition-colors hover:bg-accent/40 hover:text-foreground"

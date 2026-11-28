@@ -9,7 +9,7 @@ export function ForBrandsSection({ className = "py-20" }: { className?: string }
     { label: "Sustainability guide", d: "EU and French rules, now and next.", to: "/guide" as const, Icon: BookOpen },
   ];
   return (
-    <section id="for-brands" className={`scroll-mt-20 mx-auto max-w-6xl px-6 ${className}`}>
+    <section id="brands" className={`scroll-mt-24 mx-auto max-w-6xl px-6 ${className}`}>
       <div className="grid gap-10 md:grid-cols-[minmax(0,56fr)_minmax(0,44fr)] md:items-center md:gap-14">
         <div>
           <div className="mb-3 text-xs uppercase tracking-widest text-primary">For brands</div>

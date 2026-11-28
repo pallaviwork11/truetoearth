@@ -26,7 +26,7 @@ function Page() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-6 pb-10 pt-3 md:pb-14">
       <nav aria-label="Breadcrumb" className="!mb-3 font-sans text-[13px] leading-5 text-muted-foreground">
-        <Link to="/" hash="for-brands" className="hover:text-foreground hover:underline">For brands</Link> · <h1 className="inline font-sans text-[13px] font-normal">Footprint simulator</h1>
+        <Link to="/" hash="brands" className="hover:text-foreground hover:underline">For brands</Link> · <h1 className="inline font-sans text-[13px] font-normal">Footprint simulator</h1>
       </nav>
       <div className="!mt-0"><RawMaterialSimulator compact /></div>
       <p className="border-t border-border/60 pt-3 text-xs leading-relaxed text-muted-foreground">
