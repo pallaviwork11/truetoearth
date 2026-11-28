@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { canonical } from "../lib/seo";
 import imageAsset from "../assets/clay-brands-refined.webp.asset.json";
@@ -177,74 +178,59 @@ function Page() {
 
       <section className="rounded-2xl border border-border/60 bg-card p-4">
         <h2 className="text-[13px] font-medium text-foreground">Key takeaways</h2>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] text-foreground">
-          {isGeneral ? (
-            <>
-              <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
-              <li>In this segment, raw materials (37%) and finishing (27%) make up nearly two-thirds of life-cycle impact. Spinning, weaving &amp; knitting and making together are about 12%. {chart1Link}</li>
-              <li>In this segment, finishing (dyeing and treatments) weighs more than raw materials for some product types: knitted boxers &amp; briefs (33% vs 25%), woven boxer shorts (26% vs 24%) and multipacks (38% vs 33%). {chart2Link}</li>
-              <li>In this segment, for T-shirts &amp; polos and boxers &amp; briefs, washing and care at home (the use stage) is about a fifth of the footprint (22 to 23%), twice the share for jeans or trousers and 8 times that of coats &amp; jackets (2.6%). Sewing stays at 6% or less for every product type. {chart2Link}</li>
-              <li>The 10 brands with the lowest footprint per 100 g in this segment all sit well below the segment median (454). Eight of the ten are small companies (1 to 50 employees), and none is in the entry-level price tier (T-shirts at €22 or less). {chart3Link}</li>
-              <li>Of the 10 brands with the lowest footprint per 100 g in this segment, seven have the maximum durability score (1.45), well above the segment median (1.19). In the official method, durability is scored on two brand practices: a smaller product range and an incentive to repair. <a href="https://technical-regulation-information-system.ec.europa.eu/pl/notification/26667/text/F/FR" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary underline underline-offset-2">(source)</a> {chart3Link}</li>
-              <li>In this segment, water toxicity (harm to freshwater life) is the largest single part of the footprint for almost every product type, ahead of climate. It weighs most for jeans (about 42%) and shirts (38%). {chart4Link}</li>
-              <li>Climate is a steady share everywhere, about one sixth of the footprint (14 to 18%), so looking at carbon alone leaves out most of a product&apos;s footprint. {chart4Link}</li>
-              <li>Swimwear is the exception: microfibres and waste exported outside the EU make up about 30% of its footprint, more than for any other product type, and microfibres alone outweigh water toxicity. {chart4Link}</li>
-            </>
-          ) : isSport ? (
-            <>
-              <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
-              <li>In this segment, raw materials make up half of a pair of socks&apos; footprint (51%), more than for any other product type. {chart2Link}</li>
-              <li>Coats &amp; jackets stand out for accessories such as zips and buttons (about 12% of their footprint, the highest of any product type), while washing at home barely counts for them (3%). {chart2Link}</li>
-              <li>For shirts, swimwear and T-shirts &amp; polos, finishing (dyeing and treatments) weighs more than raw materials. {chart2Link}</li>
-              <li>Company size is no barrier to a low footprint: the segment&apos;s 10 lowest-footprint brands per 100 g range from small labels (Lagoped, FUSION, WISE) to large outdoor companies (Rossignol, Odlo, Helly Hansen). {chart3Link}</li>
-              <li>The lowest footprints sit in the upper price tiers: all 10 leading brands are positioned mid-range or high-end (T-shirts from €22 to €55, or above €55), with none at entry level. {chart3Link}</li>
-              <li>The leaders also score near the top on durability: seven of the 10 reach 1.44 or more, close to the 1.45 maximum. In the official method, durability reflects two brand practices: a narrower product range and an incentive to repair. <a href="https://technical-regulation-information-system.ec.europa.eu/pl/notification/26667/text/F/FR" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary underline underline-offset-2">(source)</a> {chart3Link}</li>
-              <li>In this segment, water toxicity (harm to freshwater life) is the largest single impact for most product types, reaching nearly half of the footprint for jeans (47%) and shirts (44%). {chart4Link}</li>
-              <li>Technical and outdoor items carry a distinct burden: for coats &amp; jackets, swimwear and socks, microfibres and waste exported outside the EU together account for over a quarter of the footprint, roughly double the share for shirts and T-shirts. {chart4Link}</li>
-              <li>Climate remains a stable share across all product types, about one sixth of the footprint (14 to 18%): carbon alone captures only a fraction of the picture. {chart4Link}</li>
-            </>
-          ) : isKids ? (
-            <>
-              <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
-              <li>In this segment, the Use stage (washing and care at home) weighs most on everyday basics: about a quarter of the footprint for T-shirts &amp; polos and knitted boxers &amp; briefs, against barely 2% for coats &amp; jackets. {chart2Link}</li>
-              <li>Sewing carries more weight in children&apos;s clothing: making accounts for about 8 to 9% of the footprint of kids&apos; shirts and jeans, above any adult product type in General fashion (6% or less). {chart2Link}</li>
-              <li>Coats &amp; jackets stand out for accessories such as zips and buttons, about 16% of their footprint, the highest of any kids&apos; product type. {chart2Link}</li>
-              <li>In this segment, a low footprint is achievable at scale: Petit Bateau, Tape à l&apos;œil and Okaïdi, all large companies offering 10 or more product types, rank among the five kids&apos; brands with the lowest footprint per 100 g. {chart3Link}</li>
-              <li>Durability remains the clearest opportunity: none of these five leaders scores above 1.30 on durability, against a maximum of 1.45. In the official method, durability reflects two brand practices: a narrower product range and an incentive to repair. <a href="https://technical-regulation-information-system.ec.europa.eu/pl/notification/26667/text/F/FR" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary underline underline-offset-2">(source)</a> {chart3Link}</li>
-              <li>In this segment, water toxicity (harm to freshwater life) is the largest single impact for nearly every product type, reaching close to half of the footprint for jeans (48%). {chart4Link}</li>
-              <li>Coats &amp; jackets carry a distinct burden: microfibres and waste exported outside the EU together account for about a fifth of their footprint, more than double the share for shirts. {chart4Link}</li>
-              <li>Climate remains a stable share across all kids&apos; product types, about one sixth of the footprint (15 to 18%): carbon alone captures only a fraction of the picture. {chart4Link}</li>
-            </>
-          ) : isDenim ? (
-            <>
-              <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
-              <li>In this segment, raw materials are the largest life-cycle stage for every product type, from about 41% of the footprint for jeans to nearly half for jumpers &amp; knitwear (49%). {chart2Link}</li>
-              <li>Jeans stand out for sewing: making accounts for about 8% of their footprint, against 2% or less for the other product types. {chart2Link}</li>
-              <li>Across all 54 brands with at least 20 jeans, denim specialists Atelier Tuffery and 1083 have the lowest footprint per 100 g, both at the maximum durability score (1.45). {chart3Link}</li>
-              <li>A low-footprint jean is achievable at scale: ARMEDANGELS ranks in the top 10 with more than 350 jeans declared. {chart3Link}</li>
-              <li>The leading jeans sit in the upper price tiers: eight of the ten brands are high-end and two mid-range (T-shirts from €22 to €55, or above €55), with none at entry level. {chart3Link}</li>
-              <li>Whatever the segment, a jean&apos;s footprint has the same profile: water toxicity (harm to freshwater life) accounts for 42% to 48%, around three times the share of climate (14% to 15%). {chart4Link}</li>
-              <li>For jeans, microfibres and waste exported outside the EU remain minor, under 10% of the footprint combined in every segment. The priority sits upstream, in water toxicity. {chart4Link}</li>
-            </>
-          ) : isUnderwear ? (
-            <>
-              <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
-              <li>In this segment, raw materials are the largest life-cycle stage for every product type, accounting for 40% to 48% of the footprint. {chart2Link}</li>
-              <li>For underwear itself, knitted boxers &amp; briefs and woven boxer shorts, the Use stage (washing and care at home) makes up about a quarter of the footprint, more than dyeing and finishing (15 to 17%). {chart2Link}</li>
-              <li>Across all 37 brands with at least 20 knitted boxers &amp; briefs, FUSION and Smoon have the lowest footprint per 100 g, both at the maximum durability score (1.45). {chart3Link}</li>
-              <li>A low-footprint brief is achievable at scale: Le Slip Français ranks in the top five with nearly 300 boxers &amp; briefs declared. {chart3Link}</li>
-              <li>Four of the five leading brands reach the maximum durability score (1.45). In the official method, durability reflects two brand practices: a narrower product range and an incentive to repair. <a href="https://technical-regulation-information-system.ec.europa.eu/pl/notification/26667/text/F/FR" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary underline underline-offset-2">(source)</a> {chart3Link}</li>
-              <li>In this segment, water toxicity (harm to freshwater life) is the largest single impact for boxers, briefs and socks, at around 36% of the footprint, more than twice the share of climate (13 to 14%). {chart4Link}</li>
-              <li>Socks carry nearly double the microfibre and waste-export burden of boxers &amp; briefs: together these account for about a fifth of a sock&apos;s footprint (21%), against about 12% for boxers &amp; briefs. {chart4Link}</li>
-              <li>Swimwear stands apart: microfibres and waste exported outside the EU make up about 30% of its footprint, and microfibres alone almost match water toxicity. {chart4Link}</li>
-            </>
-          ) : (
-            <>
+        {(() => {
+          const S = <a href="https://technical-regulation-information-system.ec.europa.eu/pl/notification/26667/text/F/FR" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary underline underline-offset-2">(source)</a>;
+          const B = ({ children }: { children: ReactNode }) => <strong className="font-semibold text-foreground">{children}</strong>;
+          const groups: [ReactNode[], ReactNode[]] | null = isGeneral ? [[
+            <><B>Most of the footprint is set before a garment is sewn.</B> In this segment, raw materials (37%) and finishing (27%) make up nearly two-thirds of life-cycle impact, while sewing stays at 6% or less for every product type. {chart1Link} {chart2Link}</>,
+            <><B>The lowest footprints come from smaller, higher-priced brands.</B> Of the 10 brands with the lowest footprint per 100 g in this segment, eight are small companies (1 to 50 employees) and none is in the entry-level price tier (T-shirts at €22 or less). {chart3Link}</>,
+            <><B>Carbon alone misses most of the footprint.</B> In this segment, water toxicity (harm to freshwater life) is the largest single impact for almost every product type, while climate is about one sixth. Swimwear is the exception: microfibres and waste exported outside the EU make up about 30% of its footprint. {chart4Link}</>,
+          ], [
+            <><B>Durability: seven of these 10 brands reach the maximum score (1.45)</B>, well above the segment median (1.19). In the official method, durability is scored on two brand practices: a narrower product range and an incentive to repair. {S} {chart3Link}</>,
+            <><B>Materials: raw materials are the largest life-cycle stage for most product types in this segment.</B> The fibre a product is made from shapes more of its footprint than any other single stage. {chart2Link}</>,
+          ]] : isSport ? [[
+            <><B>Where the footprint sits depends on the product.</B> In this segment, raw materials make up half of a pair of socks&apos; footprint (51%), while for shirts, swimwear and T-shirts &amp; polos, finishing (dyeing and treatments) weighs more than raw materials. {chart2Link}</>,
+            <><B>Low footprints are reached at every company size, but not at entry-level prices.</B> The segment&apos;s 10 lowest-footprint brands per 100 g range from small labels (Lagoped, FUSION, WISE) to large outdoor companies (Rossignol, Odlo, Helly Hansen), and all are mid-range or high-end. {chart3Link}</>,
+            <><B>Carbon alone misses most of the footprint.</B> In this segment, water toxicity (harm to freshwater life) is the largest single impact for most product types, reaching nearly half for jeans (47%) and shirts (44%), while climate is about one sixth. {chart4Link}</>,
+          ], [
+            <><B>Durability: seven of these 10 brands score 1.44 or more</B>, close to the 1.45 maximum (segment median 1.32). In the official method, durability reflects two brand practices: a narrower product range and an incentive to repair. {S} {chart3Link}</>,
+            <><B>Technical items: look at microfibres and waste exports first.</B> For coats &amp; jackets, swimwear and socks, these two together account for over a quarter of the footprint, roughly double the share for shirts and T-shirts. {chart4Link}</>,
+          ]] : isKids ? [[
+            <><B>Sewing carries more weight in children&apos;s clothing.</B> In this segment, making accounts for about 8 to 9% of the footprint of kids&apos; shirts and jeans, above any adult product type in General fashion (6% or less). {chart2Link}</>,
+            <><B>Large brands can reach a low footprint.</B> Petit Bateau, Tape à l&apos;œil and Okaïdi, all large companies, rank among the five kids&apos; brands with the lowest footprint per 100 g. {chart3Link}</>,
+            <><B>Carbon alone misses most of the footprint.</B> In this segment, water toxicity (harm to freshwater life) is the largest single impact for nearly every product type, close to half for jeans (48%), while climate is about one sixth. {chart4Link}</>,
+          ], [
+            <><B>Durability is the clearest opportunity.</B> None of the five leading kids&apos; brands scores above 1.30, against a maximum of 1.45 (segment median 1.17). In the official method, durability reflects two brand practices: a narrower product range and an incentive to repair. {S} {chart3Link}</>,
+            <><B>Coats &amp; jackets: look at accessories first.</B> Zips, buttons and other accessories make up about 16% of their footprint, the highest of any kids&apos; product type. {chart2Link}</>,
+          ]] : isDenim ? [[
+            <><B>A jean&apos;s footprint has the same profile in every segment.</B> Water toxicity (harm to freshwater life) accounts for 42% to 48%, around three times the share of climate (14% to 15%), while microfibres and waste exported outside the EU stay under 10% combined. {chart4Link}</>,
+            <><B>Raw materials are the largest stage for every product type in this segment</B>, from about 41% of the footprint for jeans to nearly half for jumpers &amp; knitwear (49%). Jeans also stand out for sewing, at about 8%. {chart2Link}</>,
+            <><B>The leading jeans sit in the upper price tiers.</B> Of the 10 brands with the lowest footprint per 100 g for jeans, eight are high-end and two mid-range, with none at entry level. {chart3Link}</>,
+          ], [
+            <><B>Durability: the two jeans leaders both reach the maximum score (1.45).</B> Across all 54 brands with at least 20 jeans, denim specialists Atelier Tuffery and 1083 have the lowest footprint per 100 g (segment median durability 1.20). In the official method, durability reflects two brand practices: a narrower product range and an incentive to repair. {S} {chart3Link}</>,
+            <><B>For jeans, the priority sits upstream, in water toxicity</B>, not in microfibres or waste exports. {chart4Link}</>,
+          ]] : isUnderwear ? [[
+            <><B>Raw materials are the largest stage for every product type in this segment</B> (40% to 48%). For knitted boxers &amp; briefs and woven boxer shorts, washing at home makes up about a quarter of the footprint, more than dyeing and finishing (15 to 17%). {chart2Link}</>,
+            <><B>Carbon alone misses most of the footprint.</B> For boxers, briefs and socks, water toxicity (harm to freshwater life) is the largest single impact at around 36%, more than twice the share of climate (13 to 14%). {chart4Link}</>,
+            <><B>Socks and swimwear carry a heavier microfibre burden.</B> Microfibres and waste exported outside the EU make up about a fifth of a sock&apos;s footprint (21%), against about 12% for boxers &amp; briefs and about 30% for swimwear. {chart4Link}</>,
+          ], [
+            <><B>Durability: the segment&apos;s largest gap.</B> Four of the five brands with the lowest footprint per 100 g for knitted boxers &amp; briefs reach the maximum score (1.45), while the segment median is 1.06, the lowest of the five segments. FUSION and Smoon lead across the 37 brands with at least 20 of these products. In the official method, durability reflects two brand practices: a narrower product range and an incentive to repair. {S} {chart3Link}</>,
+          ]] : null;
+          if (!groups) return (
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] leading-normal text-foreground">
               <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
               <li>In {sel.segment}, raw materials are {st.raw}% and finishing {st.fin}% of life-cycle impact. {chart1Link}</li>
-            </>
-          )}
-        </ul>
+            </ul>
+          );
+          return (["In short", "What you can act on"] as const).map((h, gi) => (
+            <div key={h} className="mt-3">
+              <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{h}</h3>
+              <ul className="mt-1.5 list-disc space-y-2 pl-5 text-[15px] leading-normal text-foreground">
+                {groups[gi].map((item, i) => <li key={i}>{item}</li>)}
+              </ul>
+            </div>
+          ));
+        })()}
       </section>
 
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
