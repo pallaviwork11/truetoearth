@@ -26,7 +26,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <Link
           to="/"
-          className="font-serif text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+          className="font-serif text-xl font-semibold tracking-tight text-foreground sm:text-2xl max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
           onClick={() => setMobileOpen(false)}
         >
           True to Earth<span className="text-primary">.</span>

@@ -107,14 +107,14 @@ function ClothingPriorities() {
         <button
           type="button"
           onClick={() => goToResults(false)}
-          className="text-sm text-foreground/60 underline underline-offset-4 hover:text-foreground"
+          className="text-sm text-foreground/60 underline underline-offset-4 hover:text-foreground max-sm:min-h-11"
         >
           Skip — just browse
         </button>
       </div>
 
       <p className="mt-10 text-xs text-foreground/50">
-        <Link to="/" className="underline underline-offset-4">
+        <Link to="/" className="underline underline-offset-4 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
           ← Back to home
         </Link>
       </p>

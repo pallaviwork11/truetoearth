@@ -74,7 +74,7 @@ const isSliderKey = (k: string): k is SliderStage => (SLIDER_STAGES as readonly 
 
 type Cuts = Record<string, Record<SliderStage, number>>;
 
-export function RawMaterialSimulator({ compact = false }: { compact?: boolean } = {}) {
+export function RawMaterialSimulator({ compact = false, segmentNote = false }: { compact?: boolean; segmentNote?: boolean } = {}) {
   const stopsByType = useMemo(
     () => TYPES.map((t) => ({
       raw_materials: buildStops(t.stages["raw_materials"]!.checkpoints),
@@ -119,22 +119,24 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
           <div className="flex items-center gap-2">
             <span aria-hidden="true" className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: "#869176" }} />
             <span className="text-[16px] font-semibold uppercase" style={{ color: "#C86542", letterSpacing: "0.12em" }}>Simulator</span>
+            <img src={spool} alt="" aria-hidden="true" width={200} height={150} loading="lazy" className="ml-auto h-auto w-[96px] shrink-0 object-contain sm:hidden max-[399px]:hidden" />
           </div>
           <h2 className="mt-2 font-serif text-[20px] leading-snug text-foreground">How far can you cut raw materials and finishing?</h2>
-          <p className="mt-1 text-[13px] text-muted-foreground">
+          <p className="mt-1 text-[13px] text-muted-foreground max-sm:text-[14px]">
             Bars show how each product type's footprint splits across the 9 life-cycle stages, across all products of that type in the data. Drag the grey handles inside the blue and green bands. Each stop is a real level reached by brands in the official data.
           </p>
+          {segmentNote && <p className="mt-1 text-[12px] text-muted-foreground sm:hidden">The simulator uses all brands in the official data, not only this segment.</p>}
         </div>
-        <img src={spool} alt="Handmade clay spool of terracotta thread beside a folded clay fabric swatch and clay buttons" width={200} height={150} loading="lazy" className={`${compact ? "max-h-[110px]" : "h-[120px]"} w-auto shrink-0 object-contain max-sm:self-start`} />
+        <img src={spool} alt="Handmade clay spool of terracotta thread beside a folded clay fabric swatch and clay buttons" width={200} height={150} loading="lazy" className={`${compact ? "max-h-[110px]" : "h-[120px]"} w-auto shrink-0 object-contain max-sm:hidden`} />
       </div>
 
       {/* Chart */}
-      <div className={`${compact ? "mt-4" : "mt-[28px]"} shrink-0 rounded-xl bg-white max-sm:overflow-x-auto sm:overflow-x-hidden`}>
-        <div ref={chartRef} className={`relative px-3 ${compact ? "pb-0" : "pb-3"} max-sm:min-w-[640px]`} onMouseLeave={() => setTip(null)}>
-          <div ref={legendRef} className={`${compact ? "mb-[26px]" : "mb-[34px]"} flex flex-wrap justify-center gap-x-4 gap-y-1`}>
+      <div className={`${compact ? "mt-4" : "mt-[28px]"} shrink-0 rounded-xl bg-white overflow-x-hidden`}>
+        <div ref={chartRef} className={`relative px-3 ${compact ? "pb-0" : "pb-3"}`} onMouseLeave={() => setTip(null)}>
+          <div ref={legendRef} className={`${compact ? "mb-[26px]" : "mb-[34px]"} flex flex-wrap justify-center gap-x-4 gap-y-1 max-sm:grid max-sm:grid-cols-3 max-sm:gap-x-2 max-sm:gap-y-1.5`}>
             {STAGES.map(([k, l, c]) => (
-              <span key={k} className="flex items-center gap-1.5 text-[12px] text-foreground">
-                <span className="sim-dot clay-tex relative overflow-hidden inline-block h-3 w-3 rounded-full" style={{ backgroundColor: c }} />{l}
+              <span key={k} className="flex min-w-0 items-center gap-1.5 text-[12px] text-foreground max-sm:[overflow-wrap:anywhere]">
+                <span className="sim-dot clay-tex relative overflow-hidden inline-block h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: c }} />{l}
               </span>
             ))}
           </div>
@@ -148,21 +150,21 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
               </filter>
             ))}
           </svg>
-          <div className="grid grid-cols-[max-content_1fr] gap-x-3">
+          <div className="grid grid-cols-[max-content_1fr] gap-x-3 max-sm:grid-cols-1">
             {TYPES.map((t, i) => {
               const src = t.stage_shares_pct ?? t.stage_totals ?? {};
               const total = STAGES.reduce((a, [k]) => a + (src[k] ?? 0), 0);
               let left = 0;
               return (
                 <div key={t.label_en} className="contents">
-                  <div className="flex h-[38px] items-center justify-end whitespace-nowrap text-right text-[13px] font-semibold leading-tight text-foreground max-sm:whitespace-normal">
-                    <button type="button" onClick={() => setActive(i)} title={t.bars_basis ? `${t.bars_basis.brands} brands · ${t.bars_basis.products} products in the data` : undefined} className={i === active ? "underline underline-offset-4" : ""}>
+                  <div className="flex h-[38px] items-center justify-end whitespace-nowrap text-right text-[13px] font-semibold leading-tight text-foreground max-sm:mt-[18px] max-sm:h-auto max-sm:justify-start max-sm:whitespace-normal max-sm:text-left max-sm:text-[14px] max-sm:first:mt-0">
+                    <button type="button" onClick={() => setActive(i)} title={t.bars_basis ? `${t.bars_basis.brands} brands · ${t.bars_basis.products} products in the data` : undefined} className={`max-sm:min-h-11 max-sm:text-left ${i === active ? "underline underline-offset-4" : ""}`}>
                       {t.label_en}
                     </button>
                   </div>
-                  <div className="relative flex h-[38px] items-center">
+                  <div className="sim-row relative flex h-[38px] items-center max-sm:h-[44px]">
                     <Grid ticks={ticks} />
-                    <div data-bar className="sim-bar relative h-[28px] w-full">
+                    <div data-bar className="sim-bar relative h-[28px] w-full max-sm:h-[30px]">
                       <div aria-hidden="true" className="clay-segments pointer-events-none absolute inset-0" style={{ filter: `url(#clay-edge-${i % CLAY_SEEDS.length})` }}>
                         {(() => {
                           let vl = 0;
@@ -215,8 +217,11 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
             })}
             <div />
             <div className={`relative ${compact ? "h-8" : "h-9"} text-[11px] text-muted-foreground`}>
+              {[0, 25, 50, 75, 100].map((v) => (
+                <span key={`m${v}`} className="absolute -translate-x-1/2 sm:hidden" style={{ left: `${v}%`, top: 4 }}>{v}%</span>
+              ))}
               {ticks.map((v, j) => (
-                <span key={v} className="absolute -translate-x-1/2" style={{ left: `${v}%`, top: j % 2 ? 18 : 4 }}>{v}%</span>
+                <span key={v} className="absolute -translate-x-1/2 max-sm:hidden" style={{ left: `${v}%`, top: j % 2 ? 18 : 4 }}>{v}%</span>
               ))}
             </div>
           </div>
@@ -300,6 +305,7 @@ function Slider(props: {
   const reduced = useReducedMotion();
   const mv = useMotionValue(v);
   const left = useTransform(mv, (x) => pos(x));
+  const bubbleLeft = useTransform(mv, (x) => `max(20px, ${pos(x)})`);
   const vel = useVelocity(mv);
   const rotate = useSpring(useTransform(vel, (x) => (reduced ? 0 : Math.max(-6, Math.min(6, x / 40)))), { stiffness: 300, damping: 25 });
   const [hover, setHover] = useState(false);
@@ -346,7 +352,7 @@ function Slider(props: {
           />
         ),
       )}
-      <motion.div aria-hidden="true" className="pointer-events-none absolute top-1/2 z-[25] h-[40px] w-[16px]" style={{ left, x: "-50%", y: "-50%" }}>
+      <motion.div aria-hidden="true" className="pointer-events-none absolute top-1/2 z-[25] h-[40px] w-[16px] max-sm:h-[44px] max-sm:w-[18px]" style={{ left, x: "-50%", y: "-50%" }}>
         <motion.div animate={bounce} className="h-full w-full">
           <motion.div animate={squish} style={{ rotate }} className={`sim-handle h-full w-full${focusRing ? " sim-handle-focus" : ""}${dragging ? " sim-handle-drag" : ""}`} />
         </motion.div>
@@ -383,7 +389,7 @@ function Slider(props: {
       />
       <motion.span
         className={`pointer-events-none absolute -top-7 z-[35] rounded-md bg-foreground px-1.5 py-0.5 text-[11px] font-medium text-background transition-opacity ${dragging ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
-        style={{ left, x: "-50%" }}
+        style={{ left: bubbleLeft, x: "-50%" }}
       >
         {cut === 0 ? "0%" : `−${cut}%`}
       </motion.span>

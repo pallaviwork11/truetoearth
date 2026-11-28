@@ -131,7 +131,7 @@ function HowItWorks() {
               role="tab"
               aria-selected={aud === k}
               onClick={() => setAud(k)}
-              className={`min-h-[40px] rounded-full px-4 text-sm font-medium transition-colors ${aud === k ? "bg-primary text-primary-foreground" : "text-foreground/70 hover:bg-accent"}`}
+              className={`min-h-[40px] max-sm:min-h-11 rounded-full px-4 text-sm font-medium transition-colors ${aud === k ? "bg-primary text-primary-foreground" : "text-foreground/70 hover:bg-accent"}`}
             >
               {l}
             </button>

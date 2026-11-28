@@ -76,7 +76,7 @@ function SkincareResults() {
             : "Brands where the formula, the packaging and the ethics all hold up, each shown with the strengths they've earned."}
         </p>
         <p className="mt-2 text-xs text-foreground/50">
-          <Link to="/skincare" className="underline underline-offset-4">
+          <Link to="/skincare" className="underline underline-offset-4 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
             ← Back to priorities
           </Link>
         </p>

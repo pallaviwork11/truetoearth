@@ -130,6 +130,12 @@ body {
 .sim-range::-moz-range-track { background: transparent; }
 .sim-range::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -6px; width: 16px; height: 40px; border: none; opacity: 0; }
 .sim-range::-moz-range-thumb { width: 16px; height: 40px; border: none; opacity: 0; }
+@media (max-width: 639px) {
+  .sim-row { touch-action: pan-y; }
+  .sim-range { top: -7px; height: 44px; }
+  .sim-range::-webkit-slider-thumb { width: 18px; height: 44px; margin-top: 0; }
+  .sim-range::-moz-range-thumb { width: 18px; height: 44px; }
+}
 .sim-handle {
   border-radius: 8px; background-color: #726B67;
   background-image: radial-gradient(circle at 50% 42%, rgba(50,35,25,0.45) 0 1.6px, transparent 2.4px), radial-gradient(circle at 50% 58%, rgba(50,35,25,0.45) 0 1.6px, transparent 2.4px), var(--clay-tex);

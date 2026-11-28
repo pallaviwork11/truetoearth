@@ -22,12 +22,12 @@ export function SiteFooter() {
             </div>
             <ul className="space-y-2">
               <li>
-                <Link to="/clothing" className="hover:text-primary">
+                <Link to="/clothing" className="hover:text-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Clothing
                 </Link>
               </li>
               <li>
-                <Link to="/skincare" className="hover:text-primary">
+                <Link to="/skincare" className="hover:text-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Skincare
                 </Link>
               </li>
@@ -39,12 +39,12 @@ export function SiteFooter() {
             </div>
             <ul className="space-y-2">
               <li>
-                <Link to="/analytics" className="hover:text-primary">
+                <Link to="/analytics" className="hover:text-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Fashion analytics
                 </Link>
               </li>
               <li>
-                <Link to="/guide" search={guideDefaults} className="hover:text-primary">
+                <Link to="/guide" search={guideDefaults} className="hover:text-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Sustainability guide
                 </Link>
               </li>
@@ -54,10 +54,10 @@ export function SiteFooter() {
             <div className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">
               Get in touch
             </div>
-            <Link to="/community" className="mb-2 block hover:text-primary">Community</Link>
+            <Link to="/community" className="mb-2 block hover:text-primary max-sm:flex max-sm:min-h-11 max-sm:items-center max-sm:mb-0">Community</Link>
             <a
               href="mailto:pallaviwork11@gmail.com"
-              className="hover:text-primary"
+              className="hover:text-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
             >
               Say hello
             </a>

@@ -30,7 +30,7 @@ function Page() {
         </div>)}
         <div className="flex flex-wrap items-center gap-3 pt-2">
           {answers.markets.length && answers.products.length ? <Button asChild className="min-h-12 rounded-full bg-foreground px-6 text-card hover:bg-foreground/90"><Link to="/guide/results" search={answers} onClick={scrollToTop}>View my rules →</Link></Button> : <Button disabled className="min-h-12 rounded-full bg-foreground px-6 text-card">View my rules →</Button>}
-          <Button variant="link" onClick={() => setAnswers({ ...defaultSearch, markets: [...defaultSearch.markets], products: [...defaultSearch.products] })}>Reset answers</Button>
+          <Button variant="link" className="max-sm:min-h-11" onClick={() => setAnswers({ ...defaultSearch, markets: [...defaultSearch.markets], products: [...defaultSearch.products] })}>Reset answers</Button>
         </div>
       </section>
       <GuideFooter />

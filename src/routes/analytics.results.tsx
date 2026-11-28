@@ -146,7 +146,7 @@ function Page() {
             <Link
               to="/analytics"
               search={search}
-              className="text-[13px] font-medium text-primary underline-offset-2 hover:underline"
+              className="text-[13px] font-medium text-primary underline-offset-2 hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
             >
               Change filters →
             </Link>
@@ -238,8 +238,7 @@ function Page() {
           <h3 className="font-serif text-[17px] text-foreground">Life-cycle stages by group</h3>
           <p className="mt-1 text-xs text-muted-foreground">Share of the 9 life-cycle stages · all products, all sizes · hover for details</p>
           <div
-            className="mt-3 overflow-hidden rounded-xl"
-            style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
+            className="mt-3 overflow-hidden rounded-xl max-md:!h-auto max-md:!pb-0 max-md:aspect-[17/10]" style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
           >
             <iframe
               src="https://datastudio.google.com/embed/reporting/864a48bb-13c8-47a5-8a44-4842149ee516/page/p_as8ffu3k9d"
@@ -250,14 +249,14 @@ function Page() {
               sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             />
           </div>
+          <a href={"https://datastudio.google.com/embed/reporting/864a48bb-13c8-47a5-8a44-4842149ee516/page/p_as8ffu3k9d"} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-[44px] items-center text-[13px] text-primary underline underline-offset-4 md:hidden">Open chart full screen ↗</a>
         </article>
         {showChart2 && (
           <article id="chart-2" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
             <h3 className="font-serif text-[17px] text-foreground">Life-cycle stages by product type</h3>
             <p className="mt-1 text-xs text-muted-foreground">Share of the 9 life-cycle stages · {chart2Segment}, all sizes · hover for details</p>
             <div
-              className="mt-3 overflow-hidden rounded-xl"
-              style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
+              className="mt-3 overflow-hidden rounded-xl max-md:!h-auto max-md:!pb-0 max-md:aspect-[17/10]" style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
             >
               <iframe
                 src={chart2Src}
@@ -268,6 +267,7 @@ function Page() {
                 sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
               />
             </div>
+            <a href={chart2Src} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-[44px] items-center text-[13px] text-primary underline underline-offset-4 md:hidden">Open chart full screen ↗</a>
             {isSport && (
               <p className="mt-2 text-xs text-muted-foreground">Product types with fewer than 3 brands are not shown. Includes surf and skate brands, which also sell everyday items like jeans.</p>
             )}
@@ -287,8 +287,7 @@ function Page() {
             <h3 className="font-serif text-[17px] text-foreground">{chart3Title}</h3>
             <p className="mt-1 text-xs text-muted-foreground">{chart3Subtitle}</p>
             <div
-              className="mt-3 overflow-hidden rounded-xl"
-              style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
+              className="mt-3 overflow-hidden rounded-xl max-md:!h-auto max-md:!pb-0 max-md:aspect-[17/10]" style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
             >
               <iframe
                 src={chart3Src}
@@ -299,6 +298,7 @@ function Page() {
                 sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
               />
             </div>
+            <a href={chart3Src} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-[44px] items-center text-[13px] text-primary underline underline-offset-4 md:hidden">Open chart full screen ↗</a>
             {isUnderwear ? (
               <p className="mt-2 text-xs text-muted-foreground">Knitted boxers &amp; briefs only, from every brand in the official data, so brands are compared on the same product.</p>
             ) : (
@@ -321,8 +321,7 @@ function Page() {
             <h3 className="font-serif text-[17px] text-foreground">{chart4Title}</h3>
             <p className="mt-1 text-xs text-muted-foreground">{chart4Subtitle}</p>
             <div
-              className="mt-3 overflow-hidden rounded-xl"
-              style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
+              className="mt-3 overflow-hidden rounded-xl max-md:!h-auto max-md:!pb-0 max-md:aspect-[17/10]" style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
             >
               <iframe
                 src={chart4Src}
@@ -333,6 +332,7 @@ function Page() {
                 sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
               />
             </div>
+            <a href={chart4Src} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-[44px] items-center text-[13px] text-primary underline underline-offset-4 md:hidden">Open chart full screen ↗</a>
             {isDenim ? (
               <p className="mt-2 text-xs text-muted-foreground">Jeans from every brand in the official data. Impacts converted to official points with the national method, so they can be compared. Underwear, lingerie &amp; socks not shown (jeans from only 3 brands).</p>
             ) : isUnderwear ? (
@@ -358,7 +358,7 @@ function Page() {
         ))}
       </section>
 
-      <RawMaterialSimulator />
+      <RawMaterialSimulator segmentNote />
 
       <p className="border-t border-border/60 pt-3 text-xs leading-relaxed text-muted-foreground">
         <DataSourceNote /> ·{" "}

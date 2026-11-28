@@ -208,7 +208,7 @@ export function BrandListing<B extends Brand>({
                     key={b}
                     type="button"
                     onClick={() => togglePrice(b)}
-                    className={`min-w-[44px] rounded-full px-3 py-1.5 font-serif text-sm transition-all duration-200 ${
+                    className={`min-w-[44px] max-sm:min-h-11 rounded-full px-3 py-1.5 font-serif text-sm transition-all duration-200 ${
                       on
                         ? "scale-[1.03] bg-secondary text-secondary-foreground shadow-soft"
                         : "text-foreground/70 hover:text-foreground"

@@ -40,7 +40,7 @@ function Results() {
     <p className="mt-1.5 mb-2 text-[12px] text-muted-foreground">We keep checking these rules to keep them accurate and up to date. Spotted a mistake? <Link to="/community" className="text-primary underline underline-offset-2">Tell us in the Community</Link>.</p>
     <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border bg-card px-3 py-2 text-[13px]">
       <p className="min-w-0 text-muted-foreground">Viewing: {choiceLabel("role", answers.role)} · based in {choiceLabel("base", answers.base)} · sells in {[...answers.markets].map(v => choiceLabel("markets", v)).join(", ")} · {[...answers.products].map(v => choiceLabel("products", v)).join(", ")} · {EMPLOYEE_BANDS[answers.emp]} employees · turnover {TURNOVER_BANDS[answers.turn]}</p>
-      <Button asChild variant="link" className="h-auto shrink-0 p-0 text-[13px]"><Link to="/guide" search={search} onClick={() => window.scrollTo({ top: 0, left: 0, behavior: "instant" })}>Change answers →</Link></Button>
+      <Button asChild variant="link" className="h-auto shrink-0 p-0 text-[13px] max-sm:min-h-11"><Link to="/guide" search={search} onClick={() => window.scrollTo({ top: 0, left: 0, behavior: "instant" })}>Change answers →</Link></Button>
     </div>
 
     <section className="mt-8 grid auto-rows-fr grid-cols-2 gap-3 lg:grid-cols-5" aria-label="Rules by status">
