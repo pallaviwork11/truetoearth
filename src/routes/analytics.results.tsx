@@ -83,13 +83,24 @@ function Page() {
   const chart3Subtitle = isDenim
     ? "Top 10 brands across all segments · median footprint per 100 g · brands with at least 20 jeans"
     : `Top ${isKids ? "5" : isSport ? "10" : "15"} by median footprint per 100 g · brands with at least 20 products · ${chart2Segment}`;
+  const chart4Src = isDenim
+    ? "https://datastudio.google.com/embed/reporting/966eebb0-b839-4dfa-a61a-a30edb3c60ec/page/p_g7bey4ei9d"
+    : isKids
+    ? "https://datastudio.google.com/embed/reporting/a599b36f-b618-4268-885a-a3c36d357481/page/p_g7bey4ei9d"
+    : isSport
+    ? "https://datastudio.google.com/embed/reporting/26d38e10-91f3-4ebd-8d8e-4511de96f752/page/p_g7bey4ei9d"
+    : "https://datastudio.google.com/embed/reporting/892207fe-adad-4a97-9085-485a4aabcaaf/page/p_g7bey4ei9d";
+  const chart4Title = isDenim ? "What makes up a jean's footprint" : "What makes up the footprint";
+  const chart4Subtitle = isDenim
+    ? "Share of official impact points by type of impact · jeans only, compared across segments · hover for details"
+    : `Share of official impact points by type of impact · ${chart2Segment}, all sizes · hover for details`;
   const tiles: [string, string, string | null][] = [
     ["Brands", st.brands, null],
     ["Products", st.products, null],
     ["Footprint per 100 g (median)", st.footprint, "Lower means lower impact"],
     ["Durability (median)", st.durability, "Official scale 0.67 to 1.45, higher is more durable"],
   ];
-  const placeholders = isGeneral || isSport || isKids ? [] : isDenim ? [4] : [2, 3, 4];
+  const placeholders = isGeneral || isSport || isKids || isDenim ? [] : [2, 3, 4];
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-6 md:py-8">
@@ -192,6 +203,8 @@ function Page() {
               <li>Across all 54 brands with at least 20 jeans, denim specialists Atelier Tuffery and 1083 have the lowest footprint per 100 g, both at the maximum durability score (1.45). {chart3Link}</li>
               <li>A low-footprint jean is achievable at scale: ARMEDANGELS ranks in the top 10 with more than 350 jeans declared. {chart3Link}</li>
               <li>The leading jeans sit in the upper price tiers: eight of the ten brands are high-end and two mid-range (T-shirts from €22 to €55, or above €55), with none at entry level. {chart3Link}</li>
+              <li>Whatever the segment, a jean&apos;s footprint has the same profile: water toxicity (harm to freshwater life) accounts for 42% to 48%, around three times the share of climate (14% to 15%). {chart4Link}</li>
+              <li>For jeans, microfibres and waste exported outside the EU remain minor, under 10% of the footprint combined in every segment. The priority sits upstream, in water toxicity. {chart4Link}</li>
             </>
           ) : (
             <>
@@ -276,24 +289,28 @@ function Page() {
             )}
           </article>
         )}
-        {(isGeneral || isSport || isKids) && (
+        {(isGeneral || isSport || isKids || isDenim) && (
           <article id="chart-4" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
-            <h3 className="font-serif text-[17px] text-foreground">What makes up the footprint</h3>
-            <p className="mt-1 text-xs text-muted-foreground">Share of official impact points by type of impact · {chart2Segment}, all sizes · hover for details</p>
+            <h3 className="font-serif text-[17px] text-foreground">{chart4Title}</h3>
+            <p className="mt-1 text-xs text-muted-foreground">{chart4Subtitle}</p>
             <div
               className="mt-3 overflow-hidden rounded-xl"
               style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
             >
               <iframe
-                src={isKids ? "https://datastudio.google.com/embed/reporting/a599b36f-b618-4268-885a-a3c36d357481/page/p_g7bey4ei9d" : isSport ? "https://datastudio.google.com/embed/reporting/26d38e10-91f3-4ebd-8d8e-4511de96f752/page/p_g7bey4ei9d" : "https://datastudio.google.com/embed/reporting/892207fe-adad-4a97-9085-485a4aabcaaf/page/p_g7bey4ei9d"}
-                title="What makes up the footprint — Looker Studio chart"
+                src={chart4Src}
+                title={`${chart4Title} — Looker Studio chart`}
                 style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, display: "block", margin: 0, background: "#fff" }}
                 allowFullScreen
                 scrolling="no"
                 sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
               />
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">Impacts converted to official points with the national method, so they can be compared. {isSport || isKids ? "Product types with fewer than 3 brands and multipacks are not shown." : "Multipacks excluded."}</p>
+            {isDenim ? (
+              <p className="mt-2 text-xs text-muted-foreground">Jeans from every brand in the official data. Impacts converted to official points with the national method, so they can be compared. Underwear, lingerie &amp; socks not shown (jeans from only 3 brands).</p>
+            ) : (
+              <p className="mt-2 text-xs text-muted-foreground">Impacts converted to official points with the national method, so they can be compared. {isSport || isKids ? "Product types with fewer than 3 brands and multipacks are not shown." : "Multipacks excluded."}</p>
+            )}
           </article>
         )}
         {placeholders.map((n) => (
