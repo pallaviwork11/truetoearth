@@ -35,20 +35,21 @@ type SimType = {
 type Stop = { pct: number; items: Checkpoint[] };
 
 const STAGES: [string, string, string][] = [
-  ["raw_materials", "Raw materials", "#5383EC"],
-  ["spinning", "Spinning", "#EBA35F"],
-  ["weaving_knitting", "Weaving_Knitting", "#A782E0"],
-  ["finishing", "Finishing", "#B9C677"],
-  ["making", "Making", "#5AB4C6"],
-  ["accessories", "Accessories", "#E5C452"],
-  ["transport", "Transport", "#D97DB6"],
-  ["use", "Use", "#6766B7"],
-  ["end_of_life", "End of life", "#D6BB8C"],
+  ["raw_materials", "Raw materials", "#6285DC"],
+  ["spinning", "Spinning", "#E6A161"],
+  ["weaving_knitting", "Weaving_Knitting", "#AB85D1"],
+  ["finishing", "Finishing", "#BAC076"],
+  ["making", "Making", "#68B0BB"],
+  ["accessories", "Accessories", "#E1BE56"],
+  ["transport", "Transport", "#D680AD"],
+  ["use", "Use", "#736CAE"],
+  ["end_of_life", "End of life", "#D4B688"],
 ];
 const SLIDER_STAGES = ["raw_materials", "finishing"] as const;
 type SliderStage = (typeof SLIDER_STAGES)[number];
 const ORDER = ["Boxers & briefs (knitted)", "Socks", "Jeans", "Coats & jackets", "Jumpers & knitwear", "T-shirts & polos"];
 
+const CLAY_SEEDS = [7, 11, 13, 17, 19, 23];
 const TYPES: SimType[] = ORDER.map((l) => (data.types as SimType[]).find((t) => t.label_en === l)!).filter(Boolean);
 
 export function buildStops(checkpoints: Checkpoint[]): Stop[] {
@@ -132,11 +133,19 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
           <div ref={legendRef} className={`${compact ? "mb-3" : "mb-[20px]"} flex flex-wrap justify-center gap-x-4 gap-y-1`}>
             {STAGES.map(([k, l, c]) => (
               <span key={k} className="flex items-center gap-1.5 text-[12px] text-foreground">
-                <span className="sim-dot inline-block h-3 w-3 rounded-full" style={{ background: c }} />{l}
+                <span className="sim-dot clay-tex inline-block h-3 w-3 rounded-full" style={{ backgroundColor: c }} />{l}
               </span>
             ))}
           </div>
 
+          <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+            {CLAY_SEEDS.map((seed, n) => (
+              <filter key={seed} id={`clay-edge-${n}`}>
+                <feTurbulence type="fractalNoise" baseFrequency="0.02 0.25" numOctaves={2} seed={seed} result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale={2.5} xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+            ))}
+          </svg>
           <div className="grid grid-cols-[max-content_1fr] gap-x-3">
             {TYPES.map((t, i) => {
               const src = t.stage_shares_pct ?? t.stage_totals ?? {};
@@ -151,8 +160,7 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
                   </div>
                   <div className="relative flex h-[38px] items-center">
                     <Grid ticks={ticks} />
-                    <div data-bar className="sim-bar relative h-[28px] w-full">
-                      <div aria-hidden="true" className="sim-grain pointer-events-none absolute inset-0 z-[5]" />
+                    <div data-bar className="sim-bar clay-bar relative h-[28px] w-full" style={{ filter: `url(#clay-edge-${i % CLAY_SEEDS.length})` }}>
                       {STAGES.map(([k, l, color], si) => {
                         const share = ((src[k] ?? 0) / total) * 100;
                         const shown = t.stage_shares_pct?.[k] ?? share;
@@ -163,9 +171,9 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
                         return (
                           <div
                             key={k}
-                            className="sim-seg group absolute inset-y-0"
+                            className={`sim-seg clay-tex group absolute inset-y-0${si > 0 ? " sim-seg-joined" : ""}`}
                             data-pressed={drag === `${i}-${k}` ? "true" : undefined}
-                            style={{ left: `${l0}%`, width: `${share}%`, background: color, borderTopLeftRadius: si === 0 ? 14 : 0, borderBottomLeftRadius: si === 0 ? 14 : 0, borderTopRightRadius: si === STAGES.length - 1 ? 14 : 0, borderBottomRightRadius: si === STAGES.length - 1 ? 14 : 0 }}
+                            style={{ left: `${l0}%`, width: `${share}%`, backgroundColor: color, borderTopLeftRadius: si === 0 ? 13 : 0, borderBottomLeftRadius: si === 0 ? 13 : 0, borderTopRightRadius: si === STAGES.length - 1 ? 13 : 0, borderBottomRightRadius: si === STAGES.length - 1 ? 13 : 0 }}
                             onMouseMove={(e) => {
                               if (!(e.target as HTMLElement).dataset["dot"]) showTip(e, tipText);
                             }}
