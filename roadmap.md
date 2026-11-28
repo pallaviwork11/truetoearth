@@ -26,3 +26,4 @@
 - [x] Replace guide rules with guide-rules-3.ts byte-for-byte; verified France question visibility, retained flags, both notes, new “Why you” sentences and Required now on desktop and 375px.
 - [x] Add Sportswear & outdoor Chart 3, supplied notes and three takeaways; verified seven takeaways, all chart links, source opening in a new tab and unchanged other segments.
 - [x] Add Denim Chart 2 embed, supplied note and three takeaways; verified links scroll to the right card, Chart 3/4 still placeholders and other segments unchanged.
+- [x] Add the Denim Chart 4 embed, its jeans-only note and two Chart 4 takeaways; verified 8 takeaways, all four chart links and unchanged other segments.
