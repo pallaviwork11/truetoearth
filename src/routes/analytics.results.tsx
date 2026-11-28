@@ -61,13 +61,18 @@ function Page() {
   const counts = summarize(matchRows({ segment: sel.segment, size: "All sizes", category: "All product categories" }));
   const st = { ...base, brands: String(counts.brands), products: counts.products.toLocaleString("en-US") };
   const isGeneral = sel.segment === "General fashion";
+  const isSport = sel.segment === "Sportswear & outdoor";
+  const chart2Src = isSport
+    ? "https://datastudio.google.com/embed/reporting/3851b388-c5b4-480e-954f-7931ec13b0ed/page/p_g7bey4ei9d"
+    : "https://datastudio.google.com/embed/reporting/03bb50e6-041c-4ef2-a127-c05be566d8e5/page/p_g7bey4ei9d";
+  const chart2Segment = isSport ? "Sportswear & outdoor" : "General fashion";
   const tiles: [string, string, string | null][] = [
     ["Brands", st.brands, null],
     ["Products", st.products, null],
     ["Footprint per 100 g (median)", st.footprint, "Lower means lower impact"],
     ["Durability (median)", st.durability, "Official scale 0.67 to 1.45, higher is more durable"],
   ];
-  const placeholders = isGeneral ? [] : [2, 3, 4];
+  const placeholders = isGeneral ? [] : isSport ? [3, 4] : [2, 3, 4];
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-6 md:py-8">
@@ -137,6 +142,13 @@ function Page() {
               <li>Climate is a steady share everywhere, about one sixth of the footprint (14 to 18%), so looking at carbon alone leaves out most of a product&apos;s footprint. {chart4Link}</li>
               <li>Swimwear is the exception: microfibres and waste exported outside the EU make up about 30% of its footprint, more than for any other product type, and microfibres alone outweigh water toxicity. {chart4Link}</li>
             </>
+          ) : isSport ? (
+            <>
+              <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
+              <li>In this segment, raw materials make up half of a pair of socks&apos; footprint (51%), more than for any other product type. {chart2Link}</li>
+              <li>Coats &amp; jackets stand out for accessories such as zips and buttons (about 12% of their footprint, the highest of any product type), while washing at home barely counts for them (3%). {chart2Link}</li>
+              <li>For shirts, swimwear and T-shirts &amp; polos, finishing (dyeing and treatments) weighs more than raw materials. {chart2Link}</li>
+            </>
           ) : (
             <>
               <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
@@ -164,16 +176,16 @@ function Page() {
             />
           </div>
         </article>
-        {isGeneral && (
+        {(isGeneral || isSport) && (
           <article id="chart-2" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
             <h3 className="font-serif text-[17px] text-foreground">Life-cycle stages by product type</h3>
-            <p className="mt-1 text-xs text-muted-foreground">Share of the 9 life-cycle stages · General fashion, all sizes · hover for details</p>
+            <p className="mt-1 text-xs text-muted-foreground">Share of the 9 life-cycle stages · {chart2Segment}, all sizes · hover for details</p>
             <div
               className="mt-3 overflow-hidden rounded-xl"
               style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
             >
               <iframe
-                src="https://datastudio.google.com/embed/reporting/03bb50e6-041c-4ef2-a127-c05be566d8e5/page/p_g7bey4ei9d"
+                src={chart2Src}
                 title="Life-cycle stages by product type — Looker Studio chart"
                 style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, display: "block", margin: 0, background: "#fff" }}
                 allowFullScreen
@@ -181,6 +193,9 @@ function Page() {
                 sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
               />
             </div>
+            {isSport && (
+              <p className="mt-2 text-xs text-muted-foreground">Product types with fewer than 3 brands are not shown. Includes surf and skate brands, which also sell everyday items like jeans.</p>
+            )}
           </article>
         )}
         {isGeneral && (
