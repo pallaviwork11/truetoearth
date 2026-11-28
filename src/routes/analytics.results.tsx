@@ -127,8 +127,8 @@ function Page() {
               <li>In this segment, raw materials (37%) and finishing (27%) make up nearly two-thirds of life-cycle impact. Spinning, weaving &amp; knitting and making together are about 12%. {chart1Link}</li>
               <li>In this segment, finishing (dyeing and treatments) weighs more than raw materials for some product types: knitted boxers &amp; briefs (33% vs 25%), woven boxer shorts (26% vs 24%) and multipacks (38% vs 33%). {chart2Link}</li>
               <li>In this segment, for T-shirts &amp; polos and boxers &amp; briefs, washing and care at home (the use stage) is about a fifth of the footprint (22 to 23%), twice the share for jeans or trousers and 8 times that of coats &amp; jackets (2.6%). Sewing stays at 6% or less for every product type. {chart2Link}</li>
-              <li>The 10 brands with the lowest footprint per 100 g in this segment sit between 168 and 281, well below the segment median of 454. Eight of the ten are small companies (1 to 50 employees), and none is entry-level. {chart3Link}</li>
-              <li>Low footprint and high durability tend to go together here: 9 of these 10 brands score 1.43 or more on durability, 7 of them at the 1.45 maximum. The exceptions are two larger companies, Balenciaga (1.32) and ARMEDANGELS (1.31). {chart3Link}</li>
+              <li>The 10 brands with the lowest footprint per 100 g in this segment all sit well below the segment median (454). Eight of the ten are small companies (1 to 50 employees), and none is in the entry-level price tier (T-shirts at €22 or less). {chart3Link}</li>
+              <li>Of the 10 brands with the lowest footprint per 100 g in this segment, seven have the maximum durability score (1.45), well above the segment median (1.19). In the official method, durability is scored on two brand practices: a smaller product range and an incentive to repair. <a href="https://technical-regulation-information-system.ec.europa.eu/pl/notification/26667/text/F/FR" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary underline underline-offset-2">(source)</a> {chart3Link}</li>
             </>
           ) : (
             <>
@@ -193,7 +193,8 @@ function Page() {
                 sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
               />
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">Product mix differs between brands, so compare with care.</p>
+            <p className="mt-2 text-xs text-muted-foreground">Price tiers: entry-level up to €22, mid-range €22 to €55, high-end above €55, for a typical adult T-shirt.</p>
+            <p className="mt-1 text-xs text-muted-foreground">Product mix differs between brands, so compare with care.</p>
           </article>
         )}
         {placeholders.map((n) => (
