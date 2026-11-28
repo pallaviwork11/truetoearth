@@ -75,7 +75,7 @@ function Page() {
     ["Footprint per 100 g (median)", st.footprint, "Lower means lower impact"],
     ["Durability (median)", st.durability, "Official scale 0.67 to 1.45, higher is more durable"],
   ];
-  const placeholders = isGeneral ? [] : isSport ? [4] : [2, 3, 4];
+  const placeholders = isGeneral || isSport ? [] : [2, 3, 4];
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-6 md:py-8">
@@ -154,6 +154,9 @@ function Page() {
               <li>Company size is no barrier to a low footprint: the segment&apos;s 10 lowest-footprint brands per 100 g range from small labels (Lagoped, FUSION, WISE) to large outdoor companies (Rossignol, Odlo, Helly Hansen). {chart3Link}</li>
               <li>The lowest footprints sit in the upper price tiers: all 10 leading brands are positioned mid-range or high-end (T-shirts from €22 to €55, or above €55), with none at entry level. {chart3Link}</li>
               <li>The leaders also score near the top on durability: seven of the 10 reach 1.44 or more, close to the 1.45 maximum. In the official method, durability reflects two brand practices: a narrower product range and an incentive to repair. <a href="https://technical-regulation-information-system.ec.europa.eu/pl/notification/26667/text/F/FR" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary underline underline-offset-2">(source)</a> {chart3Link}</li>
+              <li>In this segment, water toxicity (harm to freshwater life) is the largest single impact for most product types, reaching nearly half of the footprint for jeans (47%) and shirts (44%). {chart4Link}</li>
+              <li>Technical and outdoor items carry a distinct burden: for coats &amp; jackets, swimwear and socks, microfibres and waste exported outside the EU together account for over a quarter of the footprint, roughly double the share for shirts and T-shirts. {chart4Link}</li>
+              <li>Climate remains a stable share across all product types, about one sixth of the footprint (14 to 18%): carbon alone captures only a fraction of the picture. {chart4Link}</li>
             </>
           ) : (
             <>
@@ -225,16 +228,16 @@ function Page() {
             <p className="mt-1 text-xs text-muted-foreground">Product mix differs between brands, so compare with care.</p>
           </article>
         )}
-        {isGeneral && (
+        {(isGeneral || isSport) && (
           <article id="chart-4" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
             <h3 className="font-serif text-[17px] text-foreground">What makes up the footprint</h3>
-            <p className="mt-1 text-xs text-muted-foreground">Share of official impact points by type of impact · General fashion, all sizes · hover for details</p>
+            <p className="mt-1 text-xs text-muted-foreground">Share of official impact points by type of impact · {chart2Segment}, all sizes · hover for details</p>
             <div
               className="mt-3 overflow-hidden rounded-xl"
               style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
             >
               <iframe
-                src="https://datastudio.google.com/embed/reporting/892207fe-adad-4a97-9085-485a4aabcaaf/page/p_g7bey4ei9d"
+                src={isSport ? "https://datastudio.google.com/embed/reporting/26d38e10-91f3-4ebd-8d8e-4511de96f752/page/p_g7bey4ei9d" : "https://datastudio.google.com/embed/reporting/892207fe-adad-4a97-9085-485a4aabcaaf/page/p_g7bey4ei9d"}
                 title="What makes up the footprint — Looker Studio chart"
                 style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, display: "block", margin: 0, background: "#fff" }}
                 allowFullScreen
@@ -242,7 +245,7 @@ function Page() {
                 sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
               />
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">Impacts converted to official points with the national method, so they can be compared. Multipacks excluded.</p>
+            <p className="mt-2 text-xs text-muted-foreground">Impacts converted to official points with the national method, so they can be compared. {isSport ? "Product types with fewer than 3 brands and multipacks are not shown." : "Multipacks excluded."}</p>
           </article>
         )}
         {placeholders.map((n) => (
