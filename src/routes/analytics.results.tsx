@@ -62,10 +62,13 @@ function Page() {
   const st = { ...base, brands: String(counts.brands), products: counts.products.toLocaleString("en-US") };
   const isGeneral = sel.segment === "General fashion";
   const isSport = sel.segment === "Sportswear & outdoor";
+  const isKids = sel.segment === "Kids fashion";
   const chart2Src = isSport
     ? "https://datastudio.google.com/embed/reporting/3851b388-c5b4-480e-954f-7931ec13b0ed/page/p_g7bey4ei9d"
-    : "https://datastudio.google.com/embed/reporting/03bb50e6-041c-4ef2-a127-c05be566d8e5/page/p_g7bey4ei9d";
-  const chart2Segment = isSport ? "Sportswear & outdoor" : "General fashion";
+    : isKids
+      ? "https://datastudio.google.com/embed/reporting/db6d0878-27ef-4937-8aca-6665ed3dab58/page/p_g7bey4ei9d"
+      : "https://datastudio.google.com/embed/reporting/03bb50e6-041c-4ef2-a127-c05be566d8e5/page/p_g7bey4ei9d";
+  const chart2Segment = isSport ? "Sportswear & outdoor" : isKids ? "Kids fashion" : "General fashion";
   const chart3Src = isSport
     ? "https://datastudio.google.com/embed/reporting/df04a4db-6f60-4e88-9da5-955894370259/page/p_g7bey4ei9d"
     : "https://datastudio.google.com/embed/reporting/f0a1a593-b67a-4bb4-9e5b-77fe71a0b7d7/page/p_g7bey4ei9d";
@@ -75,7 +78,7 @@ function Page() {
     ["Footprint per 100 g (median)", st.footprint, "Lower means lower impact"],
     ["Durability (median)", st.durability, "Official scale 0.67 to 1.45, higher is more durable"],
   ];
-  const placeholders = isGeneral || isSport ? [] : [2, 3, 4];
+  const placeholders = isGeneral || isSport ? [] : isKids ? [3, 4] : [2, 3, 4];
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-6 md:py-8">
@@ -158,6 +161,13 @@ function Page() {
               <li>Technical and outdoor items carry a distinct burden: for coats &amp; jackets, swimwear and socks, microfibres and waste exported outside the EU together account for over a quarter of the footprint, roughly double the share for shirts and T-shirts. {chart4Link}</li>
               <li>Climate remains a stable share across all product types, about one sixth of the footprint (14 to 18%): carbon alone captures only a fraction of the picture. {chart4Link}</li>
             </>
+          ) : isKids ? (
+            <>
+              <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
+              <li>In this segment, the Use stage (washing and care at home) weighs most on everyday basics: about a quarter of the footprint for T-shirts &amp; polos and knitted boxers &amp; briefs, against barely 2% for coats &amp; jackets. {chart2Link}</li>
+              <li>Sewing carries more weight in children&apos;s clothing: making accounts for about 8 to 9% of the footprint of kids&apos; shirts and jeans, above any adult product type in General fashion (6% or less). {chart2Link}</li>
+              <li>Coats &amp; jackets stand out for accessories such as zips and buttons, about 16% of their footprint, the highest of any kids&apos; product type. {chart2Link}</li>
+            </>
           ) : (
             <>
               <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
@@ -185,7 +195,7 @@ function Page() {
             />
           </div>
         </article>
-        {(isGeneral || isSport) && (
+        {(isGeneral || isSport || isKids) && (
           <article id="chart-2" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
             <h3 className="font-serif text-[17px] text-foreground">Life-cycle stages by product type</h3>
             <p className="mt-1 text-xs text-muted-foreground">Share of the 9 life-cycle stages · {chart2Segment}, all sizes · hover for details</p>
@@ -204,6 +214,9 @@ function Page() {
             </div>
             {isSport && (
               <p className="mt-2 text-xs text-muted-foreground">Product types with fewer than 3 brands are not shown. Includes surf and skate brands, which also sell everyday items like jeans.</p>
+            )}
+            {isKids && (
+              <p className="mt-2 text-xs text-muted-foreground">Product types with fewer than 3 brands are not shown.</p>
             )}
           </article>
         )}
