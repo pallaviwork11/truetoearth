@@ -65,8 +65,8 @@ export function buildStops(checkpoints: Checkpoint[]): Stop[] {
 const nearest = (stops: Stop[], cut: number) =>
   stops.reduce((b, s) => (Math.abs(s.pct - cut) < Math.abs(b.pct - cut) ? s : b), stops[0]!);
 
-// native thumb centre for value v (0..100) on a track of width 100% with 12px thumb
-const pos = (v: number) => `calc(5px + (100% - 10px) * ${v / 100})`;
+// native thumb centre for value v (0..100) on a track of width 100% with 14px thumb
+const pos = (v: number) => `calc(7px + (100% - 14px) * ${v / 100})`;
 
 const isSliderKey = (k: string): k is SliderStage => (SLIDER_STAGES as readonly string[]).includes(k);
 
@@ -132,7 +132,7 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
           <div ref={legendRef} className={`${compact ? "mb-3" : "mb-[20px]"} flex flex-wrap justify-center gap-x-4 gap-y-1`}>
             {STAGES.map(([k, l, c]) => (
               <span key={k} className="flex items-center gap-1.5 text-[12px] text-foreground">
-                <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: c }} />{l}
+                <span className="sim-dot inline-block h-3 w-3 rounded-full" style={{ background: c }} />{l}
               </span>
             ))}
           </div>
@@ -144,15 +144,16 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
               let left = 0;
               return (
                 <div key={t.label_en} className="contents">
-                  <div className="flex h-[32px] items-center justify-end whitespace-nowrap text-right text-[13px] font-semibold leading-tight text-foreground max-sm:whitespace-normal">
+                  <div className="flex h-[38px] items-center justify-end whitespace-nowrap text-right text-[13px] font-semibold leading-tight text-foreground max-sm:whitespace-normal">
                     <button type="button" onClick={() => setActive(i)} title={t.bars_basis ? `${t.bars_basis.brands} brands · ${t.bars_basis.products} products in the data` : undefined} className={i === active ? "underline underline-offset-4" : ""}>
                       {t.label_en}
                     </button>
                   </div>
-                  <div className="relative flex h-[32px] items-center">
+                  <div className="relative flex h-[38px] items-center">
                     <Grid ticks={ticks} />
-                    <div data-bar className="relative h-[22px] w-full">
-                      {STAGES.map(([k, l, color]) => {
+                    <div data-bar className="sim-bar relative h-[28px] w-full">
+                      <div aria-hidden="true" className="sim-grain pointer-events-none absolute inset-0 z-[5]" />
+                      {STAGES.map(([k, l, color], si) => {
                         const share = ((src[k] ?? 0) / total) * 100;
                         const shown = t.stage_shares_pct?.[k] ?? share;
                         const l0 = left;
@@ -162,8 +163,9 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
                         return (
                           <div
                             key={k}
-                            className="group absolute inset-y-0"
-                            style={{ left: `${l0}%`, width: `${share}%`, background: color }}
+                            className="sim-seg group absolute inset-y-0"
+                            data-pressed={drag === `${i}-${k}` ? "true" : undefined}
+                            style={{ left: `${l0}%`, width: `${share}%`, background: color, borderTopLeftRadius: si === 0 ? 14 : 0, borderBottomLeftRadius: si === 0 ? 14 : 0, borderTopRightRadius: si === STAGES.length - 1 ? 14 : 0, borderBottomRightRadius: si === STAGES.length - 1 ? 14 : 0 }}
                             onMouseMove={(e) => {
                               if (!(e.target as HTMLElement).dataset["dot"]) showTip(e, tipText);
                             }}

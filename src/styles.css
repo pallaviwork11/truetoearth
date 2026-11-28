@@ -124,20 +124,50 @@ body {
 .sim-range::-webkit-slider-runnable-track { background: transparent; height: 100%; }
 .sim-range::-moz-range-track { background: transparent; }
 .sim-range::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 10px; height: 36px; margin-top: -5px; border-radius: 6px;
-  background: linear-gradient(#80868b, #5f6368); border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.25); transition: transform .15s, box-shadow .15s;
+  -webkit-appearance: none; width: 14px; height: 40px; margin-top: -6px; border-radius: 7px; border: none;
+  background: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.18) 0 2px, transparent 3px), rgb(112,117,122);
+  box-shadow: inset 0 3px 3px rgba(255,255,255,0.40), inset 0 -4px 4px rgba(0,0,0,0.25), 0 4px 8px rgba(40,30,20,0.25), 0 0 0 2px rgba(255,255,255,0.85);
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
 }
 .sim-range::-moz-range-thumb {
-  width: 10px; height: 36px; border-radius: 6px; box-sizing: border-box;
-  background: linear-gradient(#80868b, #5f6368); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  width: 14px; height: 40px; border-radius: 7px; border: none; box-sizing: border-box;
+  background: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.18) 0 2px, transparent 3px), rgb(112,117,122);
+  box-shadow: inset 0 3px 3px rgba(255,255,255,0.40), inset 0 -4px 4px rgba(0,0,0,0.25), 0 4px 8px rgba(40,30,20,0.25), 0 0 0 2px rgba(255,255,255,0.85);
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
 }
-.sim-range:hover::-webkit-slider-thumb, .sim-range:active::-webkit-slider-thumb, .sim-range:focus-visible::-webkit-slider-thumb {
-  transform: scaleX(1.3); box-shadow: 0 2px 6px rgba(0,0,0,0.25), 0 0 0 5px rgba(95,99,104,0.22);
+.sim-range:hover::-webkit-slider-thumb { transform: scale(1.08); }
+.sim-range:hover::-moz-range-thumb { transform: scale(1.08); }
+.sim-range:active::-webkit-slider-thumb {
+  transform: scaleX(1.15) scaleY(0.92);
+  box-shadow: inset 0 3px 3px rgba(255,255,255,0.40), inset 0 -4px 4px rgba(0,0,0,0.25), 0 2px 4px rgba(40,30,20,0.25), 0 0 0 2px rgba(255,255,255,0.85);
 }
-.sim-range:hover::-moz-range-thumb, .sim-range:active::-moz-range-thumb {
-  transform: scaleX(1.3); box-shadow: 0 2px 6px rgba(0,0,0,0.25), 0 0 0 5px rgba(95,99,104,0.22);
+.sim-range:active::-moz-range-thumb {
+  transform: scaleX(1.15) scaleY(0.92);
+  box-shadow: inset 0 3px 3px rgba(255,255,255,0.40), inset 0 -4px 4px rgba(0,0,0,0.25), 0 2px 4px rgba(40,30,20,0.25), 0 0 0 2px rgba(255,255,255,0.85);
 }
+.sim-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: inset 0 3px 3px rgba(255,255,255,0.40), inset 0 -4px 4px rgba(0,0,0,0.25), 0 4px 8px rgba(40,30,20,0.25), 0 0 0 2px rgba(255,255,255,0.85), 0 0 0 4px rgba(112,117,122,0.35);
+}
+.sim-range:focus-visible::-moz-range-thumb {
+  box-shadow: inset 0 3px 3px rgba(255,255,255,0.40), inset 0 -4px 4px rgba(0,0,0,0.25), 0 4px 8px rgba(40,30,20,0.25), 0 0 0 2px rgba(255,255,255,0.85), 0 0 0 4px rgba(112,117,122,0.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-range:hover::-webkit-slider-thumb, .sim-range:active::-webkit-slider-thumb { transform: none; }
+  .sim-range:hover::-moz-range-thumb, .sim-range:active::-moz-range-thumb { transform: none; }
+}
+.sim-seg {
+  box-shadow: inset 0 3px 3px rgba(255,255,255,0.45), inset 0 -4px 5px rgba(0,0,0,0.18), inset 2px 0 2px rgba(255,255,255,0.15), inset -2px 0 2px rgba(0,0,0,0.08);
+  transition: box-shadow 150ms ease-out;
+}
+.sim-seg[data-pressed="true"] {
+  box-shadow: inset 0 3px 3px rgba(255,255,255,0.45), inset 0 -6px 7px rgba(0,0,0,0.22), inset 2px 0 2px rgba(255,255,255,0.15), inset -2px 0 2px rgba(0,0,0,0.08);
+}
+.sim-bar { border-radius: 14px; box-shadow: 0 6px 12px rgba(60,45,30,0.14), 0 2px 3px rgba(60,45,30,0.10); }
+.sim-grain {
+  border-radius: 14px; opacity: 0.06; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.sim-dot { box-shadow: inset 0 2px 2px rgba(255,255,255,0.45), inset 0 -2px 3px rgba(0,0,0,0.18); }
 
 .guide-scope {
   --background: #FAF5EB;
