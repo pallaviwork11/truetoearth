@@ -77,14 +77,22 @@ function Page() {
   const chart2Segment = isSport ? "Sportswear & outdoor" : isKids ? "Kids fashion" : isDenim ? "Denim" : isUnderwear ? "Underwear, lingerie & socks" : "General fashion";
   const chart3Src = isDenim
     ? "https://datastudio.google.com/embed/reporting/3a02f7e5-81dd-459d-8463-0ebb027b2bc1/page/p_g7bey4ei9d"
+    : isUnderwear
+    ? "https://datastudio.google.com/embed/reporting/ecf83b6d-96f7-4884-a2c3-90ebc064e815/page/p_g7bey4ei9d"
     : isKids
     ? "https://datastudio.google.com/embed/reporting/42379a47-5744-48bd-a99f-d633a34f2f54/page/p_g7bey4ei9d"
     : isSport
     ? "https://datastudio.google.com/embed/reporting/df04a4db-6f60-4e88-9da5-955894370259/page/p_g7bey4ei9d"
     : "https://datastudio.google.com/embed/reporting/f0a1a593-b67a-4bb4-9e5b-77fe71a0b7d7/page/p_g7bey4ei9d";
-  const chart3Title = isDenim ? "Jeans with the lowest footprint" : "Brands with the lowest footprint";
+  const chart3Title = isDenim
+    ? "Jeans with the lowest footprint"
+    : isUnderwear
+    ? "Boxers & briefs with the lowest footprint"
+    : "Brands with the lowest footprint";
   const chart3Subtitle = isDenim
     ? "Top 10 brands across all segments · median footprint per 100 g · brands with at least 20 jeans"
+    : isUnderwear
+    ? "Top 5 brands across all segments · median footprint per 100 g · brands with at least 20 knitted boxers & briefs"
     : `Top ${isKids ? "5" : isSport ? "10" : "15"} by median footprint per 100 g · brands with at least 20 products · ${chart2Segment}`;
   const chart4Src = isDenim
     ? "https://datastudio.google.com/embed/reporting/966eebb0-b839-4dfa-a61a-a30edb3c60ec/page/p_g7bey4ei9d"
@@ -103,9 +111,12 @@ function Page() {
     ["Footprint per 100 g (median)", st.footprint, "Lower means lower impact"],
     ["Durability (median)", st.durability, "Official scale 0.67 to 1.45, higher is more durable"],
   ];
-  const showChart34 = isGeneral || isSport || isKids || isDenim;
-  const showChart2 = showChart34 || isUnderwear;
-  const placeholders = [2, 3, 4].filter((n) => (n === 2 ? !showChart2 : !showChart34));
+  const showChart4 = isGeneral || isSport || isKids || isDenim;
+  const showChart3 = showChart4 || isUnderwear;
+  const showChart2 = showChart3;
+  const placeholders = [2, 3, 4].filter((n) => (
+    n === 2 ? !showChart2 : n === 3 ? !showChart3 : !showChart4
+  ));
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-6 md:py-8">
@@ -216,6 +227,9 @@ function Page() {
               <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
               <li>In this segment, raw materials are the largest life-cycle stage for every product type, accounting for 40% to 48% of the footprint. {chart2Link}</li>
               <li>For underwear itself, knitted boxers &amp; briefs and woven boxer shorts, the Use stage (washing and care at home) makes up about a quarter of the footprint, more than dyeing and finishing (15 to 17%). {chart2Link}</li>
+              <li>Across all 37 brands with at least 20 knitted boxers &amp; briefs, FUSION and Smoon have the lowest footprint per 100 g, both at the maximum durability score (1.45). {chart3Link}</li>
+              <li>A low-footprint brief is achievable at scale: Le Slip Français ranks in the top five with nearly 300 boxers &amp; briefs declared. {chart3Link}</li>
+              <li>Four of the five leading brands reach the maximum durability score (1.45). In the official method, durability reflects two brand practices: a narrower product range and an incentive to repair. <a href="https://technical-regulation-information-system.ec.europa.eu/pl/notification/26667/text/F/FR" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary underline underline-offset-2">(source)</a> {chart3Link}</li>
             </>
           ) : (
             <>
@@ -275,7 +289,7 @@ function Page() {
             )}
           </article>
         )}
-        {showChart34 && (
+        {showChart3 && (
           <article id="chart-3" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
             <h3 className="font-serif text-[17px] text-foreground">{chart3Title}</h3>
             <p className="mt-1 text-xs text-muted-foreground">{chart3Subtitle}</p>
@@ -292,18 +306,24 @@ function Page() {
                 sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
               />
             </div>
-            {isDenim && (
-              <p className="mt-2 text-xs text-muted-foreground">Jeans only, from every brand in the official data, so brands are compared on the same product.</p>
-            )}
-            {!isKids && (
-              <p className={isDenim ? "mt-1 text-xs text-muted-foreground" : "mt-2 text-xs text-muted-foreground"}>Price tiers: entry-level up to €22, mid-range €22 to €55, high-end above €55, for a typical adult T-shirt.</p>
-            )}
-            {!isDenim && (
-              <p className={isKids ? "mt-2 text-xs text-muted-foreground" : "mt-1 text-xs text-muted-foreground"}>Product mix differs between brands, so compare with care.</p>
+            {isUnderwear ? (
+              <p className="mt-2 text-xs text-muted-foreground">Knitted boxers &amp; briefs only, from every brand in the official data, so brands are compared on the same product.</p>
+            ) : (
+              <>
+                {isDenim && (
+                  <p className="mt-2 text-xs text-muted-foreground">Jeans only, from every brand in the official data, so brands are compared on the same product.</p>
+                )}
+                {!isKids && (
+                  <p className={isDenim ? "mt-1 text-xs text-muted-foreground" : "mt-2 text-xs text-muted-foreground"}>Price tiers: entry-level up to €22, mid-range €22 to €55, high-end above €55, for a typical adult T-shirt.</p>
+                )}
+                {!isDenim && (
+                  <p className={isKids ? "mt-2 text-xs text-muted-foreground" : "mt-1 text-xs text-muted-foreground"}>Product mix differs between brands, so compare with care.</p>
+                )}
+              </>
             )}
           </article>
         )}
-        {showChart34 && (
+        {showChart4 && (
           <article id="chart-4" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
             <h3 className="font-serif text-[17px] text-foreground">{chart4Title}</h3>
             <p className="mt-1 text-xs text-muted-foreground">{chart4Subtitle}</p>
