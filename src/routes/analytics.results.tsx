@@ -64,14 +64,17 @@ function Page() {
   const isSport = sel.segment === "Sportswear & outdoor";
   const isKids = sel.segment === "Kids fashion";
   const isDenim = sel.segment === "Denim";
+  const isUnderwear = sel.segment === "Underwear, lingerie & socks";
   const chart2Src = isSport
     ? "https://datastudio.google.com/embed/reporting/3851b388-c5b4-480e-954f-7931ec13b0ed/page/p_g7bey4ei9d"
     : isKids
       ? "https://datastudio.google.com/embed/reporting/db6d0878-27ef-4937-8aca-6665ed3dab58/page/p_g7bey4ei9d"
       : isDenim
         ? "https://datastudio.google.com/embed/reporting/f91834a9-7484-4814-aad2-f355d1e1cb48/page/p_g7bey4ei9d"
-        : "https://datastudio.google.com/embed/reporting/03bb50e6-041c-4ef2-a127-c05be566d8e5/page/p_g7bey4ei9d";
-  const chart2Segment = isSport ? "Sportswear & outdoor" : isKids ? "Kids fashion" : isDenim ? "Denim" : "General fashion";
+        : isUnderwear
+          ? "https://datastudio.google.com/embed/reporting/0af22429-4a7b-42c8-930d-cd62079236ec/page/p_g7bey4ei9d"
+          : "https://datastudio.google.com/embed/reporting/03bb50e6-041c-4ef2-a127-c05be566d8e5/page/p_g7bey4ei9d";
+  const chart2Segment = isSport ? "Sportswear & outdoor" : isKids ? "Kids fashion" : isDenim ? "Denim" : isUnderwear ? "Underwear, lingerie & socks" : "General fashion";
   const chart3Src = isDenim
     ? "https://datastudio.google.com/embed/reporting/3a02f7e5-81dd-459d-8463-0ebb027b2bc1/page/p_g7bey4ei9d"
     : isKids
@@ -100,7 +103,9 @@ function Page() {
     ["Footprint per 100 g (median)", st.footprint, "Lower means lower impact"],
     ["Durability (median)", st.durability, "Official scale 0.67 to 1.45, higher is more durable"],
   ];
-  const placeholders = isGeneral || isSport || isKids || isDenim ? [] : [2, 3, 4];
+  const showChart34 = isGeneral || isSport || isKids || isDenim;
+  const showChart2 = showChart34 || isUnderwear;
+  const placeholders = [2, 3, 4].filter((n) => (n === 2 ? !showChart2 : !showChart34));
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-6 md:py-8">
@@ -206,6 +211,12 @@ function Page() {
               <li>Whatever the segment, a jean&apos;s footprint has the same profile: water toxicity (harm to freshwater life) accounts for 42% to 48%, around three times the share of climate (14% to 15%). {chart4Link}</li>
               <li>For jeans, microfibres and waste exported outside the EU remain minor, under 10% of the footprint combined in every segment. The priority sits upstream, in water toxicity. {chart4Link}</li>
             </>
+          ) : isUnderwear ? (
+            <>
+              <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
+              <li>In this segment, raw materials are the largest life-cycle stage for every product type, accounting for 40% to 48% of the footprint. {chart2Link}</li>
+              <li>For underwear itself, knitted boxers &amp; briefs and woven boxer shorts, the Use stage (washing and care at home) makes up about a quarter of the footprint, more than dyeing and finishing (15 to 17%). {chart2Link}</li>
+            </>
           ) : (
             <>
               <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
@@ -233,7 +244,7 @@ function Page() {
             />
           </div>
         </article>
-        {(isGeneral || isSport || isKids || isDenim) && (
+        {showChart2 && (
           <article id="chart-2" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
             <h3 className="font-serif text-[17px] text-foreground">Life-cycle stages by product type</h3>
             <p className="mt-1 text-xs text-muted-foreground">Share of the 9 life-cycle stages · {chart2Segment}, all sizes · hover for details</p>
@@ -259,9 +270,12 @@ function Page() {
             {isDenim && (
               <p className="mt-2 text-xs text-muted-foreground">One brand accounts for about 97% of the products in this segment, so this chart largely reflects that brand. Product types with fewer than 3 brands are not shown.</p>
             )}
+            {isUnderwear && (
+              <p className="mt-2 text-xs text-muted-foreground">Jeans and coats &amp; jackets not shown (very few products in this segment).</p>
+            )}
           </article>
         )}
-        {(isGeneral || isSport || isKids || isDenim) && (
+        {showChart34 && (
           <article id="chart-3" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
             <h3 className="font-serif text-[17px] text-foreground">{chart3Title}</h3>
             <p className="mt-1 text-xs text-muted-foreground">{chart3Subtitle}</p>
@@ -289,7 +303,7 @@ function Page() {
             )}
           </article>
         )}
-        {(isGeneral || isSport || isKids || isDenim) && (
+        {showChart34 && (
           <article id="chart-4" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
             <h3 className="font-serif text-[17px] text-foreground">{chart4Title}</h3>
             <p className="mt-1 text-xs text-muted-foreground">{chart4Subtitle}</p>
