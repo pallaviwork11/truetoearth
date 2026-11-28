@@ -63,12 +63,15 @@ function Page() {
   const isGeneral = sel.segment === "General fashion";
   const isSport = sel.segment === "Sportswear & outdoor";
   const isKids = sel.segment === "Kids fashion";
+  const isDenim = sel.segment === "Denim";
   const chart2Src = isSport
     ? "https://datastudio.google.com/embed/reporting/3851b388-c5b4-480e-954f-7931ec13b0ed/page/p_g7bey4ei9d"
     : isKids
       ? "https://datastudio.google.com/embed/reporting/db6d0878-27ef-4937-8aca-6665ed3dab58/page/p_g7bey4ei9d"
-      : "https://datastudio.google.com/embed/reporting/03bb50e6-041c-4ef2-a127-c05be566d8e5/page/p_g7bey4ei9d";
-  const chart2Segment = isSport ? "Sportswear & outdoor" : isKids ? "Kids fashion" : "General fashion";
+      : isDenim
+        ? "https://datastudio.google.com/embed/reporting/f91834a9-7484-4814-aad2-f355d1e1cb48/page/p_g7bey4ei9d"
+        : "https://datastudio.google.com/embed/reporting/03bb50e6-041c-4ef2-a127-c05be566d8e5/page/p_g7bey4ei9d";
+  const chart2Segment = isSport ? "Sportswear & outdoor" : isKids ? "Kids fashion" : isDenim ? "Denim" : "General fashion";
   const chart3Src = isKids
     ? "https://datastudio.google.com/embed/reporting/42379a47-5744-48bd-a99f-d633a34f2f54/page/p_g7bey4ei9d"
     : isSport
@@ -80,7 +83,7 @@ function Page() {
     ["Footprint per 100 g (median)", st.footprint, "Lower means lower impact"],
     ["Durability (median)", st.durability, "Official scale 0.67 to 1.45, higher is more durable"],
   ];
-  const placeholders = isGeneral || isSport ? [] : isKids ? [] : [2, 3, 4];
+  const placeholders = isGeneral || isSport || isKids ? [] : isDenim ? [3, 4] : [2, 3, 4];
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-6 md:py-8">
@@ -175,6 +178,12 @@ function Page() {
               <li>Coats &amp; jackets carry a distinct burden: microfibres and waste exported outside the EU together account for about a fifth of their footprint, more than double the share for shirts. {chart4Link}</li>
               <li>Climate remains a stable share across all kids&apos; product types, about one sixth of the footprint (15 to 18%): carbon alone captures only a fraction of the picture. {chart4Link}</li>
             </>
+          ) : isDenim ? (
+            <>
+              <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
+              <li>In this segment, raw materials are the largest life-cycle stage for every product type, from about 41% of the footprint for jeans to nearly half for jumpers &amp; knitwear (49%). {chart2Link}</li>
+              <li>Jeans stand out for sewing: making accounts for about 8% of their footprint, against 2% or less for the other product types. {chart2Link}</li>
+            </>
           ) : (
             <>
               <li>In every segment, raw materials and finishing account for roughly 59% to 68% of life-cycle impact. {chart1Link}</li>
@@ -202,7 +211,7 @@ function Page() {
             />
           </div>
         </article>
-        {(isGeneral || isSport || isKids) && (
+        {(isGeneral || isSport || isKids || isDenim) && (
           <article id="chart-2" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
             <h3 className="font-serif text-[17px] text-foreground">Life-cycle stages by product type</h3>
             <p className="mt-1 text-xs text-muted-foreground">Share of the 9 life-cycle stages · {chart2Segment}, all sizes · hover for details</p>
@@ -224,6 +233,9 @@ function Page() {
             )}
             {isKids && (
               <p className="mt-2 text-xs text-muted-foreground">Product types with fewer than 3 brands are not shown.</p>
+            )}
+            {isDenim && (
+              <p className="mt-2 text-xs text-muted-foreground">One brand accounts for about 97% of the products in this segment, so this chart largely reflects that brand. Product types with fewer than 3 brands are not shown.</p>
             )}
           </article>
         )}
