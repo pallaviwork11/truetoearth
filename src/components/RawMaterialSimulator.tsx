@@ -1,4 +1,5 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { animate, motion, useAnimationControls, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "framer-motion";
 import { createPortal } from "react-dom";
 import data from "../data/simulator.json";
 import spool from "../assets/clay-cut-spool.png";
@@ -130,7 +131,7 @@ export function RawMaterialSimulator({ compact = false }: { compact?: boolean } 
       {/* Chart */}
       <div className={`${compact ? "mt-4" : "mt-[28px]"} shrink-0 rounded-xl bg-white max-sm:overflow-x-auto sm:overflow-x-hidden`}>
         <div ref={chartRef} className={`relative px-3 ${compact ? "pb-0" : "pb-3"} max-sm:min-w-[640px]`} onMouseLeave={() => setTip(null)}>
-          <div ref={legendRef} className={`${compact ? "mb-3" : "mb-[20px]"} flex flex-wrap justify-center gap-x-4 gap-y-1`}>
+          <div ref={legendRef} className={`${compact ? "mb-[26px]" : "mb-[34px]"} flex flex-wrap justify-center gap-x-4 gap-y-1`}>
             {STAGES.map(([k, l, c]) => (
               <span key={k} className="flex items-center gap-1.5 text-[12px] text-foreground">
                 <span className="sim-dot clay-tex relative overflow-hidden inline-block h-3 w-3 rounded-full" style={{ backgroundColor: c }} />{l}
@@ -284,6 +285,9 @@ function Grid({ ticks }: { ticks: number[] }) {
   );
 }
 
+const SPRING = { type: "spring", stiffness: 260, damping: 22, mass: 0.9 } as const;
+const PLAIN = { duration: 0.12, ease: "easeOut" } as const;
+
 function Slider(props: {
   id: string; color: string; stops: Stop[]; cut: number; onCut: (c: number) => void;
   dragging: boolean; setDrag: (s: string | null) => void;
@@ -293,20 +297,42 @@ function Slider(props: {
   const v = 100 - cut;
   const idx = stops.findIndex((s) => s.pct === cut);
   const minV = 100 - stops[stops.length - 1]!.pct;
+  const reduced = useReducedMotion();
+  const mv = useMotionValue(v);
+  const left = useTransform(mv, (x) => pos(x));
+  const vel = useVelocity(mv);
+  const rotate = useSpring(useTransform(vel, (x) => (reduced ? 0 : Math.max(-6, Math.min(6, x / 40)))), { stiffness: 300, damping: 25 });
+  const [hover, setHover] = useState(false);
+  const [focusRing, setFocusRing] = useState(false);
+  const bounce = useAnimationControls();
+  const first = useRef(true);
+  useEffect(() => {
+    const c = animate(mv, v, reduced ? PLAIN : SPRING);
+    if (first.current) first.current = false;
+    else if (!reduced && idx >= 0) void bounce.start({ scale: [1.1, 1], transition: { duration: 0.35, ease: "easeOut" } });
+    return () => c.stop();
+  }, [v]); // eslint-disable-line react-hooks/exhaustive-deps
+  const squish = reduced
+    ? { scaleX: 1, scaleY: 1, transition: PLAIN }
+    : dragging
+      ? { scaleX: 1.15, scaleY: 0.9, transition: SPRING }
+      : { scaleX: hover ? 1.06 : 1, scaleY: hover ? 1.06 : 1, transition: { type: "spring", stiffness: 260, damping: 12, mass: 0.9 } as const };
   return (
     <>
-      <div
+      <motion.div
         className="clay-cut pointer-events-none absolute inset-y-0 right-0"
         style={{
-          left: pos(v),
+          left,
           backgroundColor: "#EFE6DA",
           backgroundImage: `linear-gradient(${props.color}4D, ${props.color}4D)`,
         }}
       >
         <div className="clay-overlay" />
-      </div>
+      </motion.div>
       {stops.map((s, j) =>
-        j === idx ? null : (
+        j === idx ? (
+          <span key={`p${s.pct}-${cut}`} aria-hidden="true" className="sim-stop-pulse pointer-events-none absolute top-1/2 z-20 h-2 w-2 rounded-full bg-white" style={{ left: pos(100 - s.pct) }} />
+        ) : (
           <button
             key={s.pct}
             type="button"
@@ -320,6 +346,11 @@ function Slider(props: {
           />
         ),
       )}
+      <motion.div aria-hidden="true" className="pointer-events-none absolute top-1/2 z-[25] h-[40px] w-[16px]" style={{ left, x: "-50%", y: "-50%" }}>
+        <motion.div animate={bounce} className="h-full w-full">
+          <motion.div animate={squish} style={{ rotate }} className={`sim-handle h-full w-full${focusRing ? " sim-handle-focus" : ""}${dragging ? " sim-handle-drag" : ""}`} />
+        </motion.div>
+      </motion.div>
       <input
         type="range"
         min={0}
@@ -328,7 +359,7 @@ function Slider(props: {
         value={v}
         aria-label={label}
         aria-valuetext={`−${cut}%`}
-        className="sim-range absolute inset-0 z-10 h-full w-full"
+        className="sim-range absolute inset-0 z-30 h-full w-full"
         onChange={(e) => {
           const nv = Math.max(minV, Number(e.target.value));
           onCut(nearest(stops, 100 - nv).pct);
@@ -345,14 +376,17 @@ function Slider(props: {
         }}
         onPointerDown={() => setDrag(id)}
         onPointerUp={() => setDrag(null)}
-        onBlur={() => setDrag(null)}
+        onPointerEnter={() => setHover(true)}
+        onPointerLeave={() => setHover(false)}
+        onFocus={(e) => setFocusRing(e.currentTarget.matches(":focus-visible"))}
+        onBlur={() => { setDrag(null); setFocusRing(false); }}
       />
-      <span
-        className={`pointer-events-none absolute -top-7 z-20 -translate-x-1/2 rounded-md bg-foreground px-1.5 py-0.5 text-[11px] font-medium text-background transition-opacity ${dragging ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
-        style={{ left: pos(v) }}
+      <motion.span
+        className={`pointer-events-none absolute -top-7 z-[35] rounded-md bg-foreground px-1.5 py-0.5 text-[11px] font-medium text-background transition-opacity ${dragging ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
+        style={{ left, x: "-50%" }}
       >
         {cut === 0 ? "0%" : `−${cut}%`}
-      </span>
+      </motion.span>
     </>
   );
 }
