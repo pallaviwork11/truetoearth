@@ -24,3 +24,4 @@
 - [ ] Verify notification delivery within a minute and emailed comment links — blocked by sender-domain setup and notification implementation.
 - [x] Render supplied guide question visibility and notes with typed optional fields; preserve hidden France answers and verify flag toggles.
 - [x] Replace guide rules with guide-rules-3.ts byte-for-byte; verified France question visibility, retained flags, both notes, new “Why you” sentences and Required now on desktop and 375px.
+- [x] Add Sportswear & outdoor Chart 3, supplied notes and three takeaways; verified seven takeaways, all chart links, source opening in a new tab and unchanged other segments.

@@ -66,13 +66,16 @@ function Page() {
     ? "https://datastudio.google.com/embed/reporting/3851b388-c5b4-480e-954f-7931ec13b0ed/page/p_g7bey4ei9d"
     : "https://datastudio.google.com/embed/reporting/03bb50e6-041c-4ef2-a127-c05be566d8e5/page/p_g7bey4ei9d";
   const chart2Segment = isSport ? "Sportswear & outdoor" : "General fashion";
+  const chart3Src = isSport
+    ? "https://datastudio.google.com/embed/reporting/df04a4db-6f60-4e88-9da5-955894370259/page/p_g7bey4ei9d"
+    : "https://datastudio.google.com/embed/reporting/f0a1a593-b67a-4bb4-9e5b-77fe71a0b7d7/page/p_g7bey4ei9d";
   const tiles: [string, string, string | null][] = [
     ["Brands", st.brands, null],
     ["Products", st.products, null],
     ["Footprint per 100 g (median)", st.footprint, "Lower means lower impact"],
     ["Durability (median)", st.durability, "Official scale 0.67 to 1.45, higher is more durable"],
   ];
-  const placeholders = isGeneral ? [] : isSport ? [3, 4] : [2, 3, 4];
+  const placeholders = isGeneral ? [] : isSport ? [4] : [2, 3, 4];
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-6 md:py-8">
@@ -148,6 +151,9 @@ function Page() {
               <li>In this segment, raw materials make up half of a pair of socks&apos; footprint (51%), more than for any other product type. {chart2Link}</li>
               <li>Coats &amp; jackets stand out for accessories such as zips and buttons (about 12% of their footprint, the highest of any product type), while washing at home barely counts for them (3%). {chart2Link}</li>
               <li>For shirts, swimwear and T-shirts &amp; polos, finishing (dyeing and treatments) weighs more than raw materials. {chart2Link}</li>
+              <li>Company size is no barrier to a low footprint: the segment&apos;s 10 lowest-footprint brands per 100 g range from small labels (Lagoped, FUSION, WISE) to large outdoor companies (Rossignol, Odlo, Helly Hansen). {chart3Link}</li>
+              <li>The lowest footprints sit in the upper price tiers: all 10 leading brands are positioned mid-range or high-end (T-shirts from €22 to €55, or above €55), with none at entry level. {chart3Link}</li>
+              <li>The leaders also score near the top on durability: seven of the 10 reach 1.44 or more, close to the 1.45 maximum. In the official method, durability reflects two brand practices: a narrower product range and an incentive to repair. <a href="https://technical-regulation-information-system.ec.europa.eu/pl/notification/26667/text/F/FR" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary underline underline-offset-2">(source)</a> {chart3Link}</li>
             </>
           ) : (
             <>
@@ -198,16 +204,16 @@ function Page() {
             )}
           </article>
         )}
-        {isGeneral && (
+        {(isGeneral || isSport) && (
           <article id="chart-3" className="scroll-mt-24 rounded-2xl border border-border/60 bg-card px-3 py-4">
             <h3 className="font-serif text-[17px] text-foreground">Brands with the lowest footprint</h3>
-            <p className="mt-1 text-xs text-muted-foreground">Top 15 by median footprint per 100 g · brands with at least 20 products · General fashion</p>
+            <p className="mt-1 text-xs text-muted-foreground">Top {isSport ? "10" : "15"} by median footprint per 100 g · brands with at least 20 products · {chart2Segment}</p>
             <div
               className="mt-3 overflow-hidden rounded-xl"
               style={{ position: "relative", width: "100%", height: 0, paddingBottom: "calc(50% + 48px)", background: "#fff" }}
             >
               <iframe
-                src="https://datastudio.google.com/embed/reporting/f0a1a593-b67a-4bb4-9e5b-77fe71a0b7d7/page/p_g7bey4ei9d"
+                src={chart3Src}
                 title="Brands with the lowest footprint — Looker Studio chart"
                 style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, display: "block", margin: 0, background: "#fff" }}
                 allowFullScreen
