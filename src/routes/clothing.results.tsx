@@ -13,6 +13,7 @@ import {
 import { totalWeight, type MatchState } from "../lib/brand-match";
 import { decodeMatch, encodeMatch } from "../lib/match-url";
 import { canonical } from "../lib/seo";
+import clayMatchPodium from "../assets/clay-match-podium.png";
 
 const searchSchema = z.object({
   p: fallback(z.string(), "").default(""),
@@ -62,7 +63,15 @@ function ClothingResults() {
   }, [match]);
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
+    <div className="relative mx-auto max-w-6xl px-6 py-12 md:py-16">
+      <img
+        src={clayMatchPodium}
+        alt="Handmade clay podium with a T-shirt, a skincare jar and a heart"
+        loading="lazy"
+        width={1024}
+        height={1024}
+        className="pointer-events-none absolute right-6 top-12 hidden h-[130px] w-auto select-none md:top-16 md:block xl:h-[170px]"
+      />
       <div className="max-w-2xl">
         <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-primary">
           <Shirt className="h-4 w-4" strokeWidth={1.5} />
