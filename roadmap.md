@@ -29,3 +29,5 @@
 - [x] Add the Denim Chart 4 embed, its jeans-only note and two Chart 4 takeaways; verified 8 takeaways, all four chart links and unchanged other segments.
 - [x] Add the Underwear, lingerie & socks Chart 3 embed, note and three takeaways; verified six takeaways, all chart links, source opening in a new tab, Chart 4 placeholder and unchanged other segments.
 - [x] Add the Underwear, lingerie & socks Chart 4 embed, core-products note and three takeaways; verified nine takeaways, all chart links, visible chart content and unchanged other segments.
+- [x] Verify the existing brand-first footer columns, destinations and mobile tap targets; all internal links clicked and every mobile target is 44px tall.
+- [x] Add the shared simulator introduction, clay info button and accessible reading panel; verified all analytics segments, keyboard/touch cuts, focus return, chart clearance and reduced motion.

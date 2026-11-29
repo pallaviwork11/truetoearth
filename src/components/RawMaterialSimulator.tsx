@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { animate, motion, useAnimationControls, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "framer-motion";
 import { createPortal } from "react-dom";
 import data from "../data/simulator.json";
+import { SimulatorInfo } from "./SimulatorInfo";
 import spool from "../assets/clay-cut-spool.png";
 import medalBronze from "../assets/clay-cut-medal-bronze.png";
 import medalSilver from "../assets/clay-cut-medal-silver.png";
@@ -113,7 +114,7 @@ export function RawMaterialSimulator({ compact = false, segmentNote = false }: {
   const ticks = Array.from({ length: 11 }, (_, i) => i * 10);
 
   return (
-    <section ref={cardRef} className="rounded-2xl border border-border/60 bg-card px-[18px] pb-[18px] pt-[25px]">
+    <section ref={cardRef} className="simulator-shell rounded-2xl border border-border/60 bg-card px-[18px] pb-[18px] pt-[25px]">
       <div className="flex items-center justify-between gap-6 max-sm:flex-col max-sm:items-start">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
@@ -123,7 +124,10 @@ export function RawMaterialSimulator({ compact = false, segmentNote = false }: {
           </div>
           <h2 className="mt-2 font-serif text-[20px] leading-snug text-foreground">How far can you cut raw materials and finishing?</h2>
           <p className="mt-1 text-[13px] text-muted-foreground max-sm:text-[14px]">
-            Bars show how each product type's footprint splits across the 9 life-cycle stages, across all products of that type in the data. Drag the grey handles inside the blue and green bands. Each stop is a real level reached by brands in the official data.
+            Each bar shows where a product&apos;s environmental impact comes from, split across the 9 life-cycle stages (all products of that type declared in France).
+          </p>
+          <p className="mt-1 text-[13px] text-muted-foreground max-sm:text-[14px]">
+            Drag the handles to cut raw materials or finishing (the lower the %, the better). 0% is the typical brand; every stop is a cut real brands have already reached. <SimulatorInfo />
           </p>
           {segmentNote && <p className="mt-1 text-[12px] text-muted-foreground sm:hidden">The simulator uses all brands in the official data, not only this segment.</p>}
         </div>
