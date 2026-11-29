@@ -31,3 +31,4 @@
 - [x] Add the Underwear, lingerie & socks Chart 4 embed, core-products note and three takeaways; verified nine takeaways, all chart links, visible chart content and unchanged other segments.
 - [x] Verify the existing brand-first footer columns, destinations and mobile tap targets; all internal links clicked and every mobile target is 44px tall.
 - [x] Add the shared simulator introduction, clay info button and accessible reading panel; verified all analytics segments, keyboard/touch cuts, focus return, chart clearance and reduced motion.
+- [x] Replace the simulator info icon with a clay bulb and make its reading panel a non-reflowing animated overlay; verified desktop, mobile, reduced motion and every analytics segment.
