@@ -13,7 +13,7 @@ import {
 import { totalWeight, type MatchState } from "../lib/brand-match";
 import { decodeMatch, encodeMatch } from "../lib/match-url";
 import { canonical } from "../lib/seo";
-import clayShopperTray from "../assets/clay-shopper-tray.png";
+import clayShopperTray from "../assets/clay-shopper-tray-matte.png";
 
 const searchSchema = z.object({
   p: fallback(z.string(), "").default(""),
@@ -69,9 +69,9 @@ function SkincareResults() {
         src={clayShopperTray}
         alt="Handmade clay T-shirt, pump bottle and jar on a tray"
         loading="lazy"
-        width={856}
-        height={620}
-        className="pointer-events-none absolute right-6 top-12 hidden h-[180px] w-auto select-none md:top-16 lg:block xl:h-[240px]"
+        width={1024}
+        height={1024}
+        className="pointer-events-none absolute right-6 top-12 hidden h-[155px] w-auto select-none md:top-16 lg:block xl:h-[205px]"
       />
       <div className="max-w-2xl">
         <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-primary">
