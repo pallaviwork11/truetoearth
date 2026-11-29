@@ -13,7 +13,7 @@ import {
 import { totalWeight, type MatchState } from "../lib/brand-match";
 import { decodeMatch, encodeMatch } from "../lib/match-url";
 import { canonical } from "../lib/seo";
-import clayMatchPodium from "../assets/clay-match-podium.png";
+import clayShopperTray from "../assets/clay-shopper-tray.png";
 
 const searchSchema = z.object({
   p: fallback(z.string(), "").default(""),
@@ -36,6 +36,8 @@ export const Route = createFileRoute("/clothing/results")({
           "Your clothing brand matches — ranked by what matters to you, filtered by materials, certifications, and origin.",
       },
       { property: "og:url", content: canonical("/clothing/results") },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: canonical("/clothing/results") }],
   }),
@@ -65,12 +67,12 @@ function ClothingResults() {
   return (
     <div className="relative mx-auto max-w-6xl px-6 py-12 md:py-16">
       <img
-        src={clayMatchPodium}
-        alt="Handmade clay podium with a T-shirt, a skincare jar and a heart"
+        src={clayShopperTray}
+        alt="Handmade clay T-shirt, pump bottle and jar on a tray"
         loading="lazy"
-        width={1024}
-        height={1024}
-        className="pointer-events-none absolute right-6 top-12 hidden h-[130px] w-auto select-none md:top-16 md:block xl:h-[170px]"
+        width={856}
+        height={620}
+        className="pointer-events-none absolute right-6 top-12 hidden h-[180px] w-auto select-none md:top-16 lg:block xl:h-[240px]"
       />
       <div className="max-w-2xl">
         <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-primary">
