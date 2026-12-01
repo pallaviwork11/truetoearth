@@ -85,13 +85,14 @@ export function SimulatorInfo() {
                 </button>
               </div>
               <ul className="sim-info-panel-body space-y-3 px-5 pb-6 text-[14px] leading-relaxed text-foreground">
-                <li><strong>The bars:</strong> each bar is 100% of a product type&apos;s environmental impact. Each colour shows how much one life-cycle stage contributes; the blue band is raw materials.</li>
-                <li><strong>Impact:</strong> the official French environmental cost. It combines climate, water pollution, resource use and more, not only carbon.</li>
-                <li><strong>0%, the typical brand:</strong> the middle brand among those with 30 or more products of that type. Its value per 100 g is shown on the card.</li>
-                <li><strong>The % when you drag:</strong> how much lower that stage&apos;s impact is than the typical brand&apos;s, per 100 g. −62% means 62% less impact on that stage. Lower is better.</li>
-                <li><strong>The stops:</strong> real levels already reached: the top 25% and top 10% of brands, and named brands.</li>
-                <li><strong>Keep in mind:</strong> a cut on one stage is not the product&apos;s whole score. Per 100 g removes differences in garment weight.</li>
-                <li><strong>Source:</strong> official French government data (<a href={DATASET_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">data.gouv.fr</a>), updated 9 November 2026.</li>
+                <li><strong>What each bar shows:</strong> The environmental footprint of a typical brand for that product type. Each colour is one stage of the garment&apos;s life cycle, and its width shows that stage&apos;s share of the total footprint.</li>
+                <li><strong>The nine life-cycle stages:</strong> Every garment goes through the same nine stages: raw materials (growing or producing the fibre), spinning (turning fibre into yarn), weaving &amp; knitting (turning yarn into fabric), finishing (dyeing and treatments), making (cutting and sewing), accessories (zips, buttons and trims), transport, use (washing and care at home) and end of life (what happens once it is discarded).</li>
+                <li><strong>The starting point (0%):</strong> The typical brand. This is a benchmark profile built from the median value of each life-cycle stage in the official data, not a specific brand.</li>
+                <li><strong>Using the handles:</strong> The two grey handles sit inside the raw materials band (blue) and the finishing band (green). For now, the simulator covers these two stages because they are the largest contributors to the footprint for every product type shown. Dragging a handle reduces only that stage; for example, cutting raw materials leaves spinning, finishing and every other stage unchanged.</li>
+                <li><strong>Reading the percentage:</strong> The percentage shows how far that stage&apos;s impact falls below the typical brand. For example, −62% on raw materials means 62% less impact from raw materials. The lower the percentage, the better.</li>
+                <li><strong>The stops:</strong> Each stop marks a level already reached by real brands in the official data, the best performers on that stage.</li>
+                <li><strong>Scope:</strong> Values are measured per 100 g, so garments of different weights can be compared fairly.</li>
+                <li><strong>Source:</strong> Official French government data on the environmental cost of clothing (<a href={DATASET_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">data.gouv.fr</a>), updated 9 November 2026.</li>
               </ul>
             </motion.aside>
           )}

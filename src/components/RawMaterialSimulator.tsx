@@ -34,6 +34,15 @@ type SimType = {
   bars_basis?: { brands: number; products: number };
   stages: Record<string, StageData>;
 };
+// Typical-brand profile (median per stage, per 100 g), in STAGES order; bars show each stage's share of its sum.
+const TYPICAL: Record<string, number[]> = {
+  "T-shirts & polos": [169.5, 23.9, 16.7, 138.8, 11.2, 0.4, 10.8, 134.4, 30.9],
+  "Jumpers & knitwear": [212.6, 19.9, 18.6, 127.1, 5.5, 0.3, 12.6, 45.0, 33.9],
+  "Jeans": [240.3, 25.2, 38.7, 163.6, 40.3, 16.3, 11.2, 67.4, 27.8],
+  "Socks": [166.4, 13.8, 9.6, 92.9, 8.7, 0.0, 8.5, 57.1, 33.2],
+  "Boxers & briefs (knitted)": [163.8, 26.1, 18.9, 150.8, 23.3, 0.0, 10.5, 145.2, 33.3],
+  "Coats & jackets": [175.0, 12.8, 34.8, 99.9, 14.0, 43.5, 12.6, 13.8, 49.5],
+};
 type Stop = { pct: number; items: Checkpoint[] };
 
 const STAGES: [string, string, string][] = [
@@ -102,8 +111,8 @@ export function RawMaterialSimulator({ compact = false, segmentNote = false }: {
   const segTip = (t: SimType, k: string, l: string, shown: number) => () => {
     const c = isSliderKey(k) ? cutsRef.current[t.label_en]![k] : 0;
     return c > 0
-      ? `${t.label_en} · ${l}: ${(shown * (1 - c / 100)).toFixed(1)}% (was ${shown.toFixed(1)}%, −${c}%)`
-      : `${t.label_en} · ${l}: ${shown.toFixed(1)}%`;
+      ? `${t.label_en} · ${l}: ${(shown * (1 - c / 100)).toFixed(1)}% of the typical brand's footprint (was ${shown.toFixed(1)}%, −${c}%)`
+      : `${t.label_en} · ${l}: ${shown.toFixed(1)}% of the typical brand's footprint`;
   };
   const setCut = (i: number, st: SliderStage, cut: number) => {
     const name = TYPES[i]!.label_en;
@@ -124,7 +133,7 @@ export function RawMaterialSimulator({ compact = false, segmentNote = false }: {
           </div>
           <h2 className="mt-2 font-serif text-[20px] leading-snug text-foreground">How far can you cut raw materials and finishing?</h2>
           <p className="mt-1 text-[13px] text-muted-foreground max-sm:text-[14px]">
-            Each bar shows where a product&apos;s environmental impact comes from, split across the 9 life-cycle stages (all products of that type declared in France).
+            Each bar shows the typical brand&apos;s footprint for that product type, split across the nine life-cycle stages.
           </p>
           <p className="mt-1 text-[13px] text-muted-foreground max-sm:text-[14px]">
             Drag the handles to cut raw materials or finishing (the lower the %, the better). 0% is the typical brand; every stop is a cut real brands have already reached. <SimulatorInfo />
@@ -156,13 +165,14 @@ export function RawMaterialSimulator({ compact = false, segmentNote = false }: {
           </svg>
           <div className="grid grid-cols-[max-content_1fr] gap-x-3 max-sm:grid-cols-1">
             {TYPES.map((t, i) => {
-              const src = t.stage_shares_pct ?? t.stage_totals ?? {};
+              const vals = TYPICAL[t.label_en] ?? [];
+              const src: Record<string, number> = Object.fromEntries(STAGES.map(([k], j) => [k, vals[j] ?? 0]));
               const total = STAGES.reduce((a, [k]) => a + (src[k] ?? 0), 0);
               let left = 0;
               return (
                 <div key={t.label_en} className="contents">
                   <div className="flex h-[38px] items-center justify-end whitespace-nowrap text-right text-[13px] font-semibold leading-tight text-foreground max-sm:mt-[18px] max-sm:h-auto max-sm:justify-start max-sm:whitespace-normal max-sm:text-left max-sm:text-[14px] max-sm:first:mt-0">
-                    <button type="button" onClick={() => setActive(i)} title={t.bars_basis ? `${t.bars_basis.brands} brands · ${t.bars_basis.products} products in the data` : undefined} className={`max-sm:min-h-11 max-sm:text-left ${i === active ? "underline underline-offset-4" : ""}`}>
+                    <button type="button" onClick={() => setActive(i)} className={`max-sm:min-h-11 max-sm:text-left ${i === active ? "underline underline-offset-4" : ""}`}>
                       {t.label_en}
                     </button>
                   </div>
@@ -176,6 +186,7 @@ export function RawMaterialSimulator({ compact = false, segmentNote = false }: {
                             const share = ((src[k] ?? 0) / total) * 100;
                             const l0 = vl;
                             vl += share;
+                            if (share === 0) return null;
                             return <div key={k} className={`sim-seg absolute inset-y-0${si > 0 ? " sim-seg-joined" : ""}`} style={{ left: `${l0}%`, width: `${share}%`, backgroundColor: color }} />;
                           });
                         })()}
@@ -183,11 +194,12 @@ export function RawMaterialSimulator({ compact = false, segmentNote = false }: {
                       </div>
                       {STAGES.map(([k, l, color], si) => {
                         const share = ((src[k] ?? 0) / total) * 100;
-                        const shown = t.stage_shares_pct?.[k] ?? share;
+                        const shown = share;
                         const l0 = left;
                         left += share;
                         const tipText = segTip(t, k, l, shown);
                         const isSlider = (SLIDER_STAGES as readonly string[]).includes(k);
+                        if (share === 0) return null;
                         return (
                           <div
                             key={k}
