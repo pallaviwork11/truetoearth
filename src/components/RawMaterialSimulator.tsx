@@ -111,7 +111,7 @@ export function RawMaterialSimulator({ compact = false, segmentNote = false }: {
   const segTip = (t: SimType, k: string, l: string, shown: number) => () => {
     const c = isSliderKey(k) ? cutsRef.current[t.label_en]![k] : 0;
     return c > 0
-      ? `${t.label_en} · ${l}: ${(shown * (1 - c / 100)).toFixed(1)}% of the typical brand's footprint (was ${shown.toFixed(1)}%, −${c}%)`
+      ? `${t.label_en} · ${l}: ${(shown * (1 - c / 100)).toFixed(1)}% after a −${c}% cut (from ${shown.toFixed(1)}% for the typical brand)`
       : `${t.label_en} · ${l}: ${shown.toFixed(1)}% of the typical brand's footprint`;
   };
   const setCut = (i: number, st: SliderStage, cut: number) => {
@@ -282,7 +282,7 @@ function Tip({ tip, legendRef, cardRef }: {
     setP({ left, top });
   }, [tip, text, legendRef, cardRef]);
   if (typeof document === "undefined") return null;
-  const [a, b] = text.split(" (was");
+  const [a, b] = text.split(" (from");
   return createPortal(
     <div
       ref={ref}
@@ -290,7 +290,7 @@ function Tip({ tip, legendRef, cardRef }: {
       style={{ left: p?.left ?? -9999, top: p?.top ?? -9999 }}
     >
       {a}
-      {b !== undefined && <span className="opacity-60"> (was{b}</span>}
+      {b !== undefined && <span className="opacity-60"> (from{b}</span>}
     </div>,
     document.body,
   );
